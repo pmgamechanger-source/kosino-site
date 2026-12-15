@@ -84,10 +84,10 @@ function extras(){
 function setupScroll(){
  /* the descent: scroll goes 1 200 metres down */
  const D=$('#descent');if(D){const st=$('#dstr'),dn=$('#dn'),say=$('#dsay'),mob=innerWidth<860;
-  gsap.set(st,{y:0});gsap.set(D,{color:'#14201b'});gsap.set(D,{'--g':0});dn.textContent='0';say.textContent='Усе починається на поверхні';let st_=0;
+  gsap.set(st,{y:0});gsap.set(D,{color:'#14201b'});gsap.set(D,{'--g':0});D.style.setProperty('--p',0);D.style.setProperty('--w',0);dn.textContent='0';say.textContent='Усе починається на поверхні';let st_=0;
   const tl=gsap.timeline({defaults:{ease:'none'}});
   tl.to(st,{y:()=>-(st.offsetHeight-innerHeight),duration:1},0).to(D,{color:'#fff7ee',duration:.12},.32).to(D,{'--g':1,duration:.4},.45);
-  ScrollTrigger.create({trigger:D,start:'top top',end:mob?'+=210%':'+=290%',pin:true,scrub:.6,animation:tl,invalidateOnRefresh:true,onUpdate:s=>{const p=s.progress,e=p<.12?0:Math.min(1,(p-.12)/.76);dn.textContent=fmt(1200*(e*e*(3-2*e)));const k=p<.3?0:p<.78?1:2;if(k!=st_){st_=k;say.textContent=['Усе починається на поверхні','Глибше й тепліше','1 200 метрів: звідси вода піднімається гарячою'][k]}}})}
+  ScrollTrigger.create({trigger:D,start:'top top',end:mob?'+=210%':'+=290%',pin:true,scrub:.6,animation:tl,invalidateOnRefresh:true,onUpdate:s=>{const p=s.progress;D.style.setProperty('--p',p.toFixed(4));D.style.setProperty('--w',p<.8?0:Math.min(1,(p-.8)/.16).toFixed(3));const e=p<.12?0:Math.min(1,(p-.12)/.76);dn.textContent=fmt(1200*(e*e*(3-2*e)));const k=p<.3?0:p<.78?1:2;if(k!=st_){st_=k;say.textContent=['Усе починається на поверхні','Глибше й тепліше','1 200 метрів: звідси вода піднімається гарячою'][k]}}})}
  /* marquee rows ride the scroll */
  $$('.mqr').forEach(r=>{const d=+r.dataset.dir;gsap.fromTo(r,{xPercent:d<0?0:-40},{xPercent:d<0?-40:0,ease:'none',scrollTrigger:{trigger:'.mq',start:'top bottom',end:'bottom top',scrub:.5}})});
  /* hotel: the small arch drifts against the big photo; prices count up */
