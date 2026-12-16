@@ -1,0 +1,51 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Подарункова студія · Косино</title><meta name="description" content="Створіть персональний подарунковий сертифікат Косино: оберіть подарунок, дизайн, напишіть слова й розкрийте конверт.">
+<link rel="stylesheet" href="gift.css"></head><body>
+<header class="top"><a class="lg" href="/"><img src="/assets/dd24ad9490.png" alt="">Косино</a><a class="bk" href="/lab/">Лабораторія</a></header>
+<div class="app">
+ <section class="stage" id="stage" aria-label="Перегляд сертифіката">
+  <div class="sin">
+   <div class="cw" id="cw"><div class="ct" id="ct"><canvas class="cv" id="cv" width="1600" height="1000" role="img" aria-label="Ваш подарунковий сертифікат"></canvas><canvas class="cv old go" id="old" width="1600" height="1000" aria-hidden="true"></canvas><div class="shine"></div></div></div>
+   <p class="cap"><i></i><span id="cap">Оновлюється наживо</span></p>
+   <div class="gcta"><h1 id="gh">Вам подарунок</h1><button class="big" id="gopen">Розкрити подарунок</button><a href="/lab/gift/">Створити власний сертифікат</a></div>
+  </div>
+ </section>
+ <section class="panel" id="panel">
+  <nav class="pg" id="pg" aria-label="Кроки"><b class="fill"></b></nav>
+  <div class="sw" id="sw">
+   <div class="sp" data-s="0"><p class="eb" style="--i:0">Крок 1</p><h2 style="--i:1">Що ви хочете подарувати?</h2><p class="lead" style="--i:2">Оберіть досвід, і сертифікат одразу почне розповідати про нього.</p><div class="gifts" id="gifts" style="--i:3"></div><p class="gdesc" id="gdesc" style="--i:4"></p></div>
+   <div class="sp" data-s="1"><p class="eb" style="--i:0">Крок 2</p><h2 style="--i:1">Оберіть настрій</h2><p class="lead" style="--i:2">П’ять дизайнів. На кожному вже ваш подарунок і ваші слова.</p><div class="des" id="des" style="--i:3"></div></div>
+   <div class="sp" data-s="2"><p class="eb" style="--i:0">Крок 3</p><h2 style="--i:1">Ваші слова</h2>
+    <label class="fld" id="fa" hidden style="--i:2"><span>Сума, грн</span><input class="in" id="amt" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="3 000"><div class="chips" id="apre"></div></label>
+    <div id="fc" hidden style="--i:2"><label class="fld"><span>Назва подарунка</span><input class="in" id="ct_" maxlength="34" autocomplete="off" placeholder="Наприклад, вечір біля води"></label><label class="fld"><span>Короткий опис</span><input class="in" id="cs_" maxlength="90" autocomplete="off" placeholder="Що саме ви дарите"></label></div>
+    <div class="row2" style="--i:3"><label class="fld"><span>Кому</span><input class="in" id="to" maxlength="24" autocomplete="off" placeholder="Ім’я одержувача"></label><label class="fld"><span>Від кого</span><input class="in" id="fr" maxlength="24" autocomplete="off" placeholder="Ваше ім’я"></label></div>
+    <label class="fld" style="--i:4"><span>Особисте повідомлення <b class="cnt" id="cn">0/200</b></span><textarea class="in" id="msg" maxlength="200" placeholder="Напишіть кілька теплих слів"></textarea><div class="chips" id="mpre"></div></label>
+    <label class="fld" style="--i:5"><span>Дата вручення <i class="opt">за бажанням</i></span><input class="in" id="dt" type="date"></label>
+   </div>
+   <div class="sp" data-s="3"><p class="eb" style="--i:0">Крок 4</p><h2 style="--i:1">Усе готово до вручення</h2><p class="lead" style="--i:2">Розкрийте подарунок так, як це побачить одержувач: конверт, сертифікат і ваші слова.</p><div class="sum" id="sum" style="--i:3"></div><button class="big" id="rev" style="--i:4">Розкрити подарунок</button></div>
+   <div class="sp" data-s="4"><p class="eb" style="--i:0">Крок 5</p><h2 style="--i:1">Вручити</h2><p class="lead" style="--i:2">Збережіть, надішліть або поділіться посиланням.</p>
+    <div class="dl" style="--i:3">
+     <button class="dr" id="dpdf"><i>↓</i><span><b>Завантажити PDF</b><small>Відкриється вікно друку: оберіть «Зберегти як PDF»</small></span><em>PDF</em></button>
+     <button class="dr" id="dpng"><i>◻</i><span><b>Зберегти зображення</b><small>PNG високої якості для месенджера</small></span><em>PNG</em></button>
+     <a class="dr" id="dml" href="#"><i>@</i><span><b>Надіслати листом</b><small>Відкриє вашу поштову програму з готовим листом і посиланням</small></span><em>Лист</em></a>
+     <button class="dr" id="dlk"><i>∞</i><span><b>Скопіювати посилання</b><small>Одержувач побачить конверт і ваші слова</small></span><em>Посилання</em></button>
+    </div>
+    <div class="proto" style="--i:4"><span class="tag">Прототип</span><h3>Оформлення сертифіката</h3><p>Онлайн-оплата сертифікатів на сайті ще не підключена, тому замовлення не створюється автоматично. Скопіюйте деталі й зателефонуйте нам: ми оформимо сертифікат разом.</p>
+     <div class="btns" style="margin-top:14px"><button class="bt p" id="dbuy">Деталі замовлення</button><a class="bt" href="tel:+380679075500">067 907 55 00</a></div>
+     <div class="ord" id="ord"><pre id="ordt"></pre><button class="bt" id="dcp">Копіювати замовлення</button></div></div>
+   </div>
+  </div>
+  <div class="nv" id="nv"><button class="nb" id="bk">Назад</button><span class="hint" id="hint"></span><button class="nn" id="nx">Далі</button></div>
+ </section>
+</div>
+<div class="rv" id="rv" role="dialog" aria-modal="true" aria-label="Розкриття подарунка">
+ <div class="rvs">
+  <div class="env" id="env"><div class="eb1"></div><div class="ecard" id="ecard"><img alt=""></div><div class="ef"></div><div class="efl" id="efl"></div><div class="seal" id="seal">К</div></div>
+  <div class="rvc" id="rvc"><canvas width="1600" height="1000" id="rvcv"></canvas></div>
+  <div class="rvm" id="rvm"><div class="for" id="rf"></div><p id="rp"></p><div class="fr" id="rfr"></div></div>
+ </div>
+ <div class="rva"><button id="rrep">Ще раз</button><button id="rx">Закрити</button></div>
+ <div class="rvb" id="rvb"><button class="go" id="rgo">Вручити</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/lib/gsap.min.js"></script><script src="gift.js"></script>
+</body></html>
