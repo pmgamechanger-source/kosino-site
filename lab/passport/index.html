@@ -1,0 +1,47 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Паспорт і спогади · Косино</title>
+<link rel="stylesheet" href="/lab/shared/base.css"><link rel="stylesheet" href="passport.css"></head><body>
+<header class="top"><a class="lg" href="/"><img src="/assets/dd24ad9490.png" alt="">Косино</a><a class="bk" href="/lab/#passport">Лабораторія</a></header>
+<div class="demo" id="demo"><b>Демо-режим</b><span>Усі дані тут навчальні: це не реальні відвідини й не підтверджені досягнення.</span><select id="prof" aria-label="Демо-профіль"></select><button id="rst">Скинути демо</button></div>
+<nav class="tabs" id="tabs" role="tablist"><button data-t="pass" aria-selected="true">Паспорт</button><button data-t="mem" aria-selected="false">Мої спогади</button><button data-t="mk" aria-selected="false">Створити листівку</button><i id="ink"></i></nav>
+<main>
+<section id="p-pass" class="pn on">
+ <div class="pp">
+  <article class="doc" id="doc"><div class="cov"><p class="eb">Паспорт гостя</p><h1>Косино</h1><small>Passport · Закарпаття</small><div class="seal"></div></div>
+   <div class="idp"><label class="av" title="Змінити фото"><img id="avi" alt=""><input type="file" accept="image/*" id="avf" class="sr"><span>фото</span></label>
+    <dl><div><dt>Ім’я</dt><dd><input class="nm" id="pn" maxlength="22" aria-label="Ім’я"></dd></div><div><dt>№ паспорта</dt><dd id="pno"></dd></div><div><dt>Перший візит</dt><dd><input type="date" class="dt" id="pf" aria-label="Дата першого візиту"></dd></div><div><dt>Візитів</dt><dd><div class="stp"><button id="vm" aria-label="Менше">−</button><output id="vc"></output><button id="vp" aria-label="Більше">+</button></div></dd></div></dl>
+    <div class="mrz" id="mrz"></div></div></article>
+  <div class="stm"><div class="hd"><div><p class="eb">Колекція штампів</p><h2>Штампи Косино</h2></div><div class="prog"><b id="pc">0</b>/<span id="pt">10</span><div class="bar"><i id="pb"></i></div></div></div>
+   <p class="note">Натисніть заблокований штамп, щоб відкрити його в демо-режимі. У реальній версії штампи відкриваються лише за підтвердженим візитом: QR-реєстрація або акаунт гостя.</p>
+   <div class="sg" id="sg"></div></div>
+ </div>
+</section>
+<section id="p-mem" class="pn">
+ <div class="mm"><form class="mf" id="mf"><p class="eb">Новий запис</p><h2>Мої спогади</h2>
+  <label class="fld"><span>Назва</span><input class="in" id="mt" maxlength="40" placeholder="Наприклад, вечір біля Золотого крана" required></label>
+  <div class="r2"><label class="fld"><span>Дата візиту</span><input class="in" type="date" id="md" required></label><label class="fld"><span>Сезон</span><select class="in" id="ms"><option>Літо</option><option>Осінь</option><option>Зима</option><option>Весна</option></select></label></div>
+  <label class="fld"><span>Місце</span><select class="in" id="ml"></select></label>
+  <label class="fld"><span>Нотатка</span><textarea class="in" id="mn" rows="3" maxlength="260" placeholder="Кілька слів про цей день"></textarea></label>
+  <div class="r2"><label class="fld"><span>Штамп</span><select class="in" id="mst"></select></label><label class="fld"><span>Фото</span><label class="up">Обрати фото<input type="file" accept="image/*" id="mph" class="sr"></label><small class="note" id="mpn">Фото лишається у вашому браузері</small></label></div>
+  <button class="btn p" style="margin-top:24px">Додати спогад</button></form>
+  <div class="tl" id="tl"></div></div>
+</section>
+<section id="p-mk" class="pn">
+ <div class="mkr"><div class="pv"><div class="cvw" id="cvw"><canvas id="cv"></canvas></div><p class="cap" id="cap"></p></div>
+ <div class="ctl">
+  <p class="eb">Memory Maker</p><h2>Ваша листівка</h2>
+  <div class="blk"><span class="lb">Напрям</span><div class="chips" id="tpl"></div></div>
+  <div class="blk"><span class="lb">Формат</span><div class="chips" id="fmt"></div></div>
+  <div class="blk"><span class="lb">Фото</span><div class="chips" id="lib"></div><label class="up">Завантажити своє<input type="file" accept="image/*" id="kph" class="sr"></label></div>
+  <div class="r2"><label class="fld"><span>Ім’я</span><input class="in" id="kn" maxlength="24"></label><label class="fld"><span>Дата візиту</span><input class="in" type="date" id="kd"></label></div>
+  <label class="fld"><span>Повідомлення</span><textarea class="in" id="km" rows="2" maxlength="140"></textarea></label>
+  <div class="blk"><span class="lb">Шрифт</span><div class="chips" id="fnt"></div></div>
+  <div class="blk"><span class="lb">Композиція</span><div class="chips" id="cmp"></div></div>
+  <div class="blk"><span class="lb">Штампи на листівці</span><div class="chips" id="kst"></div></div>
+  <div class="blk"><label class="tg"><input type="checkbox" id="kb" checked> Позначка Косино</label> <label class="tg"><input type="checkbox" id="ku"> Адреса kosino.ua</label></div>
+  <div class="fa"><button class="btn p" id="kgo">Створити спогад</button><button class="btn" id="kdl">Завантажити PNG</button></div>
+ </div></div>
+</section>
+</main>
+<div class="rvl" id="rvl"><div class="ph"><img id="rvi" alt="Ваш спогад"></div><p class="rt" id="rvt"></p><div class="ra"><button class="btn p" id="rvd">Завантажити</button><button class="btn" id="rvx" style="color:#fff;border-color:#fff">Закрити</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/lab/shared/kdata.js"></script><script src="passport.js"></script></body></html>

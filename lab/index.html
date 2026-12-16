@@ -10,7 +10,7 @@ body{font:400 16px/1.4 Onest,system-ui,sans-serif;color:var(--deep);background:v
 header{display:flex;align-items:center;gap:clamp(14px,3vw,36px);padding:10px clamp(14px,3vw,36px);border-bottom:1px solid var(--line);background:var(--paper);position:relative;z-index:2}
 .lg{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--deep);font:400 22px Forum,serif;flex:none}.lg img{width:30px}
 .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);flex:none}
-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;position:relative}nav::-webkit-scrollbar{display:none}
+nav{min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;position:relative}nav::-webkit-scrollbar{display:none}
 .tb{position:relative;border:0;background:none;padding:12px 18px;font:inherit;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);cursor:pointer;white-space:nowrap;transition:color .3s;display:flex;gap:8px;align-items:center}
 .tb:hover{color:var(--deep)}.tb[aria-selected=true]{color:var(--deep);font-weight:600}
 .tb i{font:normal 11px Onest;letter-spacing:0;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center}
@@ -23,7 +23,7 @@ main{position:relative;min-height:0}
 iframe{width:100%;height:100%;border:0;display:block;background:var(--paper)}
 .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font:400 22px Forum,serif;transition:opacity .5s}.ld.off{opacity:0;pointer-events:none}
 .em{display:grid;place-items:center;height:100%;text-align:center;padding:24px}.em h2{font:400 clamp(30px,4vw,52px)/1 Forum,serif;margin-bottom:10px}.em p{color:var(--soft);max-width:28em}
-@media(max-width:700px){.tag,.bk{display:none}.tb{padding:12px 12px}}
+@media(max-width:700px){.tag,.bk{display:none}header,main{min-width:0}.tb{padding:12px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style></head><body>
 <header><a class="lg" href="/"><img src="/assets/dd24ad9490.png" alt="">Косино</a><span class="tag">Лабораторія</span>
@@ -33,6 +33,9 @@ iframe{width:100%;height:100%;border:0;display:block;background:var(--paper)}
 /* Щоб додати ідею: новий елемент у TABS. src: сторінка, що відкривається у вкладці. */
 const TABS=[
  {id:'gift',t:'Gift',src:'/lab/gift/?embed=1',d:'Подарункова студія'},
+ {id:'escape',t:'Experience',src:'/lab/escape/?embed=1',d:'Конфігуратор візиту'},
+ {id:'passport',t:'Passport',src:'/lab/passport/?embed=1',d:'Паспорт і спогади'},
+ {id:'day',t:'My Day',src:'/lab/day/?embed=1',d:'Мій ідеальний день'},
  {id:'next',t:'Нова ідея',soon:1}];
 const nav=document.getElementById('nav'),main=document.getElementById('main'),ink=document.createElement('b');ink.className='ink';nav.append(ink);
 const P={};
