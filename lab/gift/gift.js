@@ -186,6 +186,7 @@ $('#dml').addEventListener('click',mail);
 const order=()=>{const gi=gift();return['Замовлення подарункового сертифіката Косино','Подарунок: '+gi.title,gi.sub,'Для: '+(S.to||'—'),'Від: '+(S.fr||'—'),'Повідомлення: '+(S.m||'—'),'Дизайн: '+THEMES[S.t].n,'Вручення: '+(dFmt(S.d)||'одразу'),'Макет: '+link()].join('\n')};
 $('#dbuy').onclick=()=>{$('#ordt').textContent=order();$('#ord').classList.toggle('on')};
 $('#dcp').onclick=async()=>{try{await navigator.clipboard.writeText(order());toast('Замовлення скопійовано')}catch(e){toast('Виділіть текст і скопіюйте вручну')}};
+if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');
 /* ---------- boot / guest ---------- */
 let guest=false;
 const h=location.hash.match(/^#gift=(.+)$/);
