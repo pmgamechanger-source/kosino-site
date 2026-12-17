@@ -127,3 +127,4 @@
 .dsum{margin-top:18px;padding:22px;border-radius:var(--r);background:var(--mist);display:grid;gap:12px}
 .dsum .cta{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:900px){.day{grid-template-columns:1fr}.tl li{grid-template-columns:52px 18px minmax(0,1fr);gap:0 10px}.tl li:before{left:calc(52px + 10px + 8px)}}
+.rmore{justify-content:center;margin-top:4px}

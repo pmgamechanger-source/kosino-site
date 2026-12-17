@@ -62,9 +62,11 @@
   function drawRooms() {
     const n = Math.max(1, nights()), list = Object.entries(R).filter(([k]) => CAP[k] && S.a <= CAP[k][0] && S.a + S.c <= CAP[k][1]).sort((a, b) => a[1].price - b[1].price);
     if (S.room && !list.find(([k]) => k === S.room)) S.room = null;
-    rp.innerHTML = list.length ? list.map(([k, r]) => `<label class="rc${S.room === k ? ' on' : ''}"><input type="radio" name="room" value="${k}" ${S.room === k ? 'checked' : ''}><img src="${r.img[0]}" alt="" loading="lazy"><span class="rcb"><b>${r.name}</b><small>${r.guests} · ${r.area} м²</small></span><span class="rcp"><b>${fmt(r.price * n)} грн</b><small>${nights() ? n + ' ' + (n === 1 ? 'ніч' : n < 5 ? 'ночі' : 'ночей') : 'за ніч'}</small></span></label>`).join('')
+    const idx = list.findIndex(([k]) => k === S.room), lim = S.all || idx > 4 ? list.length : 5, more = list.length - lim;
+    rp.innerHTML = list.length ? list.slice(0, lim).map(([k, r]) => `<label class="rc${S.room === k ? ' on' : ''}"><input type="radio" name="room" value="${k}" ${S.room === k ? 'checked' : ''}><img src="${r.img[0]}" alt="" loading="lazy"><span class="rcb"><b>${r.name}</b><small>${r.guests} · ${r.area} м²</small></span><span class="rcp"><b>${fmt(r.price * n)} грн</b><small>${nights() ? n + ' ' + (n === 1 ? 'ніч' : n < 5 ? 'ночі' : 'ночей') : 'за ніч'}</small></span></label>`).join('') + (more > 0 ? `<button type="button" class="btn ghost rmore" id="rmore">Ще ${more} ${more < 5 ? 'номери' : 'номерів'}</button>` : '')
       : '<p class="muted">Для такої кількості гостей підійде кілька номерів. Залиште контакти, менеджер підбере варіант.</p>';
   }
+  rp.addEventListener('click', e => { if (e.target.closest('#rmore')) { S.all = true; drawRooms(); } });
   rp.addEventListener('change', e => { S.room = e.target.value; update(); if (innerWidth < 980) $('#t4').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
   /* ---------- summary ---------- */

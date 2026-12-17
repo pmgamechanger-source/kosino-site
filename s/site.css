@@ -1,4 +1,6 @@
 /* ===== Kosino test site: shared components on top of base.css (v2 design system) ===== */
+figure{margin:0}
+[hidden]{display:none!important}
 :root{--r:22px;--r2:14px;--pad:clamp(64px,11svh,140px)}
 .hd nav{gap:clamp(12px,1.5vw,26px);font-size:14.5px}
 .hd nav a[aria-current=page]:after{transform:scaleX(1)}
