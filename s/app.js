@@ -107,6 +107,6 @@ function setupScroll(){
 const intro=$('#intro');
 const runIntro=()=>new Promise(res=>{if(!intro){res();return}lenis&&lenis.stop();const n=$('#inum'),o={v:0};let done=false;const fin=()=>{if(done)return;done=true;intro.style.clipPath='inset(0 0 100% 0)';setTimeout(()=>{intro.remove();lenis&&lenis.start()},1100);res()};
  gsap.to(o,{v:1200,duration:1.5,ease:'power2.inOut',onUpdate:()=>n.textContent=Math.round(o.v).toLocaleString('uk-UA').replace(/\s/g,'\u00a0'),onComplete:()=>setTimeout(fin,150)});setTimeout(fin,3800)});
-const start=()=>{const intro_=runIntro();init(intro_);extras();addEventListener('load',()=>{ScrollTrigger.refresh();if(location.hash.length>1&&$(location.hash))setTimeout(()=>go(location.hash,true),60)})};
+const start=()=>{const intro_=runIntro();init(intro_);extras();addEventListener('load',()=>{ScrollTrigger.refresh();try{if(location.hash.length>1&&$(location.hash))setTimeout(()=>go(location.hash,true),60)}catch(e){}})};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
 })();
