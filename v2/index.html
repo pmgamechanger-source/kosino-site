@@ -17,6 +17,7 @@
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
 <link rel="stylesheet" href="/v2/v2.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Resort", "name": "Косино", "description": "Термальні води, Grand Hotel, SPA та Wellness у Закарпатті", "telephone": "+380679075500", "address": {"@type": "PostalAddress", "addressRegion": "Закарпатська область", "addressLocality": "село Косонь", "streetAddress": "Урочище 1", "addressCountry": "UA"}}</script>
+<link rel="stylesheet" href="/lib/route/kroute.css">
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true"><div><b id="inum">0</b><span>м</span></div><p>Косино</p></div>
@@ -135,20 +136,21 @@
 <section class="visit" id="visit" data-bg="paper">
   <div><p class="eyebrow">Дорога</p><h2 class="h2" data-split>Приїздіть</h2>
     <address class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Закарпатська область, Берегівський район, село Косонь, Урочище 1</span></address>
-    <form class="rf" id="rf"><label for="from">Звідки ви їдете?</label><div class="row"><input id="from" placeholder="Місто або адреса" autocomplete="address-level2"><button class="btn" type="submit">Прокласти маршрут <i aria-hidden="true"></i></button></div>
-    <div class="chips" role="group" aria-label="Швидкий вибір міста"><button type="button" data-c="Ужгород">Ужгород</button><button type="button" data-c="Мукачево">Мукачево</button><button type="button" data-c="Берегове">Берегове</button><button type="button" data-c="Львів">Львів</button><button type="button" data-c="Київ">Київ</button><button type="button" data-c="Будапешт">Будапешт</button></div>
+    <form class="rf" id="rf"><label for="from">Звідки ви їдете?</label><div class="row"><input id="from" placeholder="Місто, вулиця й номер будинку" autocomplete="off"><button class="btn" type="submit">Прокласти маршрут <i aria-hidden="true"></i></button></div>
+    <div class="chips" role="group" aria-label="Швидкий вибір міста"><button type="button" id="geo">Де я</button><button type="button" data-c="Ужгород">Ужгород</button><button type="button" data-c="Мукачево">Мукачево</button><button type="button" data-c="Берегове">Берегове</button><button type="button" data-c="Львів">Львів</button><button type="button" data-c="Київ">Київ</button><button type="button" data-c="Будапешт">Будапешт</button></div>
     <p class="st" id="rst" role="status"></p></form>
+    <div id="rres" hidden></div>
     <p style="margin-top:6px"><button class="lnk" type="button" id="copy">Скопіювати адресу</button></p>
   </div>
+  <div class="vmap" id="vmap" aria-label="Карта маршруту до Косино"></div>
   <div class="ph3"><p class="eyebrow" style="padding-bottom:16px">Телефони</p>
     <a href="tel:+380679075500"><span>Готель і групи</span><b>067 907 55 00</b></a>
     <a href="tel:+380679035500"><span>Відвідування басейнів</span><b>067 903 55 00</b></a>
     <a class="btn" href="https://booking-new.kosino.ua/booking" target="_blank" rel="noopener">Забронювати онлайн <i aria-hidden="true"></i></a>
-    <div class="vimg" data-mask><img src="/assets/35a2df8784.webp" width="1440" height="811" alt="Садиба Косино з дрона: готель, фонтан і дубовий гай" decoding="async" loading=lazy></div>
-  </div>
+      </div>
 </section>
 </main>
 <div class="bar" id="bar"><a class="btn ghost" href="#prices">Ціни</a><a class="btn" href="https://booking-new.kosino.ua/booking" target="_blank" rel="noopener">Забронювати</a></div>
 <footer class="ft"><div class="links"><a href="https://kosino.ua/vacancy/" target="_blank" rel="noopener">Вакансії</a><a href="https://kosino.ua/oferta/" target="_blank" rel="noopener">Публічна оферта</a><a href="https://www.instagram.com/kosino_termal/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/KosinoTermalniVody/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@kosino2012" target="_blank" rel="noopener">TikTok</a></div><div class="giant" aria-hidden="true">КОСИНО</div><small>Версія V2 · макет для погодження</small></footer>
-<script src="/lib/gsap.min.js" defer></script><script src="/lib/ScrollTrigger.min.js" defer></script><script src="/lib/lenis.min.js" defer></script><script src="/v2/v2.js" defer></script>
+<script src="/lib/gsap.min.js" defer></script><script src="/lib/ScrollTrigger.min.js" defer></script><script src="/lib/lenis.min.js" defer></script><script src="/lib/route/kroute.js" defer></script><script src="/v2/v2.js" defer></script>
 </body></html>

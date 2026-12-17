@@ -212,3 +212,16 @@ html.anim .led li:after{transform:scaleX(0);transform-origin:left;transition:tra
 /* fix 2026-12-17: footer wordmark in one line, booking button alignment */
 .giant{font-size:clamp(64px,19.5vw,400px);white-space:nowrap}
 .ph3 a.btn{align-items:center;gap:12px;min-height:54px;line-height:1}
+/* route map (2026-12-17) */
+.visit{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.visit .rf .row{flex-wrap:wrap}.visit .rf input{min-width:240px}
+.visit>div:first-child{grid-column:1;grid-row:1}
+.visit .vmap{grid-column:2;grid-row:1/span 2;height:min(78svh,720px);min-height:460px;border-radius:28px;box-shadow:0 30px 60px -34px rgba(20,32,27,.45)}
+.visit .ph3{grid-column:1;grid-row:2;margin-top:clamp(28px,5svh,56px)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:900px){
+.visit{grid-template-columns:1fr;gap:0}
+.visit>div:first-child,.visit .vmap,.visit .ph3{grid-column:1;grid-row:auto}
+.visit .vmap{height:62svh;min-height:340px;margin:22px calc(var(--gut)*-.5) 0;border-radius:22px}
+.visit .ph3{margin-top:36px}
+}
