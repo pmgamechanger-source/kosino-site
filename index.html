@@ -3,659 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Косино: термальні води, Grand Hotel і SPA на Закарпатті</title>
-<meta name="description" content="Оздоровчо-рекреаційний комплекс у 200-річному дубовому гаю. Термальні басейни 37–38 °C, Grand Hotel Kosino, SPA та аквапарк.">
-<link rel="icon" href="assets/dd24ad9490.png">
-<link rel="preload" as="image" href="assets/240733c3c2.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="assets/4e59171f59.webp" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="assets/ea5ee8bfa2.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/20edd3f2ad.woff2" crossorigin>
-<style>
-@font-face{font-family:Forum;font-weight:400;font-display:swap;src:url(assets/ea5ee8bfa2.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Forum;font-weight:400;font-display:swap;src:url(assets/63154d5cc1.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
-@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(assets/20edd3f2ad.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(assets/6e06b0d976.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
-
-:root{--oak:#0e412b;--deep:#082318;--steam:#edf3ef;--mist:#dbe6df;--paper:#fff;--gold:#e6b23a;--ink:#11271c;--soft:#4b6154;--wine:#4b101d;--sky:#2a73d6;
---disp:"Forum",Georgia,serif;--pad:clamp(20px,4.2vw,72px);--ease:cubic-bezier(.22,.8,.24,1);--r:clamp(28px,4vw,56px)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.55 "Onest",system-ui,sans-serif;color:var(--ink);background:var(--steam);overflow-x:clip}
-img{display:block;width:100%;height:100%;object-fit:cover}
-a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
-h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;text-wrap:balance}
-h2{font-size:clamp(38px,5.7vw,94px);letter-spacing:-.015em}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:99px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
-.btn:active{transform:scale(.97)}
-.link{font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}.link:hover{text-decoration-thickness:2px}
-
-.gold{background:var(--gold);color:#1d1603}.gold:hover{background:#f6c956}
-.glass{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.glass:hover{background:#fff;color:var(--ink)}
-.dark{background:var(--oak);color:#fff}.dark:hover{background:var(--deep)}
-/* header */
-.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:clamp(14px,1.7vw,30px);padding:14px var(--pad);color:#fff;transition:background .35s,color .35s,transform .4s var(--ease)}
-.top.on{background:rgba(237,243,239,.94);color:var(--ink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.top.up{transform:translateY(-105%)}
-.logo{flex:none;width:44px;height:62px}.logo img{object-fit:contain}
-.top nav{display:flex;gap:clamp(13px,1.45vw,28px);margin-right:auto}
-.top nav a,.way,.lang{text-decoration:none;font-size:15.5px;font-weight:500;white-space:nowrap;padding:10px 0}
-.top nav a:hover,.way:hover{text-decoration:underline;text-underline-offset:6px}
-.way{display:inline-flex;gap:7px;align-items:center}.way svg{width:17px}
-.top .btn{min-height:46px;padding:0 24px}
-.burger{display:none;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);place-items:center}
-.on .burger{background:var(--mist)}
-.burger i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor;transform:translateY(-3px)}
-.menu{position:fixed;inset:0;z-index:60;background:var(--deep);color:#fff;padding:22px var(--pad) 32px;display:flex;flex-direction:column;visibility:hidden;clip-path:circle(0 at calc(100% - 44px) 44px);transition:clip-path .6s var(--ease),visibility 0s .6s;overflow:auto}
-.menu.open{visibility:visible;clip-path:circle(150% at calc(100% - 44px) 44px);transition:clip-path .7s var(--ease)}
-.menu>button{align-self:flex-end;min-height:46px;padding:0 20px;border-radius:99px;background:rgba(255,255,255,.14)}
-.menu .big{display:grid;margin:12px 0 auto}.menu .big a{font:400 clamp(31px,8.6vw,46px)/1.28 var(--disp);text-decoration:none}
-.menu .small{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;opacity:.85}
-
-/* hero */
-.hero{height:230svh;position:relative;background:#0b1d2c}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#2360c4;--d:0}
-.plate{position:absolute;right:0;top:0;width:max(100vw,135svh);aspect-ratio:2236/2178;transform:translateY(calc(-20.4% - var(--d)*9.5%))}
-.plate img{position:absolute;inset:0;object-fit:fill}
-.pz{z-index:0}.pz img{animation:drift 60s ease-in-out infinite alternate;transform-origin:60% 60%}
-@keyframes drift{from{transform:scale(1.05) translateX(-1.6%)}to{transform:scale(1.05) translateX(2%)}}
-.nightsky{position:absolute;inset:0;opacity:var(--d);background:linear-gradient(#06121f,#12304a 42%,#3b5566 60%,#8a7256 72%)}
-.nightsky canvas{width:100%;height:60%}
-.word{position:absolute;left:3.2vw;top:17.2vw;z-index:1;font:400 16.4vw/1 var(--disp);letter-spacing:-.012em;color:#fff;transform:translateY(calc(var(--w,0)*1vw));white-space:nowrap;-webkit-text-stroke:.28vw #fff}
-.word span{display:inline-block;animation:rise 1.5s var(--ease) both;animation-delay:calc(var(--i)*70ms + .15s)}
-@keyframes rise{from{transform:translateY(90%);opacity:0}}
-.pf{z-index:2}.pf .n{opacity:var(--d)}
-.stream{position:absolute;left:65.75%;width:1.65%;top:51%;height:28%;overflow:hidden;mix-blend-mode:screen;opacity:.5}
-.stream:before{content:"";position:absolute;inset:-60% 0 0;background:repeating-linear-gradient(176deg,transparent 0 7px,rgba(255,236,190,.75) 9px 10px,transparent 13px 23px,rgba(255,255,255,.6) 25px,transparent 28px 41px);animation:fall .55s linear infinite}
-@keyframes fall{to{transform:translateY(82px)}}
-#steam{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.shade{position:absolute;inset:54% 0 0;z-index:3;background:linear-gradient(transparent,rgba(5,24,17,.5) 45%,rgba(5,24,17,.88));opacity:calc(1 - var(--d)*.45)}
-.say{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:clamp(28px,5.2vh,60px);color:#fff;display:flex;align-items:end;justify-content:space-between;gap:30px}
-.say p{font:400 clamp(27px,3.05vw,52px)/1.1 var(--disp);max-width:17.5em;text-wrap:balance;grid-area:1/1;transition:opacity .5s}
-.say .two{display:grid}.say .eve{opacity:0}.dusk .eve{opacity:1}.dusk .noon{opacity:0}
-.say .cta{display:flex;gap:12px;flex:none}
-
-/* pools */
-.pools{position:relative;z-index:2;height:max(100svh,680px);overflow:hidden;background:var(--deep);color:#fff;isolation:isolate}
-.pbg{position:absolute;inset:0;z-index:-2}.pbg img{position:absolute;inset:0;opacity:0;transform:scale(1.07);transition:opacity 1.1s,transform 7s linear}.pbg img.on{opacity:1;transform:none}
-.pools:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,24,17,.86),rgba(4,24,17,.55) 42%,rgba(4,24,17,.05) 72%),linear-gradient(rgba(4,24,17,.5),transparent 26%)}
-.ptext{position:absolute;left:var(--pad);bottom:clamp(36px,7vh,80px);width:min(47rem,56vw)}
-.pools>h2{position:absolute;left:var(--pad);top:clamp(96px,13vh,130px);font-size:clamp(24px,2.1vw,34px);letter-spacing:0}
-.ptext h3{font-size:clamp(44px,6.5vw,108px);letter-spacing:-.015em}
-.ptext>p{margin:18px 0 26px;font-size:18px;max-width:33em}
-.facts{display:flex;flex-wrap:wrap;gap:18px clamp(26px,3vw,52px)}.facts dt{font-size:15px;opacity:.8}.facts dd{margin:0;font:400 clamp(25px,2.2vw,36px)/1.15 var(--disp)}
-.ring{position:absolute;right:0;top:50%;width:0;height:0}
-.ring svg{position:absolute;width:1100px;left:-550px;top:-550px;overflow:visible;pointer-events:none}
-.ring button{position:absolute;width:92px;height:92px;margin:-46px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.8);transition:transform .9s var(--ease),border-color .3s,opacity .5s}
-.ring button.on{border-color:var(--gold)}
-.live{display:flex;gap:12px;align-items:flex-start;font-weight:500}.live i{flex:none;width:12px;height:12px;border-radius:50%;background:#c0392b;margin-top:7px}.live.open i{background:#23a35a;animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(35,163,90,.15)}}
-
-/* depth */
-.depth{height:420svh;position:relative;z-index:2;background:#0a1d15;border-radius:var(--r) var(--r) 0 0;margin-top:calc(var(--r)*-1);color:#fff;clip-path:inset(0 round var(--r) var(--r) 0 0)}
-.dst{position:sticky;top:0;height:100svh;overflow:hidden}
-.earth{position:absolute;left:0;right:0;top:0;height:600svh;will-change:transform}
-.earth .rock{position:absolute;inset:0;object-fit:cover}
-.earth .tw{position:absolute;top:12%;object-fit:fill;mix-blend-mode:hard-light;opacity:.9}
-.earth .ei{height:22.275%;width:51svh;left:calc(50% + 130px)}.earth .bu{height:55.89%;width:37svh;left:calc(50% + 130px + 36svh)}
-.mark{transition:opacity .35s;position:absolute;z-index:2;left:calc(50% + 64px);font:400 clamp(24px,2.3vw,38px)/1.1 var(--disp);transform:translateY(-50%);max-width:min(40vw,19em);background:rgba(8,20,15,.78);border-radius:16px;padding:14px 20px}
-.mark:before{content:"";position:absolute;right:100%;top:50%;width:46px;height:2px;background:#fff}
-.mark small{display:block;font:500 16px/1.4 "Onest",sans-serif;opacity:.9}
-.bore{position:absolute;z-index:1;left:calc(50% - 19px);width:38px;top:11.1%;height:82.2%;border-radius:4px 4px 12px 12px;background:repeating-linear-gradient(rgba(0,0,0,.55) 0 2px,rgba(255,255,255,.35) 2px 3px,transparent 3px 11svh),linear-gradient(90deg,#2b3133,#aeb8ba 9%,#6d7779 17%,#14191b 22%,#050808 34%,#0b1011 62%,#171d1f 78%,#59625f 83%,#8b9696 91%,#23292b);box-shadow:0 0 0 3px rgba(60,54,46,.75),0 0 26px 8px rgba(0,0,0,.6)}
-.bore:before{content:"";position:absolute;left:-15px;right:-15px;top:-6px;height:22px;border-radius:4px;background:linear-gradient(90deg,#30373a,#c6cfd0 22%,#7d888a 45%,#4a5355 70%,#20272a);box-shadow:0 5px 10px rgba(0,0,0,.5)}
-.bore i{position:absolute;left:22%;right:21%;bottom:0;height:var(--f,0%);overflow:hidden;background:linear-gradient(90deg,#2d7f7a,#9fe3d8 30%,#e9fffb 46%,#7fd0c6 64%,#2b7a75);box-shadow:0 0 40px 12px rgba(130,225,212,.45)}
-.bore i:before{content:"";position:absolute;inset:0 0 -160px;background:radial-gradient(circle at 30% 20px,#fff 0 2.5px,transparent 3.5px),radial-gradient(circle at 70% 74px,rgba(255,255,255,.9) 0 3.5px,transparent 4.5px),radial-gradient(circle at 45% 122px,#fff 0 2px,transparent 3px);background-size:100% 160px;animation:bub 1.1s linear infinite}
-@keyframes bub{to{transform:translateY(-160px)}}
-.dst:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 62% 68% at 54% 45%,transparent 30%,rgba(3,8,7,calc(var(--k,0)*.82))),linear-gradient(12deg,rgba(4,14,10,.72),transparent 42%),linear-gradient(115deg,rgba(4,20,14,calc((1 - var(--k,0)*8)*.95)),rgba(4,20,14,calc((1 - var(--k,0)*8)*.62)) 34%,transparent 60%)}
-.count{position:absolute;left:var(--pad);bottom:clamp(28px,6vh,70px);z-index:3}
-.count b{display:block;font:400 clamp(86px,17vw,290px)/.8 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.count span{font-size:19px}.cond{position:absolute;z-index:3;right:var(--pad);bottom:clamp(28px,6vh,70px);font-size:15px;text-shadow:0 1px 8px #000}
-.dtitle{text-shadow:0 2px 22px rgba(0,0,0,.55);position:absolute;left:var(--pad);top:clamp(90px,14vh,140px);z-index:3;max-width:43vw;transition:opacity .5s}
-.surf{position:absolute;inset:0;z-index:4;opacity:var(--s,0);visibility:hidden;pointer-events:none}.surf.vis{visibility:visible;pointer-events:auto}
-.surf:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,24,17,.84),rgba(4,24,17,.35) 60%,transparent)}
-.surf>img{object-position:72% 40%}
-.surf div{position:absolute;z-index:1;left:var(--pad);bottom:clamp(40px,9vh,100px);max-width:min(52rem,88vw)}.surf h2{font-size:clamp(48px,8.4vw,140px)}.surf p{margin-top:20px}
-
-/* tour */
-.tour{height:170svh;position:relative;z-index:2;background:var(--steam)}
-.tour .s{position:sticky;top:0;height:100svh;overflow:hidden}
-.tour .m{position:absolute;inset:0;clip-path:inset(var(--c,18%) round var(--cr,40px))}.tour video,.tour .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tour .m:after{content:"";position:absolute;inset:0;background:rgba(5,24,17,.38)}
-.tour .c{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:30px;color:#fff;padding:20px}.tour h2{max-width:11em;font-size:clamp(38px,6.4vw,104px)}
-
-/* season switch */
-.szn{position:relative;display:inline-flex;padding:3px;border-radius:99px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 38%,transparent);flex:none}
-.szn button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:99px;font:500 14px/1 "Onest",sans-serif;color:inherit;opacity:.78;transition:opacity .3s}
-.szn button svg{width:19px;height:19px;flex:none}
-.szn button[aria-pressed=true]{opacity:1}
-.szn .pill{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:var(--w,50%);border-radius:99px;background:color-mix(in srgb,currentColor 22%,transparent);transform:translateX(var(--x,0));transition:transform .5s var(--ease),width .5s var(--ease)}
-@media(max-width:1500px){.szn button span{display:none}.szn button{padding:0 9px}}
-@media(max-width:1240px){.szn{margin-left:auto}.way{margin-left:0}}
-@media(max-width:560px){.szn button{height:32px;padding:0 8px}.way{display:none}}
-@media(max-width:820px){.fl span{white-space:normal;max-width:9.5em}.fl button span em{display:block;margin:0}}
-@media(max-width:380px){.top{gap:8px}.szn button{padding:0 6px;height:30px}.szn button svg{width:17px;height:17px}.burger{width:40px;height:40px}}
-.sz{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .9s,background .9s}
-.snow{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .9s}
-html[data-season=winter] .sz{background:radial-gradient(130% 90% at 50% 112%,rgba(255,255,255,.55),transparent 62%),linear-gradient(180deg,rgba(120,165,215,.46),rgba(205,225,245,.30) 60%,rgba(240,246,255,.30))}
-html[data-season=winter] .snow{opacity:1}
-html[data-season=summer] .sz{background:radial-gradient(90% 70% at 84% 0%,rgba(255,214,120,.55),transparent 62%),linear-gradient(180deg,rgba(255,176,70,.14),rgba(255,140,60,.06))}
-@media(max-width:820px){
-.hero{height:200svh}
-.plate{right:auto;left:50vw;top:0;width:max(246vw,104svh);transform:translate(-80%,calc(var(--d)*-7%))}
-.word{left:0;right:0;text-align:center;top:43vw;font-size:22vw}
-.shade{inset:45% 0 0}.say{flex-direction:column;align-items:stretch}.say p{font-size:29px}
-.pools:before{background:linear-gradient(rgba(4,24,17,.82),rgba(4,24,17,.15) 30%,rgba(4,24,17,.94) 64%)}
-.pbg img{height:64%}.ptext{width:auto;right:var(--pad);bottom:196px}.ptext h3{font-size:45px}.ptext>p{font-size:17px;margin:12px 0 16px}.facts{gap:10px 20px}.facts dd{font-size:22px;white-space:nowrap}.arrows{display:none}
-.ring{inset:auto 0 96px;width:auto;height:84px;display:flex;gap:10px;overflow-x:auto;padding:6px var(--pad);scrollbar-width:none}.ring::-webkit-scrollbar{display:none}.ring svg{display:none}.ring button{position:static;margin:0;width:70px;height:70px;flex:none;transform:none!important;opacity:1!important}
-.dtitle{max-width:none;right:var(--pad)}.count{bottom:132px}.cond{right:auto;left:var(--pad);bottom:96px}.mark{left:auto;right:calc(20% + 34px);max-width:60vw;font-size:25px;padding:12px 16px}.mark small{font-size:15px}.mark:before{right:auto;left:100%;width:22px}.earth .ei{left:-8vw;width:84vw}.earth .bu{left:2vw;width:70vw}.bore{left:calc(80% - 13px);width:26px}.depth{height:340svh}.surf div{bottom:120px;right:var(--pad)}
-}
-@media(max-width:560px){.szn button{height:32px;padding:0 8px}}@media(max-width:380px){.top{gap:8px}.szn button{padding:0 6px;height:30px}.szn button svg{width:17px;height:17px}}
-.szn{margin-left:0}
-
-/* ================= v5: art direction ================= */
-:root{--hd:clamp(60px,9svh,84px);--vp:clamp(20px,4.5svh,60px);--wv:clamp(22px,3.4vw,50px);--gap:clamp(6px,1.4svh,18px);--line:rgba(17,39,28,.16);--arch:999px 999px 0 0;--rr:24px;
---wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 50' preserveAspectRatio='none'%3E%3Cpath d='M0 50V28Q75 0 150 28T300 28T450 28T600 28V50Z'/%3E%3C/svg%3E")}
-html{scroll-behavior:auto}
-html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-h2{font-size:clamp(34px,min(5.4vw,9.4svh),96px);letter-spacing:-.015em}
-.lead{font-size:clamp(15px,min(1.4vw,2.4svh),21px);line-height:1.5;max-width:34em;text-wrap:pretty}
-.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .04em .2em;margin:-.12em -.04em -.2em}.wm>span{display:inline-block}
-.dim{position:absolute;inset:0;background:#04130d;opacity:0;pointer-events:none;z-index:20}
-.lay{position:relative;z-index:2;border-radius:var(--r) var(--r) 0 0;margin-top:calc(var(--r)*-1)}
-.scene{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hd) + var(--vp)) var(--pad) calc(var(--vp) + var(--gap))}
-.scene:has(+ .lay),.scene:has(+ .depth){min-height:calc(100svh + var(--r));padding-bottom:calc(var(--vp) + var(--r) + var(--gap))}
-.scene:has(+ .wvm){min-height:calc(100svh + var(--wv));padding-bottom:calc(var(--vp) + var(--wv) + var(--gap))}
-.wvm{margin-top:calc(var(--wv)*-1)!important;border-radius:0!important;-webkit-mask:linear-gradient(#000,#000) 0 var(--wv)/100% calc(100% - var(--wv) + 1px) no-repeat,var(--wave) 0 0/calc(var(--wv)*12) var(--wv) repeat-x;mask:linear-gradient(#000,#000) 0 var(--wv)/100% calc(100% - var(--wv) + 1px) no-repeat,var(--wave) 0 0/calc(var(--wv)*12) var(--wv) repeat-x}
-.pools.wvm{position:relative;z-index:2}
-.hero.off *{animation-play-state:paused!important}
-
-/* header */
-.top .btn{min-height:46px;padding:0 24px}
-.top nav{margin-right:auto}
-.burger{display:inline-flex;align-items:center;gap:12px;width:auto;height:46px;padding:0 18px 0 20px;border-radius:99px;background:rgba(255,255,255,.18);font-weight:500;font-size:15px}
-.on .burger{background:var(--mist)}
-.burger i{display:block;width:20px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor;transform:translateY(-3px)}
-.menu .big{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4vw;align-content:center}.menu .big a{font-size:clamp(34px,min(5vw,8svh),84px);line-height:1.18}
-@media(max-width:1100px){.top nav{display:none}.szn{margin-left:auto}}
-@media(max-width:820px){.menu .big{grid-template-columns:1fr}.menu .big a{font-size:clamp(30px,8.4vw,46px)}.burger span{display:none}.burger{width:46px;padding:0;justify-content:center}}
-.cue{font-size:14px;letter-spacing:.04em;display:flex;align-items:center;gap:14px;opacity:.85}.cue:after{content:"";width:1px;height:54px;background:linear-gradient(#fff,transparent);animation:cue 2.4s ease-in-out infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.say{align-items:end}
-
-/* 1: days, a typographic index */
-.days{background:var(--steam);justify-content:center}
-.days>h2{font-size:clamp(20px,1.9vw,30px);letter-spacing:0;color:var(--soft);margin-bottom:clamp(14px,3.6svh,48px)}
-.idx{list-style:none;padding:0;display:grid}
-.idx a{display:grid;grid-template-columns:clamp(40px,5vw,84px) minmax(0,1fr) minmax(0,24rem) clamp(40px,4vw,64px);gap:0 clamp(12px,2vw,36px);align-items:center;border-top:1px solid var(--line);padding:clamp(10px,2.6svh,38px) 0;text-decoration:none;transition:opacity .5s}
-.idx li:last-child a{border-bottom:1px solid var(--line)}
-.idx .n{font:500 14px "Onest",sans-serif;color:var(--soft)}
-.idx b{font:400 clamp(44px,min(9.2vw,15.5svh),170px)/.98 var(--disp);letter-spacing:-.02em;transition:transform .8s var(--ease);padding-bottom:.04em}
-.idx p{font-size:clamp(14px,1.2vw,17px);color:var(--soft);line-height:1.45}
-.idx .arr{justify-self:end;width:clamp(28px,3vw,44px);height:1px;background:currentColor;position:relative;transition:transform .6s var(--ease)}
-.idx .arr:after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
-@media(hover:hover){.idx:hover a{opacity:.28}.idx a:hover{opacity:1}.idx a:hover b{transform:translateX(1.1vw)}.idx a:hover .arr{transform:translateX(10px)}}
-.peek{position:fixed;left:0;top:0;width:clamp(170px,16vw,290px);aspect-ratio:3/4;border-radius:var(--arch);overflow:hidden;pointer-events:none;z-index:30;opacity:0;scale:.82;transition:opacity .4s,scale .7s var(--ease)}
-.peek.on{opacity:1;scale:1}.peek img{position:absolute;inset:0;opacity:0;transition:opacity .45s}.peek img.on{opacity:1}
-@media(max-width:820px),(hover:none){.peek{display:none}}
-@media(max-width:820px){.idx a{grid-template-columns:minmax(0,1fr) 32px}.idx .n{display:none}.idx b{font-size:clamp(40px,13.4vw,66px)}.idx p{grid-column:1;margin-top:4px}.idx .arr{grid-column:2;grid-row:1/3;width:26px}}
-
-/* 2: water descent: extras */
-.surf .link{display:inline-block;margin-top:22px;color:#fff;font-size:16px}
-dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:28px;width:min(1080px,92vw);max-height:90svh;overflow:auto;margin:auto}
-dialog::backdrop{background:rgba(4,19,13,.72);backdrop-filter:blur(6px)}
-dialog .x{position:sticky;top:0;float:right;z-index:2;width:48px;height:48px;margin:14px 14px 0 0;border-radius:50%;background:var(--steam);font-size:26px;line-height:1;text-align:center}
-dialog .in{padding:clamp(24px,4vw,64px)}
-.med{display:grid;grid-template-columns:1fr 1.1fr;gap:34px clamp(30px,6vw,110px)}
-.med h2{font-size:clamp(32px,4vw,64px)}.med .warn{background:var(--steam);border-radius:18px;padding:20px 22px;margin:26px 0 22px;font-size:16px}
-.med ul{list-style:none;padding:0}.med li{font:400 clamp(24px,2.6vw,38px)/1.1 var(--disp);padding:16px 0;border-top:1px solid var(--mist)}.med li:last-child{border-bottom:1px solid var(--mist)}.med li small{display:block;font:400 16px/1.5 "Onest",sans-serif;color:var(--soft);margin-top:5px}
-.sl{list-style:none;padding:0;margin-top:20px}.sl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 24px;padding:13px 0;border-top:1px solid var(--mist);font-size:17px}.sl li b{font:400 24px/1 var(--disp)}.sl li span{color:var(--soft)}.sl li:last-child{border-bottom:1px solid var(--mist)}
-@media(max-width:820px){.med{grid-template-columns:1fr}}
-
-/* 3: pools */
-.pools{height:100svh;min-height:560px}
-.pools .live{position:absolute;z-index:3;right:var(--pad);top:calc(var(--hd) + 10px);max-width:min(24rem,60vw);padding:10px 16px;border-radius:16px;background:rgba(8,35,24,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;line-height:1.4;color:#fff}
-.pools>h2{font-size:clamp(20px,1.9vw,30px);letter-spacing:0;top:calc(var(--hd) + 14px)}
-.ptext{width:min(46rem,54vw)}.ptext h3{font-size:clamp(46px,min(7vw,13svh),124px)}
-
-/* 4: territory, full-bleed */
-.map{background:var(--deep);padding:0;min-height:100svh;overflow:hidden;color:#fff;isolation:isolate;display:block;--wh:max(100svh,calc(100vw/1.7723))}
-.mv{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.mv::-webkit-scrollbar{display:none}
-.map .w{position:relative;height:var(--wh);width:calc(var(--wh)*1.7723);margin-top:calc((100svh - var(--wh))/2);flex:none}
-.map .w>img{position:absolute;inset:0}
-.map svg.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.map:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(4,24,17,.8),transparent 40%),linear-gradient(rgba(4,24,17,.4),transparent 20%)}
-.mt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(28px,6svh,70px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
-.mt h2{font-size:clamp(38px,min(6.4vw,12svh),112px);max-width:9em}.mt p{max-width:15em;font-size:clamp(14px,1.2vw,17px);opacity:.92;text-align:right}
-.map .pin{position:absolute;width:46px;height:56px;margin:-56px 0 0 -23px;color:#fff;transition:transform .35s var(--ease);transform-origin:50% 100%;z-index:2}
-.map .pin svg{width:100%;height:100%;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}.map .pin path{fill:rgba(14,65,43,.9);stroke:#fff;stroke-width:1.6}.map .pin circle{fill:#fff}
-.map .pin[aria-pressed=true]{transform:scale(1.25);z-index:3}.map .pin[aria-pressed=true] path{fill:var(--gold)}.map .pin[aria-pressed=true] circle{fill:#1d1603}
-.map .tip{position:absolute;z-index:4;width:290px;background:rgba(8,35,24,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-radius:18px;padding:16px 20px;transform:translate(-50%,16px);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:left .45s var(--ease),top .45s var(--ease)}.map .tip h3{font-size:25px;margin:0 0 6px}.map .tip p{font-size:15.5px;line-height:1.4;margin:0}@media(max-width:820px){.map .tip{width:min(250px,70vw)}}
-@media(max-width:820px){.map{--wh:100svh}.mt{flex-direction:column;align-items:flex-start;gap:8px}.mt p{text-align:left}}
-
-/* 5: hotel */
-.hotel{background:var(--paper)}
-.ht{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(14px,3.6svh,48px)}
-.hotel h2{font-size:clamp(34px,min(5.2vw,8.8svh),92px)}
-.hd{display:grid;gap:14px;justify-items:start}.hd .incl{font-size:clamp(13.5px,1.1vw,16px);color:var(--soft);max-width:31em;display:block;margin:0}
-.seg{display:inline-flex;gap:4px;padding:5px;border-radius:30px;background:var(--steam);flex-wrap:wrap}
-.seg button{min-height:44px;padding:0 18px;border-radius:99px;font-weight:500;font-size:15px;transition:background .25s,color .25s}.seg button[aria-pressed=true]{background:var(--oak);color:#fff}
-.film{display:flex;gap:clamp(18px,3vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none;align-items:flex-start;cursor:grab}
-.film::-webkit-scrollbar{display:none}
-.room{flex:none;width:clamp(200px,19vw,330px);scroll-snap-align:start}
-.room:nth-child(even){margin-top:clamp(12px,4svh,56px)}
-.room .ph{height:clamp(180px,38svh,440px);aspect-ratio:auto;overflow:hidden;border-radius:var(--arch)}
-.room .ph img{transition:transform 1.4s var(--ease)}.room:hover .ph img{transform:scale(1.05)}
-.rt h3{font-size:clamp(22px,min(2.1vw,3.8svh),34px);margin-top:14px}.rt p{font-size:14.5px;color:var(--soft);line-height:1.4;margin-top:3px}
-.rb{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;margin-top:8px}.rb b{font:400 clamp(24px,min(2.2vw,4svh),34px)/1 var(--disp)}.rb small{color:var(--soft);font-size:14px}.rb .link{margin-left:auto;font-size:15px}
-@media(max-width:820px){.ht{grid-template-columns:1fr;gap:12px}.hotel h2{font-size:clamp(30px,8.6vw,44px)}.room{width:min(58vw,260px)}.room .ph{height:clamp(150px,30svh,320px)}.hd .incl{display:none}.seg button{padding:0 12px;font-size:14px;min-height:40px}}
-
-/* 6: spa */
-.spa{background:var(--deep);color:#fff}
-.spg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(28px,7vw,130px);align-items:stretch}
-.spa .arch{height:clamp(280px,66svh,780px);aspect-ratio:724/837;border-radius:var(--arch);overflow:hidden;position:relative}
-.spa .arch img{position:absolute;inset:-6% 0;height:112%}
-.spt{display:flex;flex-direction:column;min-width:0}
-.spt h2{font-size:clamp(34px,min(5.2vw,9svh),92px);max-width:9.5em}
-.spt .lead{margin-top:clamp(10px,2svh,22px);opacity:.88}
-.spl{list-style:none;padding:0;margin-top:clamp(14px,3.4svh,40px)}
-.spl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 22px;align-items:baseline;padding:clamp(8px,1.6svh,16px) 0;border-top:1px solid rgba(255,255,255,.2);text-decoration:none;transition:padding .5s var(--ease)}
-.spl li:last-child a{border-bottom:1px solid rgba(255,255,255,.2)}
-.spl b{font:400 clamp(21px,min(2.3vw,4svh),36px)/1.1 var(--disp)}.spl span{font-size:14.5px;opacity:.78;text-align:right}
-@media(hover:hover){.spl a:hover{padding-left:14px}}
-.spt .wide{margin-top:auto;height:clamp(70px,20svh,250px);overflow:hidden;position:relative}
-@media(max-width:820px){.spl a{grid-template-columns:1fr}.spl span{text-align:left}.pools>h2{display:none}.aqua{padding-bottom:calc(var(--vp) + var(--r) + 64px)}.spg{grid-template-columns:1fr}.spa .arch{display:none}.spt .wide{height:clamp(80px,16svh,160px);margin-top:18px}.spa .lead{display:none}}
-
-/* 7: aquapark */
-.aqua{position:relative;z-index:1;min-height:calc(100svh + var(--r));color:#fff;padding:calc(var(--hd) + var(--vp) + var(--wv)) var(--pad) calc(var(--vp) + var(--r) + var(--gap));display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(24px,6vw,110px);align-content:end;align-items:end;isolation:isolate;overflow:hidden;background:#0a3a78}
-.aqua .bg{position:absolute;inset:-5% 0;height:110%;z-index:-2;object-position:60% 50%}
-.aqua:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,40,100,.88),rgba(7,40,100,.4) 62%,rgba(7,40,100,.1)),linear-gradient(0deg,rgba(5,30,80,.55),transparent 45%)}
-.aqua h2{font-size:clamp(42px,min(8.6vw,15svh),160px);line-height:.94;max-width:8em}
-.st{display:inline-flex;align-items:center;gap:10px;font-size:15px;margin-bottom:clamp(14px,3svh,32px)}.st:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold)}
-.aqua .lead{margin-top:clamp(12px,2.4svh,26px);opacity:.92}
-.af{display:grid;gap:0}.af div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px;align-items:baseline;padding:clamp(8px,1.8svh,18px) 0;border-top:1px solid rgba(255,255,255,.3)}
-.af b{font:400 clamp(30px,min(3.6vw,6.4svh),60px)/1 var(--disp);white-space:nowrap}.af span{font-size:clamp(14px,1.15vw,16.5px);line-height:1.4}
-.aqua .link{margin-top:18px;color:#fff;justify-self:start}
-@media(max-width:820px){.aqua{grid-template-columns:1fr;gap:20px}.aqua .lead{display:none}.aqua h2{font-size:clamp(40px,12.4vw,64px)}.aqua .link{margin-top:8px}.af div{padding:7px 0}.af b{font-size:27px}}
-
-/* 8: food, the evening */
-.food{background:var(--wine);color:#fff}
-.fg{display:grid;grid-template-columns:minmax(0,1.35fr) auto;gap:0 clamp(28px,7vw,130px);align-items:center}
-.food h2{font-size:clamp(34px,min(5vw,8.6svh),88px);max-width:12em}.food .lead{margin-top:clamp(8px,1.6svh,18px);opacity:.88}
-.fl{list-style:none;padding:0;margin-top:clamp(12px,2.8svh,44px)}.fl li{border-top:1px solid rgba(255,255,255,.22)}.fl li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
-.fl button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(6px,1.5svh,16px) 0;opacity:.5;transition:opacity .4s}
-.fl h3{font-size:clamp(22px,min(3vw,5svh),46px);transition:transform .6s var(--ease),color .4s}.fl .on button{opacity:1}.fl .on h3{transform:translateX(12px);color:#ffd77a}
-.fl span{font-size:15px;text-align:right;white-space:nowrap}.fl button span em{font-style:normal;color:#ffd9a0;margin-left:6px}.fl li.shut button{opacity:.38}.fl li.shut.on button{opacity:.7}
-.fd{margin-top:clamp(10px,2.2svh,24px);max-width:30em;min-height:3em;font-size:clamp(14.5px,1.25vw,18px);line-height:1.5}
-.fp{position:relative;width:clamp(230px,28vw,440px);aspect-ratio:3/4;max-height:calc(100svh - var(--hd) - var(--vp)*2 - var(--r));border-radius:var(--arch);overflow:hidden}.fp img{position:absolute;inset:0;opacity:0;transition:opacity .8s}.fp img.on{opacity:1}
-@media(max-width:820px){.fg{grid-template-columns:1fr}.fp{display:none}.food .lead{display:none}.fl span{font-size:13.5px;white-space:normal;max-width:8.5em}.fl button span em{display:block;margin:0}}
-
-/* 9: prices: a ticket you fill in */
-.prices{background:var(--steam)}
-.pg{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:0 clamp(28px,6vw,110px);align-items:center}
-.prices h2{font-size:clamp(34px,min(5.2vw,9svh),92px)}
-.prices .sub{margin-top:clamp(6px,1.2svh,12px);font-size:clamp(15px,1.2vw,18px);color:var(--soft)}
-.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,14px);margin:clamp(12px,2.4svh,26px) 0 clamp(8px,1.6svh,18px)}
-.ptabs button{position:relative;height:clamp(70px,13.5svh,140px);border-radius:70px 70px 18px 18px;overflow:hidden;color:#fff;font:400 clamp(17px,1.5vw,24px)/1 var(--disp);display:flex;align-items:flex-end;justify-content:center;padding:0 8px clamp(8px,1.4svh,14px);background:var(--deep) var(--im) center/cover;box-shadow:0 0 0 0 var(--gold);transition:box-shadow .35s var(--ease),transform .5s var(--ease),filter .35s;filter:saturate(.7) brightness(.8)}
-.ptabs button{isolation:isolate}.ptabs button:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 35%,rgba(4,22,15,.72))}
-.ptabs button{text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.ptabs button:hover{filter:none;transform:translateY(-3px)}
-.ptabs button[aria-pressed=true]{filter:none;box-shadow:0 0 0 3px var(--steam),0 0 0 5px var(--gold);background-color:var(--deep)}
-.ptabs button:nth-child(1){--im:url(assets/c9dcb6aa5b.webp)}.ptabs button:nth-child(2){--im:url(assets/8804297782.webp)}.ptabs button:nth-child(3){--im:url(assets/bff07f4ecb.webp)}
-#cf{display:grid;gap:clamp(6px,1.1svh,10px)}
-.rowf{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(6px,1.2svh,12px) clamp(14px,1.4vw,20px);border-radius:18px;background:var(--paper);box-shadow:0 1px 0 rgba(10,40,28,.05)}.rowf small{display:block;color:var(--soft);font-size:14px}
-.rowf .seg{background:var(--steam)}.rowf .seg button[aria-pressed=true]{background:var(--oak)}
-.step{display:flex;align-items:center;gap:6px;flex:none}.step button{width:44px;height:44px;border-radius:50%;background:var(--steam);font-size:22px;text-align:center;transition:background .25s,color .25s,transform .25s var(--ease)}.step button:hover{background:var(--oak);color:#fff}.step button:active{transform:scale(.92)}.step output{min-width:38px;text-align:center;font:400 29px/1 var(--disp)}
-select,.inp{min-height:52px;border-radius:14px;border:1.5px solid #9db3a6;background:#fff;padding:0 16px;width:100%;color:var(--ink)}.rowf select{max-width:21rem}
-.tk{position:relative;background:var(--deep);color:#fff;border-radius:34px;transform:rotate(1.1deg);box-shadow:0 30px 60px -28px rgba(4,30,20,.55);overflow:visible}
-.tk:before,.tk:after{content:"";position:absolute;top:var(--cut,68%);width:34px;height:34px;border-radius:50%;background:var(--steam);margin-top:-17px}.tk:before{left:-17px}.tk:after{right:-17px}
-.tkph{position:relative;height:clamp(110px,26svh,260px);border-radius:34px 34px 0 0;overflow:hidden}
-.tkph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
-.prices[data-t="0"] .tkph img:nth-child(1),.prices[data-t="1"] .tkph img:nth-child(2),.prices[data-t="2"] .tkph img:nth-child(3){opacity:1}
-.tkph:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--deep))}
-.tkb{padding:clamp(6px,1.4svh,16px) clamp(20px,2.2vw,34px) clamp(10px,2svh,22px)}
-#cw{font:400 clamp(20px,1.8vw,28px)/1.1 var(--disp)}
-.tk ul{padding:0;margin:clamp(6px,1.2svh,12px) 0 0;list-style:none;display:grid;gap:5px;font-size:clamp(13px,1.05vw,15.5px);color:rgba(255,255,255,.74)}.tk li{padding-left:16px;position:relative}.tk li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.tkcut{height:0;margin:0 22px;border-top:2px dashed rgba(255,255,255,.3)}
-.tkt{padding:clamp(10px,2svh,20px) clamp(20px,2.2vw,34px) clamp(16px,3svh,30px);display:grid;gap:clamp(4px,1svh,10px)}
-.tkt>span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
-.sum{font:400 clamp(48px,min(6.2vw,12svh),112px)/.95 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.sum small{font-size:.36em;letter-spacing:0;color:var(--gold)}
-#cb .btn{width:100%;justify-content:center}
-@media(max-width:820px){.pg{grid-template-columns:1fr;gap:14px}.prices .sub{display:none}.ptabs button{height:54px;border-radius:40px 40px 14px 14px;font-size:16px}.rowf{padding:4px 12px}.rowf>div:first-child{flex:1 1 120px}.rowf:has(.seg),.rowf:has(select){flex-wrap:wrap}.rowf select{max-width:none}.tk{transform:none;border-radius:26px}.tkph,.tk ul{display:none}.tk:before,.tk:after{display:none}.tkb{padding:14px 18px 6px}.tkt{padding:8px 18px 16px}.sum{font-size:46px}.step button{width:40px;height:40px}.prices h2{font-size:clamp(30px,9vw,44px)}}
-
-/* 10: tour */
-.tour h2{font-size:clamp(38px,min(6.2vw,11svh),104px)}
-.tour .m{clip-path:inset(var(--c,18%) round var(--cr,40px) var(--cr,40px) var(--cr,40px) var(--cr,40px))}
-
-/* 11: route: arch-shaped map with quick starts */
-.go{background:var(--paper)}
-.gg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:0 clamp(28px,5vw,96px);align-items:center}
-.go h2{font-size:clamp(34px,min(5.2vw,9svh),92px)}
-.go address{font-style:normal;display:flex;gap:12px;align-items:flex-start;font-size:clamp(15px,1.25vw,18px);margin-top:clamp(10px,2svh,22px);color:var(--soft)}.go address svg{flex:none;margin-top:2px;color:var(--oak)}
-.go form{display:grid;gap:10px;margin:clamp(12px,2.8svh,30px) 0 12px}.go label{font-weight:600}
-.go .fr{display:flex;gap:8px}.go .fr .inp{flex:1;min-width:0}.go .fr .btn{flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border-radius:99px;background:var(--steam);font-size:14.5px;font-weight:500;transition:background .25s,color .25s,transform .25s var(--ease)}.chips button:hover{background:var(--oak);color:#fff;transform:translateY(-2px)}.chips button[aria-pressed=true]{background:var(--oak);color:#fff}
-.gst{min-height:1.4em;font-size:14.5px;color:var(--soft)}
-.gact{display:flex;flex-wrap:wrap;gap:6px 22px}.gact .link{font-size:15px}
-.gmap{border-radius:clamp(120px,20vw,340px) clamp(120px,20vw,340px) var(--rr) var(--rr);overflow:hidden;min-height:clamp(260px,64svh,660px);background:var(--mist);position:relative;box-shadow:0 30px 60px -34px rgba(4,30,20,.5)}.gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media(max-width:820px){.gg{grid-template-columns:1fr;gap:16px}.gmap{min-height:52svh;border-radius:70px 70px 18px 18px}.go address{display:none}.go .fr{flex-direction:column}.chips button{min-height:36px;padding:0 12px;font-size:14px}.go form{margin:10px 0 6px}}
-
-/* 12: footer */
-.ask{background:var(--oak);color:#fff;overflow:hidden;min-height:100svh;justify-content:flex-start;padding-bottom:0}
-.ask:has(+ .lay){padding-bottom:0}
-.ask .g{display:grid;grid-template-columns:1.2fr 1fr;gap:34px clamp(30px,7vw,130px);margin-top:auto}
-.ask h2{font-size:clamp(34px,min(5vw,8.6svh),88px)}
-.ask form{display:grid;gap:10px}.ask form .btn{margin-top:12px}.ask .msg{min-height:3em}.ask label{font-weight:600}
-.ph2{display:grid;gap:18px;margin-top:clamp(18px,4svh,40px)}.ph2 a{font:400 clamp(30px,3.2vw,52px)/1 var(--disp);text-decoration:none}.ph2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}.ph2 span{display:block;font-size:15px}
-.nl{margin-top:clamp(18px,3.6svh,36px)}.nl a{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:baseline;text-decoration:none;padding:12px 0;border-top:1px solid rgba(255,255,255,.2)}.nl a:last-child{border-bottom:1px solid rgba(255,255,255,.2)}.nl h3{font-size:clamp(20px,1.8vw,28px)}.nl p{font-size:14.5px;opacity:.8}
-.fnav{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:clamp(40px,6svh,80px);font-size:15px}.fnav a{text-decoration:none;padding:4px 0;opacity:.85}.fnav a:hover{text-decoration:underline;opacity:1}
-.giant{font:400 var(--gw,22.4vw)/.74 var(--disp);letter-spacing:-.012em;margin:clamp(30px,4vw,70px) 0 0;white-space:nowrap;color:var(--gold);transform:translateY(.06em)}
-@media(max-width:820px){.ask .g{grid-template-columns:1fr}.ask{padding-bottom:0}}
-
-/* mobile bottom bar: only after the hero, two actions */
-.bar{display:none}
-@media(max-width:820px){.bar{position:fixed;z-index:40;inset:auto 0 0;display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(8,35,24,.94);backdrop-filter:blur(12px);transform:translateY(110%);transition:transform .5s var(--ease)}html.past .bar{transform:none}.bar .btn{min-height:48px;padding:0 8px;font-size:16px}
- .scene{padding-bottom:calc(var(--vp) + 62px)}.scene:has(+ .lay),.scene:has(+ .depth){padding-bottom:calc(var(--vp) + var(--r) + 62px)}.scene:has(+ .wvm){padding-bottom:calc(var(--vp) + var(--wv) + 62px)}
- .say{bottom:calc(36px + env(safe-area-inset-bottom))}.cue{display:none}.mt{bottom:calc(var(--vp) + 62px)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-
-@media(min-width:821px) and (max-height:780px){
- :root{--hd:56px;--vp:14px}
- .hotel h2,.food h2,.spt h2,.prices h2,.go h2{font-size:clamp(30px,min(4.6vw,7.6svh),70px)}
- .room .ph{height:clamp(150px,33svh,300px)}.rt h3{font-size:clamp(18px,3.2svh,26px);margin-top:8px}.rt p{font-size:13px}.rb b{font-size:22px}
- .fl h3{font-size:clamp(20px,4.1svh,34px)}.fl button{padding:clamp(4px,1svh,10px) 0}.food .fd{margin-top:8px}
- .spa .wide{height:clamp(56px,13svh,140px)}.spl a{padding:clamp(5px,1.1svh,10px) 0}
- .aqua h2{font-size:clamp(40px,min(7.4vw,13svh),120px)}
-}
-
-/* pinned scenes: each one rests on screen for a moment before the next slides over it */
-main>*{isolation:isolate}
-html.pin{--hold:clamp(260px,80svh,760px)}
-@media(max-width:820px){html.pin{--hold:clamp(200px,50svh,420px)}}
-html.pin main>.scene:not(:last-child){margin-bottom:var(--hold)}
-
-/* winter: the hero turns into a snowy blue-hour night; outdoor summer photos get a cold grade (swap in real winter photos via WINTER in the script) */
-html[data-season=winter] .sz{background:linear-gradient(180deg,rgba(70,120,190,.20),rgba(200,222,246,.06) 62%,rgba(236,244,255,.20))}
-html[data-season=winter] img[data-i=aqua],html[data-season=winter] img[data-k=aqua],html[data-season=winter] img[data-i=drone],html[data-season=winter] img[data-k=drone],html[data-season=winter] img[data-i=garden],html[data-season=winter] img[data-k=garden],html[data-season=winter] img[data-i=h2o],html[data-season=winter] img[data-k=h2o],html[data-season=winter] img[data-i=kids],html[data-season=winter] img[data-k=kids],html[data-season=winter] img[data-i=kneipp],html[data-season=winter] img[data-k=kneipp],html[data-season=winter] img[data-i=rocks],html[data-season=winter] img[data-k=rocks],html[data-season=winter] img[data-i=swim],html[data-season=winter] img[data-k=swim],html[data-season=winter] img[data-i=tap],html[data-season=winter] img[data-k=tap],html[data-season=winter] img[data-i=yin],html[data-season=winter] img[data-k=yin],html[data-season=winter] img[data-i=emerald],html[data-season=winter] img[data-k=emerald]{filter:saturate(.62) brightness(.93) contrast(1.04) hue-rotate(-10deg)}
-
-.go address svg{width:22px;height:22px;max-width:none}.chips svg{width:16px;height:16px;max-width:none;flex:none}
-.gact button.link{background:none;border:0;padding:0 0 1px;border-bottom:1px solid currentColor;cursor:pointer;font:inherit;font-size:15px;color:inherit}
-/* no layout work while the bore fills */
-.bore i{top:0;bottom:0;height:auto;clip-path:inset(calc(100% - var(--f,0%)) -60px -60px -60px)}
-
-</style>
-<script src="lib/gsap.min.js" defer></script>
-<script src="lib/ScrollTrigger.min.js" defer></script>
-<script src="lib/lenis.min.js" defer></script>
-<script src="lib/home.js" defer></script>
-<link rel="stylesheet" href="/lib/route/kroute.css?v=2">
+<title>Косино: термальні басейни, Grand Hotel і SPA на Закарпатті</title>
+<meta name="description" content="Сім басейнів із гарячою водою з глибини 1 200 метрів, Grand Hotel 5★, SPA, ресторани й аквапарк у 200-річному дубовому гаю.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f3ec">
+<meta property="og:title" content="Косино: термальні басейни, Grand Hotel і SPA на Закарпатті">
+<meta property="og:description" content="Сім басейнів із гарячою водою з глибини 1 200 метрів, Grand Hotel 5★, SPA, ресторани й аквапарк у 200-річному дубовому гаю.">
+<meta property="og:image" content="/assets/9e260c37db.webp">
+<link rel="icon" href="/assets/dd24ad9490.png">
+<link rel="preload" href="/assets/63154d5cc1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/ea5ee8bfa2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://kosino.ua">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
+<link rel="stylesheet" href="/s/base.css?v=7"><link rel="stylesheet" href="/s/site.css?v=7">
 </head>
 <body>
-<header class="top" id="top">
-  <a class="logo" href="#hero" aria-label="Косино, на початок"><img data-i="logo" alt="Косино"></a>
-  <nav aria-label="Головне меню"><a href="#pools">Басейни</a><a href="#hotel">Grand Hotel</a><a href="#prices">Ціни</a><a href="#go">Як доїхати</a></nav>
-  <div class="szn" id="szn" role="group" aria-label="Сезон"><i class="pill" aria-hidden="true"></i><button type="button" data-s="summer" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg><span>Літо</span></button><button type="button" data-s="winter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.6 4.4 12 6.6l2.4-2.2M9.6 19.6 12 17.4l2.4 2.2"/></svg><span>Зима</span></button></div>
-  <a class="btn gold" href="#hotel">Забронювати</a>
-  <button class="burger" id="mo" aria-label="Відкрити меню" aria-expanded="false"><span>Меню</span><i></i></button>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<a class="skip" href="#main">До змісту</a>
+<header class="hd" id="hd">
+  <a class="logo" href="/" aria-label="Косино, на головну"><img src="/assets/dd24ad9490.png" width="170" height="240" alt="" decoding="async" fetchpriority=high><span>Косино</span></a>
+  <nav aria-label="Основна навігація"><a href="/hotel/">Готель</a><a href="/vidnovlennia/">Відновлення</a><a href="/spa/">SPA</a><a href="/restorany/">Ресторани</a><a href="/aquapark/">Аквапарк</a><a href="/yak-doikhaty/">Як доїхати</a></nav>
+  <a class="btn" href="/booking/">Забронювати</a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
-<div class="menu" id="menu" aria-hidden="true">
-  <button id="mc">Закрити</button>
-  <div class="big"><a href="#rest">Відпочинок</a><a href="#water">Оздоровлення</a><a href="#pools">Басейни</a><a href="#map">Територія</a><a href="#hotel">Grand Hotel</a><a href="#spa">SPA &amp; Wellness</a><a href="#aqua">Аквапарк</a><a href="#food">Ресторани й бари</a><a href="#prices">Ціни</a><a href="#go">Як доїхати</a></div>
-  <div class="small"><a href="#ask">Контакти й новини</a><a href="https://kosino.ua/faq/" target="_blank" rel="noopener">FAQ</a><a href="https://kosino.ua/about/" target="_blank" rel="noopener">Про комплекс</a><a href="https://kosino.ua/en/" target="_blank" rel="noopener" lang="en">English</a></div>
+<div class="menu" id="menu" aria-label="Меню"><a href="/" aria-current="page">Головна</a><a href="/hotel/">Готель</a><a href="/vidnovlennia/">Відновлення</a><a href="/spa/">SPA</a><a href="/restorany/">Ресторани</a><a href="/aquapark/">Аквапарк</a><a href="/yak-doikhaty/">Як доїхати</a><div class="more"><a href="/#prices">Ціни</a><a href="/miy-den/">Мій день</a><a href="/sertyfikat/">Сертифікат</a></div><div class="mtel"><a href="tel:+380679075500"><small>Готель</small>067 907 55 00</a><a href="tel:+380679035500"><small>Басейни</small>067 903 55 00</a></div><a class="btn" href="/booking/">Забронювати <i aria-hidden="true"></i></a></div>
+<div class="ruler" id="ruler" aria-hidden="true"><b></b><span>0 м</span></div>
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="hsteam" aria-hidden="true"></canvas>
+  <div class="tx">
+    <p class="eyebrow">Косино · Закарпаття</p>
+    <h1 class="disp" data-split>Тепло, що піднялось з&nbsp;<em>1&nbsp;200&nbsp;метрів</em></h1>
+    <p class="lead" data-fade>Термальні басейни, готель і SPA в&nbsp;200-річному дубовому гаю. Приїжджайте на день або залишайтеся на кілька.</p>
+    <div class="cta" data-fade><a class="btn" href="/booking/">Забронювати номер <i aria-hidden="true"></i></a><a class="btn ghost" href="#prices">Скільки це коштує</a></div>
+  </div>
+  <div class="fig">
+    <div class="arch" id="harch"><img src="/assets/9e260c37db.webp" width="1440" height="837" alt="Золотий кран здоровʼя: фонтан із термальною водою посеред басейну" decoding="async" fetchpriority=high data-hero></div>
+    <div class="disc" data-fade><img src="/assets/c9dcb6aa5b.webp" width="1440" height="812" alt="Басейн H₂O у формі молекули води згори" decoding="async" fetchpriority=high></div>
+    <span class="cap" aria-hidden="true">Золотий кран здоровʼя</span>
+  </div>
+  <div class="facts3" data-fade>
+    <div><b>37–38&nbsp;°C</b><span>вода в термальних басейнах</span></div>
+    <div><b>7</b><span>басейнів, у кожного свій настрій</span></div>
+    <div><b>5★</b><span>Grand Hotel поруч із басейнами</span></div>
+  </div>
+</section>
+
+<section class="pools" id="pools" data-bg="paper">
+  <div class="top"><h2 class="h2" data-split>Сім басейнів, сім настроїв</h2><p>Гарячі, прохолодні й дитячі. Від тихого гідромасажу до семи кроків по камінцях у Ванні Кнайпа.</p></div>
+  <div class="pgrid"><div class="pstick" aria-hidden="true"><div class="arch" id="pst"><img src="/assets/e1dab13d21.webp" width="1440" height="804" alt="Смарагдовий" class="on" decoding="async" loading=lazy><img src="/assets/9e260c37db.webp" width="1440" height="837" alt="Золотий кран здоровʼя" decoding="async" loading=lazy><img src="/assets/c9dcb6aa5b.webp" width="1440" height="812" alt="H₂O з аквабаром" decoding="async" loading=lazy><img src="/assets/ec46cea29b.webp" width="1440" height="812" alt="Плавальний" decoding="async" loading=lazy><img src="/assets/6148eb3a9f.webp" width="1086" height="837" alt="Дитячий" decoding="async" loading=lazy><img src="/assets/e8738ef9bb.webp" width="1440" height="832" alt="Інь-Ян" decoding="async" loading=lazy><img src="/assets/78af08f091.webp" width="1440" height="832" alt="Ванна Кнайпа" decoding="async" loading=lazy></div><div class="pcap" aria-hidden="true"><span id="pcn">Смарагдовий</span><b id="pct">+38 °C</b></div></div><ul class="plist" id="plist"><li data-i="0" data-n="Смарагдовий" data-t="+38 °C"><span class="n">01</span><div><h3>Смарагдовий</h3><p>Гаряча вода просто неба: гідромасаж для спини й ніг і тиха музика.</p></div><span class="t">+38 °C</span><div class="pm"><img src="/assets/e1dab13d21.webp" width="1440" height="804" alt="Смарагдовий" decoding="async" loading=lazy></div><div class="f"><span>Глибина <b>1,3 м</b></span><span>Площа <b>280 м²</b></span><span>Купатися <b>до 20 хв</b></span></div></li><li data-i="1" data-n="Золотий кран здоровʼя" data-t="+38 °C"><span class="n">02</span><div><h3>Золотий кран здоровʼя</h3><p>Велетенський кран, з якого ллється термальна вода, і джакузі у формі келиха, чашки та пляшки.</p></div><span class="t">+38 °C</span><div class="pm"><img src="/assets/9e260c37db.webp" width="1440" height="837" alt="Золотий кран здоровʼя" decoding="async" loading=lazy></div><div class="f"><span>Глибина <b>1,6 м</b></span><span>Площа <b>1 133 м²</b></span><span>Купатися <b>до 20 хв</b></span></div></li><li data-i="2" data-n="H₂O з аквабаром" data-t="+10…25 °C"><span class="n">03</span><div><h3>H₂O з аквабаром</h3><p>Прісний басейн у формі молекули води з барною стійкою на 27 метрів, найдовшою в Україні.</p></div><span class="t">+10…25 °C</span><div class="pm"><img src="/assets/c9dcb6aa5b.webp" width="1440" height="812" alt="H₂O з аквабаром" decoding="async" loading=lazy></div><div class="f"><span>Глибина <b>1,2 м</b></span><span>Площа <b>1 385 м²</b></span></div></li><li data-i="3" data-n="Плавальний" data-t="+10…25 °C"><span class="n">04</span><div><h3>Плавальний</h3><p>Пʼять доріжок по 25 метрів для тих, кому лежати нудно.</p></div><span class="t">+10…25 °C</span><div class="pm"><img src="/assets/ec46cea29b.webp" width="1440" height="812" alt="Плавальний" decoding="async" loading=lazy></div><div class="f"><span>Глибина <b>1,6 м</b></span><span>Площа <b>312 м²</b></span></div></li><li data-i="4" data-n="Дитячий" data-t="+31 °C"><span class="n">05</span><div><h3>Дитячий</h3><p>Плавний спуск і гірка-восьминіг із термальним фонтаном нагорі.</p></div><span class="t">+31 °C</span><div class="pm"><img src="/assets/6148eb3a9f.webp" width="1086" height="837" alt="Дитячий" decoding="async" loading=lazy></div><div class="f"><span>Глибина <b>40 см</b></span><span>Площа <b>280 м²</b></span><span>Купатися <b>до 20 хв</b></span></div></li><li data-i="5" data-n="Інь-Ян" data-t="+40 / +10 °C"><span class="n">06</span><div><h3>Інь-Ян</h3><p>Дві ванни поруч, гаряча й холодна: по 20 хвилин у кожній.</p></div><span class="t">+40 / +10 °C</span><div class="pm"><img src="/assets/e8738ef9bb.webp" width="1440" height="832" alt="Інь-Ян" decoding="async" loading=lazy></div><div class="f"><span>Глибина <b>40 см</b></span><span>Площа <b>280 м²</b></span><span>Купатися <b>20 + 20 хв</b></span></div></li><li data-i="6" data-n="Ванна Кнайпа" data-t="+38 / +10 °C"><span class="n">07</span><div><h3>Ванна Кнайпа</h3><p>Сімнадцять кроків по камінцях то в гарячій, то в холодній воді.</p></div><span class="t">+38 / +10 °C</span><div class="pm"><img src="/assets/78af08f091.webp" width="1440" height="832" alt="Ванна Кнайпа" decoding="async" loading=lazy></div><div class="f"><span>Глибина <b>20 см</b></span><span>Площа <b>60 м²</b></span><span>Купатися <b>17 × 1 хв</b></span></div></li></ul></div>
+  <p class="pmore"><a class="btn ghost" href="/vidnovlennia/">Чим корисна ця вода <i aria-hidden="true"></i></a></p>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mqr" data-dir="-1"><span>Гаряча вода · Дубовий гай · Закарпаття · 1&nbsp;200&nbsp;метрів ·&nbsp;</span><span>Гаряча вода · Дубовий гай · Закарпаття · 1&nbsp;200&nbsp;метрів ·&nbsp;</span></div><div class="mqr o" data-dir="1"><span>Сім басейнів · Grand Hotel · SPA &amp; Wellness · Аквапарк ·&nbsp;</span><span>Сім басейнів · Grand Hotel · SPA &amp; Wellness · Аквапарк ·&nbsp;</span></div></div>
+
+<section class="hotel" id="hotel" data-bg="paper">
+  <div class="hcol"><div class="big" data-mask><img src="/assets/10b176b20f.webp" width="1150" height="639" alt="Мансарда Сімейний Делюкс у Grand Hotel Kosino" decoding="async" loading=lazy data-par><span class="tag">Grand Hotel Kosino</span></div><div class="sm" data-mask><img src="/assets/8804297782.webp" width="1150" height="684" alt="Королівський номер Grand Hotel Kosino" decoding="async" loading=lazy></div></div>
+  <div class="hr"><p class="eyebrow">Готель</p><h2 class="h2" data-split>Прокинутися поруч із термальною водою</h2>
+    <p class="lead2">У вартість номера вже входять басейни Косино, SPA &amp; Wellness, повний пансіон, тренажерна зала, дитячий клуб і паркінг з охороною.</p>
+    <ul class="rt" aria-label="Ціна за добу"><li><b>Мансарда Романтік<small>2 дорослих</small></b><span class="pr"><span data-num="13000">13 000</span><small>грн</small></span></li><li><b>Мансарда Делюкс<small>2 дорослих</small></b><span class="pr"><span data-num="15000">15 000</span><small>грн</small></span></li><li><b>Сімейний<small>2 дорослих + 2 дітей</small></b><span class="pr"><span data-num="18000">18 000</span><small>грн</small></span></li><li><b>Сімейний Делюкс<small>2 дорослих + 2 дітей</small></b><span class="pr"><span data-num="20000">20 000</span><small>грн</small></span></li><li><b>Люкс<small>2 дорослих + 2 дітей</small></b><span class="pr"><span data-num="22000">22 000</span><small>грн</small></span></li><li><b>Королівський<small>2 дорослих + 2 дітей</small></b><span class="pr"><span data-num="25000">25 000</span><small>грн</small></span></li></ul>
+    <p class="note">Ціна за добу для вказаної кількості гостей, період до 30.12 і з 06.01. На 31.12–02.01 і 03.01–05.01 діють інші тарифи. Туристичний збір 43,24 грн з особи за добу сплачується окремо.</p>
+    <div><a class="btn" href="/booking/">Обрати дати <i aria-hidden="true"></i></a> <a class="lnk" style="margin-left:18px" href="/hotel/">Усі 11 номерів з фото</a></div>
+  </div>
+</section>
+
+<section class="rteaser" id="recovery" data-bg="mist">
+  <div class="arch" data-mask><img src="https://kosino.ua/wp-content/uploads/2026/12/thermal-emeraldpool-01-kosino.jpeg.webp" width="1448" height="1086" alt="Смарагдовий термальний басейн Косино" decoding="async" loading=lazy data-par></div>
+  <div><p class="eyebrow">Відновлення</p><h2 class="h2" style="margin-top:14px" data-split>Вода, яку визнали лікувальною</h2>
+    <p class="lead" style="margin-top:18px">Між купаннями ви просто відпочиваєте, а вода тим часом працює. Окрема сторінка пояснює, як і кому вона допомагає.</p>
+    <ul><li><b>Висновок МОЗ України</b><span>№99 від 2006 року</span></li><li><b>Суглоби, судини, нервова система</b><span>основні показання</span></li><li><b>15–20 хвилин</b><span>до трьох разів на день</span></li></ul>
+    <a class="btn" href="/vidnovlennia/">Як вода відновлює <i aria-hidden="true"></i></a></div>
+</section>
+
+<section class="spa" id="spa" data-bg="mist">
+  <div class="mos"><div class="a" data-mask><img src="/assets/6b41cf70d7.webp" width="724" height="837" alt="Мозаїчна парна Королівських саун" decoding="async" loading=lazy data-par></div><div class="b" data-mask><img src="/assets/6631d42ec0.webp" width="1111" height="837" alt="Критий басейн Wellness" decoding="async" loading=lazy></div><div class="c" data-mask><img src="/assets/a7517e1760.webp" width="718" height="837" alt="Масаж" decoding="async" loading=lazy></div></div>
+  <div class="spt"><p class="eyebrow">SPA &amp; Wellness</p><h2 class="h2" style="margin-top:14px" data-split>Тепло, яке залишається надовго</h2>
+    <p class="lead2" style="margin-top:18px">Після термальної води: парні, соляна кімната, джакузі на терасі й масаж.</p>
+    <ul class="spl"><li><a href="/spa/#saunas"><b>Королівські сауни</b><span>Щодня 10:00–19:00, для всіх гостей курорту</span></a></li>
+    <li><a href="/spa/#wellness"><b>Територія Wellness</b><span>Гостям готелю безкоштовно, іншим від 3&nbsp;000&nbsp;грн за 3&nbsp;години</span></a></li>
+    <li><a href="/spa/#massage"><b>Масаж</b><span>09:00–20:00, за записом</span></a></li></ul>
+  </div>
+</section>
+
+<section class="aqua" id="aqua" data-bg="paper" style="margin-top:clamp(70px,12svh,150px)">
+  <div class="fr"><img src="/assets/8ef87ecae1.webp" width="1440" height="832" alt="Аквапарк Косино згори: гірки та басейн" decoding="async" loading=lazy>
+    <div class="in"><div><span class="chip">Сезон 2026 завершено, відкриття влітку 2027</span><h2 data-split>Власне море в&nbsp;серці Закарпаття</h2></div>
+    <div class="aq3"><div><b>135&nbsp;м</b><span>«Анаконда», найдовша гірка. Від 16 років</span></div><div><b>1&nbsp;280&nbsp;м²</b><span>Басейн «Хвиля», глибина 1,5 м</span></div><div><b>до&nbsp;10</b><span>Окрема аквазона для малечі до 10 років, під наглядом батьків</span></div></div><a class="btn light" href="/aquapark/">Усі гірки й емоції <i aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="food" id="food" data-bg="paper">
+  <p class="eyebrow">Смак</p><h2 class="h2" style="margin-top:14px;max-width:14em" data-split>Бограч, палинка й&nbsp;бар просто у воді</h2>
+  <div class="fgrid">
+    <article><div class="im" data-mask><img src="/assets/b75a6d323a.webp" width="724" height="837" alt="Ресторан Iváncsó Birtok" decoding="async" loading=lazy></div><h3>Iváncsó Birtok</h3><p class="tm">Щодня 07:30–21:00</p><p>Угорська національна кухня: бограч, гуляш, торгоня, дичина. Тут харчуються гості готелю.</p></article>
+    <article><div class="im" data-mask><img src="/assets/7acea988bc.webp" width="1000" height="564" alt="Сервіровка столу" decoding="async" loading=lazy></div><h3>Лобі-бар</h3><p class="tm">Щодня 09:00–20:00</p><p>Кава, авторські коктейлі та свіжа випічка біля головного входу.</p></article>
+    <article><div class="im" data-mask><img src="/assets/c9dcb6aa5b.webp" width="1440" height="812" alt="Басейн H₂O з аквабаром" decoding="async" loading=lazy></div><h3>Аква-бар</h3><p class="tm">Улітку 10:00–19:00</p><p>Коктейлі, не виходячи з басейну H₂O, за стійкою на 27 метрів.</p></article>
+  </div>
+  <p class="pmore"><a class="btn ghost" href="/restorany/">Усі ресторани й бари <i aria-hidden="true"></i></a></p>
+</section>
+
+<div class="duo">
+  <a class="tcard" href="/miy-den/" data-in><img src="https://kosino.ua/wp-content/uploads/2026/12/wellness-outdoor-jacuzzi-01-kosino.jpeg.webp" alt="" loading=lazy decoding="async"><p class="eyebrow">Планувальник</p><b>Мій день у Косино</b><span>Оберіть, що вам до душі, і отримайте план дня з годинами роботи басейнів, саун і ресторанів.</span></a>
+  <a class="tcard" href="/sertyfikat/" data-in><img src="https://kosino.ua/wp-content/uploads/2026/05/room-royal-bedroom-02-grand-hotel-kosino.jpg.webp" alt="" loading=lazy decoding="async"><p class="eyebrow">Подарунок</p><b>Сертифікат у Косино</b><span>День у басейнах, SPA чи ніч у Grand Hotel. Зберіть сертифікат за хвилину.</span></a>
 </div>
-<div class="peek" id="peek" aria-hidden="true"></div>
-<main>
 
-<section class="hero" id="hero">
-  <h1 class="sr">Косино: оздоровчо-рекреаційний комплекс на термальних водах Закарпаття</h1>
-  <div class="stage" id="stage"><div class="sz" aria-hidden="true"></div><canvas class="snow" id="snow" aria-hidden="true"></canvas>
-    <div class="plate pz"><img data-i="sky" alt=""></div>
-    <div class="nightsky"><canvas id="stars"></canvas></div>
-    <div class="word" id="word" aria-hidden="true"></div>
-    <div class="plate pf"><img data-i="front" alt="Золотий кран здоровʼя: фонтан із термальною водою посеред басейну"><img class="n" data-i="night" alt=""><div class="stream"></div></div>
-    <canvas id="steam"></canvas>
-    <div class="shade"></div>
-    <div class="say">
-      <div class="two"><p class="noon">Гаряча вода з глибини 1&nbsp;200&nbsp;метрів, готель і&nbsp;SPA у&nbsp;200-річному дубовому гаю</p><p class="eve">А ввечері залишайтеся в&nbsp;готелі: басейни вже входять у&nbsp;вартість номера</p></div>
-      <span class="cue" aria-hidden="true">Гортайте</span>
-    </div>
+<section class="prices" id="prices" data-bg="mist">
+  <p class="eyebrow">Ціни</p><h2 class="h2" style="margin-top:14px" data-split>Скільки це коштує</h2>
+  <div class="pr3">
+    <div><h3>Басейни</h3><ul class="led"><li><span>Дорослий, 3 години</span><b>1 300 грн</b></li><li><span>Дорослий, без обмежень</span><b>2 300 грн</b></li><li><span>Діти до 150 см</span><b>безкоштовно</b></li><li><span>Кожні додаткові 30 хвилин</span><b>250 грн</b></li><li><span>Учасники бойових дій, 3 години</span><b>700 грн</b></li><li><span>Учасники бойових дій, без обмежень</span><b>1 400 грн</b></li></ul><p class="nt">Для груп від 12 дорослих є знижка, уточніть телефоном.</p></div>
+    <div><h3>Територія Wellness</h3><ul class="led"><li><span>Дорослий, 3 години</span><b>3 000 грн</b></li><li><span>Дорослий, без обмежень</span><b>5 000 грн</b></li><li><span>Дитина, 3 години</span><b>1 000 грн</b></li><li><span>Дитина, без обмежень</span><b>2 000 грн</b></li><li><span>Гостям готелю</span><b>безкоштовно</b></li></ul></div>
+    <div><h3>Grand Hotel</h3><p class="from">від 13&nbsp;000<small>грн за добу</small></p><p style="color:var(--soft);font-size:15.5px">Для двох дорослих, повний пансіон, басейни та SPA включено. Остаточна вартість залежить від номера, кількості гостей і дат.</p><p style="margin-top:18px"><a class="lnk" href="/hotel/">Усі номери й ціни</a></p></div>
   </div>
+  <div class="foot"><p>Актуальні тарифи й акції завжди на сторінці бронювання та за телефоном.</p><a class="btn" href="/booking/">Забронювати <i aria-hidden="true"></i></a></div>
 </section>
 
-<section class="scene lay days" id="rest">
-  <h2>Оберіть свій день</h2>
-  <ul class="idx" id="idx">
-    <li><a href="#pools" data-img="h2o"><span class="n">01</span><b>Відпочити</b><p>Сім басейнів, ресторани й номери в одному місці. Вхід на 3 години для дорослого 1&nbsp;300&nbsp;грн, діти до 150&nbsp;см безкоштовно.</p><i class="arr"></i></a></li>
-    <li><a href="#water" data-img="rocks"><span class="n">02</span><b>Відновитися</b><p>Мінеральна вода 37–38&nbsp;°C, яку МОЗ України визнало лікувальною. Купання по 15–20&nbsp;хвилин, до трьох разів на день.</p><i class="arr"></i></a></li>
-    <li><a href="#aqua" data-img="aqua"><span class="n">03</span><b>Розігнатися</b><p>Аквапарк із гірками до 135&nbsp;метрів завдовжки та басейном-хвилею. Працює лише влітку, сезон 2026 завершено.</p><i class="arr"></i></a></li>
-  </ul>
+<section class="vteaser" id="visit" data-bg="paper">
+  <div><p class="eyebrow">Дорога</p><h2 class="h2" style="margin-top:14px" data-split>Приїздіть</h2>
+    <p class="lead" style="margin-top:18px">Закарпатська область, Берегівський район, село Косонь, Урочище&nbsp;1. Маршрут від вашого міста чи адреси прокладемо прямо на сайті.</p>
+    <div class="cities"><a href="/yak-doikhaty/#from=Ужгород">Ужгород</a><a href="/yak-doikhaty/#from=Мукачево">Мукачево</a><a href="/yak-doikhaty/#from=Львів">Львів</a><a href="/yak-doikhaty/#from=Київ">Київ</a><a href="/yak-doikhaty/#from=Будапешт">Будапешт</a></div>
+    <a class="btn" href="/yak-doikhaty/">Прокласти маршрут <i aria-hidden="true"></i></a></div>
+  <div class="ph3"><p class="eyebrow" style="padding-bottom:16px">Телефони</p>
+    <a href="tel:+380679075500"><span>Готель і групи</span><b>067 907 55 00</b></a>
+    <a href="tel:+380679035500"><span>Відвідування басейнів</span><b>067 903 55 00</b></a>
+    <a class="btn" href="/booking/">Забронювати онлайн <i aria-hidden="true"></i></a></div>
 </section>
-
-<section class="depth" id="water">
-  <div class="dst" id="dst">
-    <div class="earth" id="earth"></div>
-    <h2 class="dtitle" id="dt">Звідки береться ця вода</h2>
-    <div class="count" id="cnt"><b>0</b><span>метрів під дубовим гаєм</span></div><p class="cond">Розріз художній, порядок порід умовний</p>
-    <div class="surf" id="surf"><img data-i="tap" alt="Золотий кран здоровʼя"><div><h2>37–38&nbsp;°C у&nbsp;басейні</h2><p class="lead">Вода піднімається гарячою з 1&nbsp;200 метрів. У басейні, після природного змішування, вона саме така, як тепло людського тіла.</p><button class="link" id="medbtn" type="button">Лікувальна вода: показання й протипоказання</button></div></div>
-  </div>
-</section>
-
-<section class="pools wvm" id="pools" aria-roledescription="карусель">
-  <div class="pbg" id="pbg"></div>
-  <div class="live" id="live"><i></i><span></span></div>
-  <h2>Сім басейнів, сім різних температур і настроїв</h2>
-  <div class="ptext" aria-live="polite"><h3 id="pn"></h3><p id="pd"></p><dl class="facts" id="pf"></dl></div>
-  <div class="ring" id="ring"><svg viewBox="-550 -550 1100 1100" fill="none" stroke="#9fe0ea" stroke-opacity=".55" stroke-width="2"><circle r="330" cx="70"/><circle r="386" cx="70" stroke-opacity=".25"/></svg></div>
-</section>
-
-<section class="lay map" id="map">
-  <div class="mv" id="tm"><div class="w" id="tw"><img data-i="garden" alt="Територія Косино згори"><div class="tip" id="tip"></div></div></div>
-  <div class="mt"><h2>Уся територія з висоти</h2><p id="mhint">Торкніться позначки, щоб побачити, що тут є.</p></div>
-</section>
-
-<section class="scene lay hotel hold" id="hotel">
-  <div class="ht"><h2>Grand Hotel Kosino, за&nbsp;крок від гарячої води</h2>
-    <div class="hd"><div class="seg" id="per" aria-label="Дати заїзду"></div><p class="incl">Ціна за добу для вказаної кількості гостей. Уже у вартості: басейни Косино, SPA &amp; Wellness, повний пансіон, тренажерна зала, дитячий клуб, паркінг з охороною. <a class="link" href="https://kosino.ua/hotel/" target="_blank" rel="noopener">Усі номери</a></p></div></div>
-  <div class="film" id="arc" tabindex="0" aria-label="Номери готелю"></div>
-</section>
-
-<section class="scene lay spa hold" id="spa">
-  <div class="spg">
-    <div class="arch"><img data-i="msauna" alt="Мозаїчна парна Королівських саун" data-par></div>
-    <div class="spt"><h2>Тепло, яке залишається надовго</h2><p class="lead">Парні, соляна кімната, джакузі на терасі та масаж одразу після термального басейну.</p>
-      <ul class="spl">
-        <li><a href="https://kosino.ua/saunas/" target="_blank" rel="noopener"><b>Королівські сауни</b><span>Щодня 10:00–19:00, для всіх гостей курорту</span></a></li>
-        <li><a href="https://kosino.ua/wellness/" target="_blank" rel="noopener"><b>Територія Wellness</b><span>Гостям готелю безкоштовно, іншим від 3&nbsp;000&nbsp;грн за 3&nbsp;години</span></a></li>
-        <li><a href="https://kosino.ua/wellness/" target="_blank" rel="noopener"><b>Сауна з видом на сад</b><span>На території Wellness</span></a></li>
-        <li><a href="https://kosino.ua/masazhni-proczedury/" target="_blank" rel="noopener"><b>Масаж</b><span>09:00–20:00, за записом</span></a></li>
-      </ul>
-      <div class="wide"><img data-i="indoor" alt="Критий басейн Wellness"></div>
-    </div>
-  </div>
-</section>
-
-<section class="aqua wvm" id="aqua">
-  <img class="bg" data-i="aqua" alt="Аквапарк Косино згори" data-par>
-  <div><span class="st" id="aqst">Сезон 2026 завершено</span><h2>Власне море в серці Закарпаття</h2><p class="lead">Відкриємося влітку 2027.</p></div>
-  <div class="af"><div><b>135&nbsp;м</b><span>Найдовша гірка, «Анаконда». Від 16 років</span></div><div><b>1&nbsp;280&nbsp;м²</b><span>Басейн «Хвиля», глибина 1,5 м</span></div><div><b>до 10 років</b><span>Окрема аквазона для малечі, під наглядом батьків</span></div><button class="link" id="slbtn" type="button">Усі гірки й вікові обмеження</button></div>
-</section>
-
-<section class="scene lay food hold" id="food">
-  <div class="fg"><div><h2>Бограч, палинка й&nbsp;бар просто у воді</h2><p class="lead">Угорська кухня Закарпаття щодня, літні тераси в сезон.</p><ul class="fl" id="fl"></ul><p class="fd" id="fd" aria-live="polite"></p></div><div class="fp" id="fp"></div></div>
-</section>
-
-<section class="scene lay prices hold" id="prices">
-  <div class="pg">
-    <div class="pl"><h2>Скільки це коштує</h2><p class="sub">Оберіть, що вас цікавить, і порахуйте до гривні</p>
-      <div class="ptabs" id="ctab" role="group" aria-label="Що рахуємо"></div>
-      <div id="cf"></div></div>
-    <aside class="tk" aria-label="Розрахунок">
-      <div class="tkph" aria-hidden="true"><img data-i="h2o" alt=""><img data-i="royal" alt=""><img data-i="sauna" alt=""></div>
-      <div class="tkb"><p id="cw"></p><ul id="cl"></ul></div>
-      <div class="tkcut" aria-hidden="true"></div>
-      <div class="tkt"><span>Разом</span><div class="sum" id="cs" aria-live="polite"></div><div id="cb"></div></div>
-    </aside>
-  </div>
-</section>
-
-<section class="tour" id="tour"><div class="s" id="ts"><div class="m"><img data-i="drone" alt="Садиба Косино з дрона"><video id="vid" muted loop playsinline preload="none"></video></div><div class="c"><h2>Прогуляйтеся, ще не виїхавши з дому</h2><a class="btn gold" href="https://w.karpaty3d.com/flash/panorams2/Beregovo/t-vodu/vtour/tour.html" target="_blank" rel="noopener">Відкрити 3D-тур</a></div></div></section>
-
-<section class="scene lay go hold" id="go">
-  <div class="gg">
-    <div class="gl"><h2>Як доїхати</h2>
-      <address><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Закарпатська область, Берегівський район, село Косонь, Урочище 1</span></address>
-      <form id="gf"><label for="from">Звідки ви їдете?</label>
-        <div class="fr"><input class="inp" id="from" placeholder="Місто, вулиця й номер будинку" autocomplete="off"><button class="btn dark">Прокласти маршрут</button></div>
-        <div class="chips" id="gch" role="group" aria-label="Швидкий вибір"><button type="button" data-c="Ужгород">Ужгород</button><button type="button" data-c="Мукачево">Мукачево</button><button type="button" data-c="Берегове">Берегове</button><button type="button" data-c="Львів">Львів</button><button type="button" data-c="Київ">Київ</button><button type="button" data-c="Будапешт">Будапешт</button><button type="button" id="geo"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.8"/></svg>Де я</button></div>
-        <p class="gst" id="gst" role="status"></p></form><div id="gres" hidden></div>
-      <div class="gact"><button type="button" class="link" id="gcopy">Скопіювати адресу</button></div>
-    </div>
-    <div class="gmap" id="gmapc" aria-label="Карта маршруту до Косино"></div>
-  </div>
-</section>
-
-<footer class="scene lay ask" id="ask">
-  <div class="g"><div><h2>Залиште номер, і&nbsp;ми передзвонимо</h2><div class="ph2"><p><span>Готель і групи</span><a href="tel:+380679075500">067 907 55 00</a></p><p><span>Відвідування басейнів</span><a href="tel:+380679035500">067 903 55 00</a></p></div></div>
-  <div><form id="af" novalidate><label for="nm">Імʼя</label><input class="inp" id="nm" autocomplete="name"><label for="tl">Телефон</label><input class="inp" id="tl" type="tel" inputmode="tel" autocomplete="tel" placeholder="067 000 00 00"><button class="btn gold">Чекаю на дзвінок</button><p class="msg" id="am" role="status"></p></form>
-  <div class="nl" id="news"><a href="https://kosino.ua/news/bronyuvannya-na-novorichni-dni-v-kosyno/" target="_blank" rel="noopener"><h3>Новий рік у термальному басейні</h3><p>31 грудня – 2 січня, мінімум дві доби</p></a>
-  <a href="https://kosino.ua/news/taryf-svyatkovyj-zi-znyzhkoyu-10-dlya-imenynnykiv/" target="_blank" rel="noopener"><h3>Іменинникам −10% на готель</h3><p>Святкуйте день народження у Grand Hotel</p></a>
-  <a href="https://kosino.ua/news/wellness-bez-prozhyvannya-v-goteli/" target="_blank" rel="noopener"><h3>Wellness без проживання</h3><p>Від 3&nbsp;000&nbsp;грн за три години</p></a></div></div></div>
-  <div class="fnav"><a href="#rest">Відпочинок</a><a href="#water">Оздоровлення</a><a href="#aqua">Аквапарк</a><a href="#hotel">Grand Hotel</a><a href="#spa">SPA &amp; Wellness</a><a href="#prices">Ціни</a><a href="https://kosino.ua/vacancy/" target="_blank" rel="noopener">Вакансії</a><a href="https://kosino.ua/oferta/" target="_blank" rel="noopener">Публічна оферта</a><a href="https://www.instagram.com/kosino_termal/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/KosinoTermalniVody/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@kosino2012" target="_blank" rel="noopener">TikTok</a></div>
-  <div class="giant" aria-hidden="true">КОСИНО</div>
-</footer>
 </main>
-<div class="bar"><a class="btn glass" href="#prices">Ціни</a><a class="btn gold" href="#hotel">Забронювати</a></div>
-
-<dialog id="med" aria-labelledby="medh"><form method="dialog"><button class="x" aria-label="Закрити">×</button></form><div class="in"><div class="med">
-  <div><h2 id="medh">Лікувальна. Офіційно</h2><p class="lead" style="margin-top:22px">Бальнеологічний висновок МОЗ України №99 від 12 грудня 2006 року рекомендує косинську воду для зовнішнього застосування.</p>
-  <div class="warn"><p><b>Як купатися:</b> 15–20 хвилин за раз, до трьох разів на день.</p><p style="margin-top:10px"><b>Не можна:</b> при відкритих ранах, видимих захворюваннях шкіри та хворобах у стадії загострення. Якщо маєте сумніви, порадьтеся з лікарем.</p></div><a class="btn dark" href="https://kosino.ua/water/" target="_blank" rel="noopener">Склад води та документи</a></div>
-  <ul><li>Суглоби та хребет<small>Артрит, артроз, остеохондроз, наслідки травм</small></li><li>Серце та судини<small>Гіпотонія, гіпертонічна хвороба І–ІІ ступеня, атеросклероз</small></li><li>Нервова система<small>Радикуліт, неврози, мігрень, безсоння</small></li></ul></div></div></dialog>
-<dialog id="slides" aria-labelledby="slh"><form method="dialog"><button class="x" aria-label="Закрити">×</button></form><div class="in"><h2 id="slh" style="font-size:clamp(30px,4vw,56px)">Гірки аквапарку</h2><p class="lead" style="margin-top:14px">Для малечі до 10 років є окрема аквазона, під наглядом батьків.</p><ul class="sl" id="sl"></ul></div></dialog>
-
-<script src="/lib/route/kroute.js?v=2"></script>
-<script>
-const IMG={"aqua": "assets/8ef87ecae1.webp", "charda": "assets/b75a6d323a.webp", "drone": "assets/35a2df8784.webp", "earth": "assets/8cd943598e.webp", "eiffel": "assets/4ef9cd663a.webp", "emerald": "assets/e1dab13d21.webp", "fdelux": "assets/10b176b20f.webp", "front": "assets/4e59171f59.webp", "garden": "assets/55c8b700e6.webp", "h2o": "assets/c9dcb6aa5b.webp", "incl": "assets/a4ca9224cf.webp", "indoor": "assets/6631d42ec0.webp", "kids": "assets/6148eb3a9f.webp", "kneipp": "assets/78af08f091.webp", "logo": "assets/dd24ad9490.png", "massage": "assets/a7517e1760.webp", "mdelux": "assets/bf31f0491d.webp", "msauna": "assets/6b41cf70d7.webp", "night": "assets/584f8cf412.webp", "rocks": "assets/96322dc374.webp", "romantic": "assets/f2c3a49b34.webp", "royal": "assets/8804297782.webp", "sauna": "assets/bff07f4ecb.webp", "sky": "assets/240733c3c2.jpg", "swim": "assets/ec46cea29b.webp", "table": "assets/7acea988bc.webp", "tap": "assets/9e260c37db.webp", "terrace": "assets/1a4d8a49f9.webp", "yin": "assets/e8738ef9bb.webp"};
-</script>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mob=()=>innerWidth<=820,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const pic=(n,alt='')=>`<img data-k="${n}" src="${IMG[n]}" alt="${alt}" ${IMGD[n]?`width="${IMGD[n][0]}" height="${IMGD[n][1]}"`:""} decoding="async">`,uah=n=>n.toLocaleString('uk-UA').replace(/[\s  ]/g,'\u00a0'),BOOK='https://booking-new.kosino.ua/booking';
-const IMGD={"aqua": [1440, 832], "charda": [724, 837], "drone": [1440, 811], "earth": [1440, 5040], "eiffel": [470, 1123], "emerald": [1440, 804], "fdelux": [1150, 639], "front": [2000, 1948], "garden": [1440, 812], "h2o": [1440, 812], "incl": [1150, 665], "indoor": [1111, 837], "kids": [1086, 837], "kneipp": [1440, 832], "logo": [170, 240], "massage": [718, 837], "mdelux": [1150, 665], "msauna": [724, 837], "night": [1600, 1558], "rocks": [1440, 812], "romantic": [1150, 665], "royal": [1150, 684], "sauna": [1300, 751], "sky": [1500, 1461], "swim": [1440, 812], "table": [1000, 564], "tap": [1440, 837], "terrace": [718, 837], "yin": [1440, 832]};$$('[data-i]').forEach(e=>{const k=e.dataset.i,d=IMGD[k];if(d&&!e.hasAttribute('width')){e.width=d[0];e.height=d[1]}e.decoding='async';e.src=IMG[k]});/* every photo is fetched and decoded in idle time, so nothing pops in while scrolling */(()=>{const q=[...new Set(Object.values(IMG))].filter(u=>!/logo|dd24/.test(u));const run=()=>{const u=q.shift();if(!u)return;const i=new Image();i.decoding='async';i.src=u;(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(run,60))};const go=()=>{run();run()};window.addEventListener('load',()=>setTimeout(go,400),{once:true})})();
-$('#word').innerHTML=[...'КОСИНО'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
-// menu
-const mn=$('#menu'),mset=o=>{mn.classList.toggle('open',o);mn.setAttribute('aria-hidden',!o);$('#mo').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';(o?$('#mc'):$('#mo')).focus({preventScroll:true})};
-$('#mo').onclick=()=>mset(true);$('#mc').onclick=()=>mset(false);mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mset(false));addEventListener('keydown',e=>{if(e.key=='Escape'&&mn.classList.contains('open'))mset(false)});
-// pools
-const PO=[['emerald','Смарагдовий','Гаряча вода просто неба, гідромасаж для спини та ніг, тиха музика.','+38 °C','1,3 м','280 м²','до 20 хв'],
-['tap','Золотий кран здоровʼя','Велетенський кран, з якого ллється термальна вода. Навколо джакузі у формі келиха, чашки та пляшки.','+38 °C','1,6 м','1 133 м²','до 20 хв'],
-['h2o','H₂O з аквабаром','Прісний басейн у формі молекули води. Барна стійка завдовжки 27 метрів, найдовша в Україні.','+10…25 °C','1,2 м','1 385 м²',''],
-['swim','Плавальний','Пʼять доріжок по 25 метрів для тих, кому лежати нудно.','+10…25 °C','1,6 м','312 м²',''],
-['kids','Дитячий','Плавний спуск і гірка-восьминіг із термальним фонтаном нагорі.','+31 °C','40 см','280 м²','до 20 хв'],
-['yin','Інь-Ян','Дві ванни поруч: гаряча й холодна. По 20 хвилин у кожній.','+40 / +10 °C','40 см','280 м²','20 + 20 хв'],
-['kneipp','Ванна Кнайпа','Сімнадцять кроків по камінцях, то в гарячій, то в холодній воді.','+38 / +10 °C','20 см','60 м²','17 × 1 хв']];
-let pi=1,pt;$('#pbg').innerHTML=PO.map(p=>pic(p[0])).join('');PO.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=pic(p[0]);b.setAttribute('aria-label',p[1]);b.onclick=()=>{stopP();pool(i)};$('#ring').append(b)});
-function pool(i){pi=(i+PO.length)%PO.length;const p=PO[pi];$('#pn').textContent=p[1];$('#pd').textContent=p[2];$('#pf').innerHTML=[['Вода',p[3]],['Глибина',p[4]],['Площа',p[5]],['Купатися',p[6]]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
-$$('#pbg img').forEach((m,k)=>m.classList.toggle('on',k==pi));$$('#ring button').forEach((b,k)=>{let d=k-pi;if(d>3)d-=7;if(d<-3)d+=7;const a=Math.PI+d*-.44,R=330;b.style.transform=`translate(${70+Math.cos(a)*R}px,${Math.sin(a)*R}px) scale(${d?1:2.1})`;b.style.opacity=Math.abs(d)>2?0:1;b.style.zIndex=d?1:2;b.classList.toggle('on',!d);b.setAttribute('aria-current',!d);if(!d&&mob())$('#ring').scrollTo({left:b.offsetLeft-innerWidth/2+35,behavior:'smooth'})})}
-const stopP=()=>{clearInterval(pt);pt=-1};pool(1);
-let tx=0;$('#pools').addEventListener('touchstart',e=>tx=e.target.closest('.ring')?null:e.touches[0].clientX,{passive:true});$('#pools').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){stopP();pool(pi+(d<0?1:-1))}},{passive:true});
-new IntersectionObserver(([e])=>{if(pt==-1||calm)return;clearInterval(pt);if(e.isIntersecting)pt=setInterval(()=>pool(pi+1),6000)},{threshold:.5}).observe($('#pools'));
-// live status, Kyiv time
-(()=>{let tz='Europe/Kyiv';try{new Intl.DateTimeFormat('en',{timeZone:tz})}catch(e){tz='Europe/Kiev'}
-const q=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date).map(x=>[x.type,x.value])),h=+q.hour%24,o=h>=9&&h<20;
-const f={Wed:'Сьогодні Золотий кран на профілактиці, інші басейни працюють.',Thu:'Сьогодні Смарагдовий зачиняється о 18:00 на профілактику.'}[q.weekday]||'Профілактики сьогодні за графіком немає.';
-$('#live').classList.toggle('open',o);$('#live span').innerHTML=`${o?'Зараз відчинено, до 20:00':h<9?'Зачинено, відчиняємо о 09:00':'Зачинено, чекаємо завтра з 09:00'}.<br>${f}`})();
-// hotel: a quiet film strip
-const PER=['до 30.12 і з 06.01','31.12 – 02.01','03.01 – 05.01'],RM=[['fdelux','Мансарда Сімейний Делюкс','62 м², двоє дорослих і двоє дітей',[20000,30000,24000]],['mdelux','Мансарда Делюкс','50–70 м², двоє дорослих',[15000,22500,18000]],['royal','Королівський','150 м², двоє дорослих і двоє дітей',[25000,37500,30000]],['romantic','Мансарда Романтік','19,5 м², двоє дорослих',[13000,19500,16000]],['incl','Сімейний інклюзивний','46 м², двоє дорослих і дитина',[17000,25500,20000]]];
-const seg=(el,a,fn,i=0)=>{el.innerHTML='';a.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',k==i);b.onclick=()=>{[...el.children].forEach(c=>c.setAttribute('aria-pressed',c==b));fn(k)};el.append(b)})};
-$('#arc').innerHTML=RM.map(r=>`<article class="room"><div class="ph">${pic(r[0],r[1])}</div><div class="rt"><h3>${r[1]}</h3><p>${r[2]}</p><div class="rb"><b></b><small>за добу</small><a class="link" href="${BOOK}" target="_blank" rel="noopener" aria-label="Забронювати: ${r[1]}">Забронювати</a></div></div></article>`).join('');
-const pr=k=>$$('.room .rb b').forEach((b,i)=>b.textContent=uah(RM[i][3][k])+' грн');seg($('#per'),PER,pr);pr(0);
-const arc=$('#arc');
-let dx=null,sl,mv=0;arc.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')return;dx=e.clientX;sl=arc.scrollLeft;mv=0});addEventListener('pointermove',e=>{if(dx==null)return;mv=Math.abs(e.clientX-dx);if(mv>4){arc.style.scrollSnapType='none';arc.scrollLeft=sl-(e.clientX-dx)}});addEventListener('pointerup',()=>{if(dx!=null){dx=null;const r=$$('.room'),w=r[1].offsetLeft-r[0].offsetLeft;arc.scrollTo({left:Math.round(arc.scrollLeft/w)*w,behavior:'smooth'});setTimeout(()=>arc.style.scrollSnapType='',500)}});arc.addEventListener('click',e=>{if(mv>6)e.preventDefault()},true);arc.addEventListener('dragstart',e=>e.preventDefault());
-(()=>{let hov=0,vis=0,hold=0;const rs=()=>$$('.room'),x0=()=>rs()[0].offsetLeft;
-const cur=()=>{let b=0,m=1e9;rs().forEach((r,i)=>{const d=Math.abs(r.offsetLeft-x0()-arc.scrollLeft);if(d<m){m=d;b=i}});return b};
-const step=()=>{if(calm||hov||hold||!vis||document.hidden)return;const a=rs(),end=arc.scrollWidth-arc.clientWidth;if(end<8)return;const i=cur()+1;arc.scrollTo({left:(i>=a.length||arc.scrollLeft>=end-4)?0:Math.min(a[i].offsetLeft-x0(),end),behavior:'smooth'})};
-setInterval(step,3600);new IntersectionObserver(e=>vis=e[0].isIntersecting?1:0,{threshold:.55}).observe($('#hotel'));
-arc.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')hov=1});arc.addEventListener('pointerleave',()=>hov=0);arc.addEventListener('focusin',()=>hov=1);arc.addEventListener('focusout',()=>hov=0);
-['touchstart','wheel','keydown'].forEach(t=>arc.addEventListener(t,()=>{hold=1;clearTimeout(arc._h);arc._h=setTimeout(()=>hold=0,7000)},{passive:true}))})();
-// slides (dialog)
-const SL=[['Анаконда',135,16],['Пітон',132,16],['Космічний тунель',130,14],['Камікадзе',71,16],['Метелик Монарх',55,14],['Твістер',53,14],['Зиг-Заг',47,10],['Равлик',47,10],['Акватюб',47,10],['Космічна чаша',37,16],['Мультислайд',29,10]];
-$('#sl').innerHTML=SL.map(s=>`<li><span style="color:var(--ink)">${s[0]}</span><b>${s[1]} м</b><span>від ${s[2]} років</span></li>`).join('');
-const dlg=(b,d)=>{const D=$(d);$(b).onclick=()=>{D.showModal();document.body.style.overflow='hidden'};D.addEventListener('close',()=>document.body.style.overflow='');D.addEventListener('click',e=>{if(e.target===D)D.close()});D.setAttribute('data-lenis-prevent','')};dlg('#medbtn','#med');dlg('#slbtn','#slides');
-
-// earth
-(()=>{const Y=m=>12+m/1200*81;
-$('#earth').innerHTML=`<img class="rock" src="${IMG['earth']}" alt="" decoding="async"><img class="tw ei" src="${IMG['eiffel']}" alt=""><div class="bore" id="bore"><i></i></div>`+[[330,'330 м','тут сховалася б Ейфелева вежа'],[828,'828 м','сюди сягнула б Бурдж-Халіфа, найвища будівля світу'],[1200,'1 200 м','термальна вода']].map(m=>`<div class="mark" style="top:${Y(m[0])}%">${m[1]}<small>${m[2]}</small></div>`).join('')})();
-// territory
-const TP=[['Grand Hotel',370,215,'Номери під шпилем. Басейни, SPA і повний пансіон уже у вартості.'],['Інь-Ян',285,395,'Дві ванни поруч: +40 і +10 °C.'],['H₂O з аквабаром',450,300,'Прісний басейн із баром просто у воді.'],['Дитячий басейн',573,238,'+31 °C, глибина 40 см, гірка-восьминіг.'],['Золотий кран',668,330,'+38 °C і чотири джакузі довкола. Найбільший термальний басейн.'],['Плавальний',1235,470,'Пʼять доріжок по 25 метрів.']];
-let tsel=-1;const tsel_=i=>{tsel=i;$$('.map .pin').forEach((p,k)=>p.setAttribute('aria-pressed',k==i));const t=TP[i],x=t[1]/14.48,T=$('#tip');T.innerHTML=`<h3>${t[0]}</h3><p>${t[3]}</p>`;const w=$('#tw').offsetWidth,hw=T.offsetWidth/2+12;T.style.left=cl(x/100*w,hw,w-hw)+'px';T.style.top=t[2]/8.17+'%';const m=$('#tm');if(m.scrollWidth>m.clientWidth+4)m.scrollTo({left:x/100*w-m.clientWidth/2,behavior:'smooth'})};
-TP.forEach((t,i)=>{const b=document.createElement('button');b.className='pin';b.style.cssText=`left:${t[1]/14.48}%;top:${t[2]/8.17}%`;b.setAttribute('aria-label',t[0]);b.innerHTML='<svg viewBox="0 0 40 50"><path d="M20 48S3 30 3 18a17 17 0 0 1 34 0c0 12-17 30-17 30Z"/><circle cx="20" cy="18" r="6"/></svg>';b.onclick=()=>tsel_(i);$('#tw').append(b)});
-// food
-const FD=[['Iváncsó Birtok','Щодня 07:30–21:00','charda','Угорська національна кухня: бограч, гуляш, торгоня, дичина. Тут харчуються гості готелю.'],['Лобі-бар','Щодня 09:00–20:00','table','Кава, авторські коктейлі та свіжа випічка біля головного входу.'],['Рок-бар','Пт і сб 20:00–23:00','table','Локальні коктейлі та рок після дня у воді.'],['Аква-бар','Улітку 10:00–19:00','h2o','Коктейлі, не виходячи з басейну H₂O, за стійкою на 27 метрів.'],['Літній ресторан','Улітку 12:00–18:30','terrace','Обід серед дерев, між двома купаннями.'],['Чарда','На реконструкції','charda','Поки що зачинено. Гостей готелю годує Iváncsó Birtok.']];
-const FI=[...new Set(FD.map(f=>f[2]))];$('#fp').innerHTML=FI.map(n=>pic(n)).join('');
-$('#fl').innerHTML=FD.map(f=>`<li><button type="button"><h3>${f[0]}</h3><span>${f[1]}</span></button></li>`).join('');
-const fs=i=>{$$('#fl li').forEach((d,k)=>{d.classList.toggle('on',k==i);d.firstElementChild.setAttribute('aria-pressed',k==i)});$$('#fp img').forEach((m,k)=>m.classList.toggle('on',FI[k]==FD[i][2]));$('#fd').textContent=FD[i][3]};
-$$('#fl button').forEach((b,i)=>{b.onclick=()=>fs(i);b.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches)fs(i)};b.onfocus=()=>fs(i)});fs(0);
-
-// calculator: [name, prices, base guests, max extra adults, max extra kids]
-const HR=[['Королівський',[25000,37500,30000],'2 дорослих + 2 дітей',0,0],['Люкс',[22000,33000,26000],'2 дорослих + 2 дітей',1,2],['Сімейний Делюкс двокімнатний',[21000,31500,25000],'2 дорослих + 2 дітей',2,4],['Мансарда Делюкс двокімнатний',[21000,31500,25000],'2 дорослих + 2 дітей',4,4],['Сімейний Делюкс',[20000,30000,24000],'2 дорослих + 2 дітей',1,1],['Мансарда Сімейний Делюкс',[20000,30000,24000],'2 дорослих + 2 дітей',1,4],['Сімейний',[18000,27000,22000],'2 дорослих + 2 дітей',1,0],['Сімейний інклюзивний',[17000,25500,20000],'2 дорослих + 1 дитина',1,1],['Мансарда Делюкс',[15000,22500,18000],'2 дорослих',0,1],['Стандарт',[14000,21000,17000],'2 дорослих',0,1],['Мансарда Романтік',[13000,19500,16000],'2 дорослих',0,1]];
-const S={t:0,ad:2,ch:1,un:0,vet:0,wa:2,wc:0,wu:0,per:0,room:9,n:2,xa:0,xc:0};
-const st=(k,l,s,a,b)=>`<div class="rowf"><div>${l}${s?`<small>${s}</small>`:''}</div><div class="step"><button type="button" data-k="${k}" data-d="-1" data-a="${a}" data-b="${b}" aria-label="Менше: ${l}">−</button><output>${S[k]}</output><button type="button" data-k="${k}" data-d="1" data-a="${a}" data-b="${b}" aria-label="Більше: ${l}">+</button></div></div>`;
-let _cs=0,_ct=0;const cnt=(to)=>{cancelAnimationFrame(_ct);const el=$('#cs'),from=_cs;_cs=to;const put=v=>el.innerHTML=uah(Math.round(v))+' <small>грн</small>';if(calm||from==to){put(to);return}const t0=performance.now(),d=Math.min(700,260+Math.abs(to-from)/60);const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);put(from+(to-from)*e);if(k<1)_ct=requestAnimationFrame(f)};_ct=requestAnimationFrame(f)};
-function calc(draw=true){let sum=0,L=[],h='',w='';$('#prices').dataset.t=S.t;
-if(S.t==0){w='Квитки в басейни';const a=S.un?2300:1300,v=S.un?1400:700;sum=S.ad*a+S.vet*v;L=[`Дорослі: ${S.ad} × ${uah(a)} грн`];if(S.vet)L.push(`УБД: ${S.vet} × ${uah(v)} грн`);if(S.ch)L.push('Діти до 150 см: безкоштовно');if(S.ad>=12)L.push('Для груп від 12 дорослих є знижка, уточніть телефоном');if(!S.un)L.push('Кожні додаткові 30 хвилин: 250 грн');h=`<div class="rowf"><div>Час у воді</div><div class="seg" id="u"></div></div>`+st('ad','Дорослі','',0,30)+st('ch','Діти','зріст до 150 см',0,12)+st('vet','Спеціальний тариф','учасники бойових дій',0,12)}
-if(S.t==1){const r=HR[S.room];S.xa=Math.min(S.xa,r[3]);S.xc=Math.min(S.xc,r[4]);if(S.per==1)S.n=2;if(S.per==2)S.n=Math.min(S.n,3);const A=S.per==1?7000:5000,K=S.per==1?4000:3000;sum=S.n*(r[1][S.per]+S.xa*A+S.xc*K);w=`${r[0]}, ${S.n} ${S.n==1?'доба':S.n<5?'доби':'діб'}`;L=[`Розміщення: ${r[2]}`,'Басейни, SPA і повний пансіон включено','Туристичний збір 43,24 грн з особи за добу сплачується окремо'];if(S.per==1)L.push('Новорічна вечеря оплачується при заселенні');
-h=`<div class="rowf"><div>Дати</div><div class="seg" id="u"></div></div><div class="rowf"><label for="rs">Номер</label><select id="rs">${HR.map((x,i)=>`<option value="${i}"${i==S.room?' selected':''}>${x[0]}, від ${uah(x[1][S.per])} грн</option>`).join('')}</select></div>`+(S.per==1?'':st('n','Діб','',1,S.per==2?3:14))+(r[3]?st('xa','Додатково дорослий',uah(A)+' грн за добу',0,r[3]):'')+(r[4]?st('xc','Додатково дитина 3–14 років',uah(K)+' грн за добу, до 3 років безкоштовно',0,r[4]):'')}
-if(S.t==2){w='Територія Wellness';const a=S.wu?5000:3000,c=S.wu?2000:1000;sum=S.wa*a+S.wc*c;L=[`Дорослі: ${S.wa} × ${uah(a)} грн`];if(S.wc)L.push(`Діти: ${S.wc} × ${uah(c)} грн`);L.push('Гостям готелю безкоштовно');h=`<div class="rowf"><div>Час</div><div class="seg" id="u"></div></div>`+st('wa','Дорослі','',0,12)+st('wc','Діти','зріст до 150 см',0,12)}
-$('#cf').innerHTML=h;$('#cw').textContent=w;cnt(sum);$('#cl').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
-$('#cb').innerHTML=S.t==1?`<a class="btn gold" href="${BOOK}" target="_blank" rel="noopener">Забронювати номер</a>`:`<a class="btn gold" href="tel:+38067${S.t?'907':'903'}5500">Замовити відвідування</a>`;
-if(S.t==1)seg($('#u'),PER,k=>{S.per=k;calc()},S.per);else{const k=S.t?'wu':'un';seg($('#u'),['3 години','Без обмежень'],v=>{S[k]=v;calc()},S[k])}
-const rs=$('#rs');if(rs)rs.onchange=()=>{S.room=+rs.value;calc()};
-$$('#cf [data-k]').forEach(b=>b.onclick=()=>{const d=b.dataset;S[d.k]=cl(S[d.k]+ +d.d,+d.a,+d.b);calc();const z=$(`#cf [data-k="${d.k}"][data-d="${d.d}"]`);z&&z.focus({preventScroll:true})})}
-seg($('#ctab'),['Басейни','Готель','Wellness'],k=>{S.t=k;calc()});calc();
-// route + form
-$('#af').onsubmit=e=>{e.preventDefault();const t=$('#tl').value.replace(/\D/g,''),m=$('#am');if(t.length<10){m.textContent='Перевірте номер: потрібно щонайменше 10 цифр.';$('#tl').focus();return}m.textContent='Це демоверсія, тому заявка нікуди не надіслана. Зателефонуйте: 067 907 55 00.'};
-(()=>{window.KRoute&&KRoute({form:$('#gf'),input:$('#from'),status:$('#gst'),map:$('#gmapc'),result:$('#gres'),chips:$$('#gch button'),geo:$('#geo')});
-$('#gcopy').onclick=async()=>{const t='Закарпатська область, Берегівський район, село Косонь, Урочище 1',b=$('#gcopy');try{await navigator.clipboard.writeText(t);b.textContent='Адресу скопійовано'}catch(e){b.textContent='Скопіюйте вручну: '+t}setTimeout(()=>b.textContent='Скопіювати адресу',2600)}})();
-
-// stars & steam
-const stars=()=>{const c=$('#stars'),g=c.getContext('2d');c.width=innerWidth;c.height=innerHeight*.6;for(let i=0;i<220;i++){g.fillStyle=`rgba(255,255,255,${Math.random()**2*.9})`;g.fillRect(Math.random()*c.width,Math.random()*c.height,Math.random()<.1?2:1.2,1.4)}};
-const sc=$('#steam'),sg=sc.getContext('2d'),puff=document.createElement('canvas');puff.width=puff.height=128;{const g=puff.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,.5)');r.addColorStop(.5,'rgba(255,255,255,.16)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
-const PF=Array.from({length:34},()=>({x:Math.random(),t:Math.random(),s:.5+Math.random(),v:.04+Math.random()*.05}));let dk=0,heroOn=true,last=0;
-function steam(t){if(heroOn&&!calm){const W=sc.width,H=sc.height,dt=Math.min(.05,(t-last)/1000);sg.clearRect(0,0,W,H);for(const p of PF){p.t+=p.v*dt*1.6;if(p.t>1){p.t=0;p.x=Math.random()}const z=(.12+p.t*.3)*p.s*Math.max(W,H*.8);sg.globalAlpha=Math.sin(p.t*Math.PI)*(.12+.10*dk);sg.drawImage(puff,p.x*W+Math.sin(p.t*4+p.s*9)*30-z/2,H*(.92-p.t*.42)-z*.35,z,z*.7)}}last=t;requestAnimationFrame(steam)}requestAnimationFrame(steam);
-// scroll
-let ly=0;const prog=e=>{const r=e.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
-function onS(){const y=scrollY,t=$('#top');document.documentElement.classList.toggle('past',y>innerHeight*.8);t.classList.toggle('on',y>$('.hero').offsetHeight-90);t.classList.toggle('up',y>ly&&y>innerHeight*2.4);ly=y;
-const h=prog($('.hero'));heroOn=h<1;dk=Math.max(cl(h*1.7-.1),window.__wd||0);const s=$('#stage');s.style.setProperty('--d',dk);s.classList.toggle('dusk',dk>.55);$('#word').style.setProperty('--w',dk*(mob()?5:3.2));
-const d=prog($('.depth')),f=cl(d/.74),e=f*f*(3-2*f),eh=$('#earth').offsetHeight;$('#earth').style.transform=`translateY(${-e*(eh-innerHeight)}px)`;$('#cnt b').textContent=uah(Math.round(e*120)*10);$('#dt').style.opacity=f>.14?0:1;$('#dst').style.setProperty('--k',e);$$('.mark').forEach(m=>m.style.opacity=mob()&&m.getBoundingClientRect().bottom>innerHeight-250?0:1);const u=cl((d-.74)/.12);$('#bore').style.setProperty('--f',u*100+'%');const v=cl((d-.8)/.1);$('#surf').style.setProperty('--s',v);$('#surf').classList.toggle('vis',v>0);
-const q=$('.tour').getBoundingClientRect(),k=cl(1-q.top/innerHeight*.5-(q.top>0?.5:0)+(q.top<0?0:0))*0+cl(-q.top/(innerHeight*.6)+.15);$('#ts').style.setProperty('--c',`${(1-k)*(mob()?12:17)}%`);$('#ts').style.setProperty('--cr',(1-k)*44+'px')}
-let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;onS()})}},{passive:true});
-let pw=0;const size=()=>{if(innerWidth==pw&&mob())return;pw=innerWidth;sc.width=innerWidth/2;sc.height=innerHeight/2;stars();pool(pi);tsel_(tsel<0?4:tsel);const m=$('#tm');m.scrollLeft=(m.scrollWidth-m.clientWidth)/2;onS()};addEventListener('resize',size);
-const once=(el,fn,th=.25)=>{const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){fn();o.disconnect()}},{threshold:th});o.observe(el)};
-
-
-once($('.tour'),()=>{const v=$('#vid');if(calm)return;v.style.opacity=0;v.style.transition='opacity 1s';v.onplaying=()=>v.style.opacity=1;v.src='https://kosino.ua/wp-content/uploads/2026/05/main.mp4';v.play().catch(()=>{})},.05);
-size();document.fonts&&document.fonts.ready.then(()=>{const g=$('.giant');g.style.display='inline-block';const w=g.offsetWidth,f=parseFloat(getComputedStyle(g).fontSize);g.style.display='';g.style.setProperty('--gw',f*(innerWidth-2*parseFloat(getComputedStyle($('.ask')).paddingLeft))/w/innerWidth*100+'vw')});
-
-
-/* summer / winter */
-const WINTER={};
-(()=>{const root=document.documentElement,box=$('#szn'),btn=$$('#szn button');let cur;
-const place=()=>{const b=btn.find(x=>x.dataset.s==cur);if(!b)return;box.style.setProperty('--x',(b.offsetLeft-3)+'px');box.style.setProperty('--w',b.offsetWidth+'px')};
-const T={winter:'Сезон 2026 завершено',summer:'Відкриття влітку 2027'};
-function set(s,save){cur=s;root.dataset.season=s;btn.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s));place();
- $('#aqst').textContent=T[s];window.__wd=s=='winter'?.84:0;window.onS&&onS();
- /* real winter photos: put them in WINTER as key:path, e.g. {tap:'assets/winter/tap.webp'} */
- $$('[data-i]').forEach(e=>{const w=WINTER[e.dataset.i];e.src=(s=='winter'&&w)||IMG[e.dataset.i]});
- $$('#fl li').forEach((d,i)=>{const sm=/^Улітку/.test(FD[i][1]);d.classList.toggle('shut',s=='winter'&&sm);const sp=d.querySelector('span');if(sp)sp.innerHTML=FD[i][1]+(sm&&s=='winter'?'<em>· зачинено</em>':'')});
- if(save){try{localStorage.setItem('kosino-season',s)}catch(e){}}snow(s=='winter')}
-let raf=0,fl=[],cv=$('#snow'),cx=cv.getContext('2d'),io;
-const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0)};
-function snow(on){cancelAnimationFrame(raf);if(!on||calm){cx.clearRect(0,0,cv.width,cv.height);return}
- size();const W=cv.clientWidth,H=cv.clientHeight,n=mob()?38:70;fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,v:.25+Math.random()*.7,p:Math.random()*6.3}));
- let on_=1;io&&io.disconnect();io=new IntersectionObserver(e=>on_=e[0].isIntersecting?1:0);io.observe($('#hero'));
- const f=t=>{raf=requestAnimationFrame(f);if(!on_||document.hidden)return;cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';fl.forEach(a=>{a.y+=a.v;a.x+=Math.sin(t/1600+a.p)*.35;if(a.y>H+4){a.y=-4;a.x=Math.random()*W}cx.globalAlpha=.35+a.r/4;cx.beginPath();cx.arc(a.x,a.y,a.r,0,6.3);cx.fill()})};raf=requestAnimationFrame(f)}
-btn.forEach(b=>b.onclick=()=>set(b.dataset.s,1));addEventListener('resize',()=>{place();if(cur=='winter')snow(1)});
-let init;try{init=localStorage.getItem('kosino-season')}catch(e){}
-if(!/^(summer|winter)$/.test(init)){const m=new Date().getMonth();init=(m>=4&&m<=8)?'summer':'winter'}
-set(init);document.fonts&&document.fonts.ready.then(place)})();
-
-</script>
-</body></html>
+<div class="bar" id="bar"><a class="btn ghost" href="/#prices">Ціни</a><a class="btn" href="/booking/">Забронювати</a></div>
+<footer class="ft">
+  <div class="ftg">
+    <div><p class="eyebrow">Сторінки</p><nav class="ftp" aria-label="Усі сторінки"><a href="/">Головна</a><a href="/hotel/">Grand Hotel</a><a href="/vidnovlennia/">Відновлення</a><a href="/spa/">SPA & Wellness</a><a href="/restorany/">Ресторани й бари</a><a href="/aquapark/">Аквапарк</a><a href="/yak-doikhaty/">Як доїхати</a><a href="/booking/">Бронювання</a><a href="/sertyfikat/">Сертифікат</a><a href="/miy-den/">Мій день</a></nav></div>
+    <div><p class="eyebrow">Телефони</p><p class="ftt"><a href="tel:+380679075500"><small>Готель і групи</small>067 907 55 00</a><a href="tel:+380679035500"><small>Відвідування басейнів</small>067 903 55 00</a></p></div>
+    <div><p class="eyebrow">Адреса</p><p class="fta">Закарпатська область, Берегівський район, село Косонь, Урочище&nbsp;1</p><p><a class="lnk" href="/yak-doikhaty/">Прокласти маршрут</a></p></div>
+  </div>
+  <div class="links"><a href="https://kosino.ua/vacancy/" target="_blank" rel="noopener">Вакансії</a><a href="https://kosino.ua/oferta/" target="_blank" rel="noopener">Публічна оферта</a><a href="https://www.instagram.com/kosino_termal/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/KosinoTermalniVody/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@kosino2012" target="_blank" rel="noopener">TikTok</a></div>
+  <div class="giant" aria-hidden="true">КОСИНО</div>
+  <small>Тестова версія нової структури · макет для погодження</small>
+</footer>
+<script src="/lib/gsap.min.js" defer></script><script src="/lib/ScrollTrigger.min.js" defer></script><script src="/lib/lenis.min.js" defer></script><script src="/s/app.js?v=7" defer></script><script src="/s/site.js?v=7" defer></script>
+</body>
+</html>

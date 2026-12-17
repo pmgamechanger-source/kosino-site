@@ -24,5 +24,7 @@ jobs:
           T="$(printf '%s' "$RAW_TOKEN" | tr -d '[:space:]')"
           if [ -z "$T" ]; then echo "VERCEL_TOKEN is empty"; exit 1; fi
           if [ "${{ github.ref_name }}" = "main" ]; then FLAG="--prod"; else FLAG=""; fi
+          # branch `test` = separate public test server (Vercel project kosino-test)
+          if [ "${{ github.ref_name }}" = "test" ]; then export VERCEL_PROJECT_ID=prj_WSOhocgpXeESIKpHrG1bGvQLj4lK; FLAG="--prod"; fi
           npx --yes vercel@latest deploy $FLAG --yes --token "$T" | tee url.txt
           echo "DEPLOY_URL: $(tail -1 url.txt)"

@@ -1,0 +1,23 @@
+<section class="bk" id="top">
+  <div class="bkh"><p class="eyebrow">Бронювання</p><h1 class="h2" data-split>Забронюйте за хвилину</h1>
+    <div class="seg" role="tablist" aria-label="Що бронюємо"><button role="tab" aria-selected="true" data-m="hotel">Номер у готелі</button><button role="tab" aria-selected="false" data-m="day">Басейни на день</button></div></div>
+  <div class="bkg">
+    <div class="bkf">
+      <section class="bst" aria-labelledby="t1"><h2 id="t1"><span>1</span><b id="t1t">Дати</b><em id="dsum"></em></h2><div class="cal" id="cal"></div><p class="hnote" id="hnote" hidden></p></section>
+      <section class="bst" id="sguests" aria-labelledby="t2"><h2 id="t2"><span>2</span><b>Гості</b><em id="gsum"></em></h2>
+        <div class="steppers" id="hguests">
+          <div class="stp"><div><b>Дорослі</b><small>від 14 років</small></div><div class="sb"><button type="button" data-k="a" data-d="-1" aria-label="Менше дорослих">−</button><output id="oa">2</output><button type="button" data-k="a" data-d="1" aria-label="Більше дорослих">+</button></div></div>
+          <div class="stp"><div><b>Діти</b><small>до 14 років</small></div><div class="sb"><button type="button" data-k="c" data-d="-1" aria-label="Менше дітей">−</button><output id="oc">0</output><button type="button" data-k="c" data-d="1" aria-label="Більше дітей">+</button></div></div>
+        </div>
+        <div class="steppers" id="tickets" hidden></div>
+      </section>
+      <section class="bst" id="srooms" aria-labelledby="t3"><h2 id="t3"><span>3</span><b>Номер</b><em id="rsum"></em></h2><div class="rpick" id="rpick" role="radiogroup" aria-label="Номер"></div></section>
+      <section class="bst" aria-labelledby="t4"><h2 id="t4"><span id="t4n">4</span><b>Контакти</b></h2>
+        <form class="bform" id="bform" novalidate><label>Імʼя<input id="bn" autocomplete="name" required></label><label>Телефон<input id="bp" type="tel" inputmode="tel" autocomplete="tel" placeholder="067 000 00 00" required></label><label class="wide">Побажання <small>необовʼязково</small><input id="bc" placeholder="Наприклад, дитяче ліжечко або пізній заїзд"></label></form>
+        <p class="muted small">Менеджер передзвонить протягом 15 хвилин у робочий час, підтвердить ціну й надішле реквізити. Оплата після підтвердження.</p></section>
+    </div>
+    <aside class="bsum" id="bsum" aria-live="polite"><div class="bsi"><div class="bph" id="bph"></div><div class="bsb"><p class="eyebrow" id="bsk">Ваше бронювання</p><ul id="bsl"></ul><div class="btot"><span>Разом</span><b id="btot">—</b></div><button class="btn" id="bgo" type="button">Надіслати запит <i aria-hidden="true"></i></button><p class="bmsg" id="bmsg" role="status"></p><p class="muted small">Це демоверсія: запит нікуди не надсилається. Онлайн-оплата працює в <a href="https://booking-new.kosino.ua/booking" target="_blank" rel="noopener">офіційній системі бронювання</a>.</p></div></div></aside>
+  </div>
+</section>
+<div class="mbar" id="mbar"><div><small id="mbk">Разом</small><b id="mtot">—</b></div><button class="btn" type="button" id="mgo">Надіслати запит</button></div>
+<div class="done" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="dt"><div class="dbox"><p class="eyebrow">Запит прийнято</p><h2 class="h2" id="dt">Дякуємо!</h2><p class="lead" id="dtx"></p><ul id="dl"></ul><div class="cta"><a class="btn" href="/">На головну <i aria-hidden="true"></i></a><a class="btn ghost" href="/miy-den/">Спланувати день</a></div></div></div>
