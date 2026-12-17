@@ -209,3 +209,6 @@ html.anim .led li:after{transform:scaleX(0);transform-origin:left;transition:tra
 @media(max-width:860px){.dhud{padding-right:22%}.dcount{font-size:clamp(84px,24vw,200px)}.bh{left:90%}.dcall{left:auto;right:calc(10% + 30px);top:auto;bottom:24svh;text-align:right}.dcall:before{display:none}.dsay{max-width:10em}}
 @media(prefers-reduced-motion:reduce){.bw:before{animation:none}}
 .bw{top:0;height:auto;clip-path:inset(calc(100% - var(--w,1)*100%) -60px -60px -60px)}
+/* fix 2026-12-17: footer wordmark in one line, booking button alignment */
+.giant{font-size:clamp(64px,19.5vw,400px);white-space:nowrap}
+.ph3 a.btn{align-items:center;gap:12px;min-height:54px;line-height:1}
