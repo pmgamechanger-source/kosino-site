@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/ea5ee8bfa2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://kosino.ua">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
-<link rel="stylesheet" href="/s/base.css?v=7"><link rel="stylesheet" href="/s/site.css?v=7"><link rel="stylesheet" href="/s/book.css?v=7">
+<link rel="stylesheet" href="/s/base.css?v=8"><link rel="stylesheet" href="/s/site.css?v=8"><link rel="stylesheet" href="/s/book.css?v=8">
 </head>
 <body>
 <div class="cur" id="cur" aria-hidden="true"></div>
@@ -23,6 +23,7 @@
 <header class="hd" id="hd">
   <a class="logo" href="/" aria-label="Косино, на головну"><img src="/assets/dd24ad9490.png" width="170" height="240" alt="" decoding="async" fetchpriority=high><span>Косино</span></a>
   <nav aria-label="Основна навігація"><a href="/hotel/">Готель</a><a href="/vidnovlennia/">Відновлення</a><a href="/spa/">SPA</a><a href="/restorany/">Ресторани</a><a href="/aquapark/">Аквапарк</a><a href="/yak-doikhaty/">Як доїхати</a></nav>
+  <div class="lang" role="group" aria-label="Мова"><button type="button" data-l="uk" aria-pressed="true">UA</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="hu" aria-pressed="false">HU</button></div>
   <a class="btn" href="/booking/">Забронювати</a>
   <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
@@ -51,7 +52,8 @@
 </section>
 
 </main>
-<div class="bar" id="bar"><a class="btn ghost" href="/#prices">Ціни</a><a class="btn" href="/booking/">Забронювати</a></div>
+<div class="bar" id="bar"><button class="btn ghost" type="button" data-quick>Передзвоніть мені</button><a class="btn" href="/booking/">Забронювати</a></div><button class="qfab" type="button" data-quick aria-label="Швидка заявка: передзвоніть мені"><span>Передзвоніть мені</span></button>
+<dialog class="qdlg" id="qdlg" aria-labelledby="qdt"><form class="dform" id="qform" data-demo novalidate method="dialog"><button class="x" type="button" aria-label="Закрити">×</button><p class="eyebrow">Швидка заявка</p><h2 class="h3" id="qdt">Передзвонимо за 15 хвилин</h2><p class="muted">Підберемо номер чи квитки й відповімо на всі питання.</p><label>Імʼя<input name="n" autocomplete="name" required></label><label>Телефон<input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="067 000 00 00" required></label><button class="btn">Передзвоніть мені <i aria-hidden="true"></i></button><p class="msg" role="status"></p></form></dialog>
 <footer class="ft">
   <div class="ftg">
     <div><p class="eyebrow">Сторінки</p><nav class="ftp" aria-label="Усі сторінки"><a href="/">Головна</a><a href="/hotel/">Grand Hotel</a><a href="/vidnovlennia/">Відновлення</a><a href="/spa/">SPA & Wellness</a><a href="/restorany/">Ресторани й бари</a><a href="/aquapark/">Аквапарк</a><a href="/yak-doikhaty/">Як доїхати</a><a href="/booking/">Бронювання</a><a href="/sertyfikat/">Сертифікат</a><a href="/miy-den/">Мій день</a></nav></div>
@@ -62,6 +64,6 @@
   <div class="giant" aria-hidden="true">КОСИНО</div>
   <small>Тестова версія нової структури · макет для погодження</small>
 </footer>
-<script src="/lib/gsap.min.js" defer></script><script src="/lib/ScrollTrigger.min.js" defer></script><script src="/lib/lenis.min.js" defer></script><script src="/s/gift.js?v=7" defer></script><script src="/s/app.js?v=7" defer></script><script src="/s/site.js?v=7" defer></script>
+<script src="/lib/gsap.min.js" defer></script><script src="/lib/ScrollTrigger.min.js" defer></script><script src="/lib/lenis.min.js" defer></script><script src="/s/gift.js?v=8" defer></script><script src="/s/app.js?v=8" defer></script><script src="/s/site.js?v=8" defer></script>
 </body>
 </html>

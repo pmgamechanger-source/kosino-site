@@ -5,7 +5,7 @@ import os, re, json
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
-V = '7'  # cache-buster for shared assets
+V = '8'  # cache-buster for shared assets
 
 PAGES = [
     # slug, file, title, description, nav key
@@ -60,6 +60,7 @@ def header(key):
 <header class="hd" id="hd">
   <a class="logo" href="/" aria-label="Косино, на головну"><img src="/assets/dd24ad9490.png" width="170" height="240" alt="" decoding="async" fetchpriority=high><span>Косино</span></a>
   <nav aria-label="Основна навігація">{nav}</nav>
+  <div class="lang" role="group" aria-label="Мова"><button type="button" data-l="uk" aria-pressed="true">UA</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="hu" aria-pressed="false">HU</button></div>
   <a class="btn" href="/booking/">Забронювати</a>
   <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
@@ -73,9 +74,11 @@ def footer(key):
         ('', 'Головна'), ('hotel', 'Grand Hotel'), ('vidnovlennia', 'Відновлення'), ('spa', 'SPA & Wellness'),
         ('restorany', 'Ресторани й бари'), ('aquapark', 'Аквапарк'), ('yak-doikhaty', 'Як доїхати'),
         ('booking', 'Бронювання'), ('sertyfikat', 'Сертифікат'), ('miy-den', 'Мій день')])
-    bar_left = '<a class="btn ghost" href="tel:+380679075500">Подзвонити</a>' if key in ('booking',) else '<a class="btn ghost" href="/#prices">Ціни</a>'
+    bar_left = '<button class="btn ghost" type="button" data-quick>Передзвоніть мені</button>'
     bar = '' if key == 'booking' else f'<div class="bar" id="bar">{bar_left}<a class="btn" href="/booking/">Забронювати</a></div>'
-    return f'''{bar}
+    quick = '''<button class="qfab" type="button" data-quick aria-label="Швидка заявка: передзвоніть мені"><span>Передзвоніть мені</span></button>
+<dialog class="qdlg" id="qdlg" aria-labelledby="qdt"><form class="dform" id="qform" data-demo novalidate method="dialog"><button class="x" type="button" aria-label="Закрити">×</button><p class="eyebrow">Швидка заявка</p><h2 class="h3" id="qdt">Передзвонимо за 15 хвилин</h2><p class="muted">Підберемо номер чи квитки й відповімо на всі питання.</p><label>Імʼя<input name="n" autocomplete="name" required></label><label>Телефон<input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="067 000 00 00" required></label><button class="btn">Передзвоніть мені <i aria-hidden="true"></i></button><p class="msg" role="status"></p></form></dialog>'''
+    return f'''{bar}{quick}
 <footer class="ft">
   <div class="ftg">
     <div><p class="eyebrow">Сторінки</p><nav class="ftp" aria-label="Усі сторінки">{pages}</nav></div>
