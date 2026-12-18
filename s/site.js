@@ -165,7 +165,8 @@
     if (st === 'min') wp.classList.add('min');
     $('.wmin', wp).onclick = () => { wp.classList.toggle('min'); try { sessionStorage.setItem(k, wp.classList.contains('min') ? 'min' : 'open'); } catch (e) { } };
     const mob = matchMedia('(max-width:860px)');
-    const onS = () => wp.classList.toggle('gone', mob.matches && scrollY > innerHeight * .6); addEventListener('scroll', onS, { passive: true }); onS();
+    let user = false; $('.wmin', wp).addEventListener('click', () => user = true);
+    const onS = () => { wp.classList.toggle('gone', mob.matches && scrollY > innerHeight * .6); if (!mob.matches && !user) wp.classList.toggle('min', scrollY > innerHeight * .9 || st === 'min'); }; addEventListener('scroll', onS, { passive: true }); onS();
   }
 
   /* instagram reels: load embed only when near the viewport */

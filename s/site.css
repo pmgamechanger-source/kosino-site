@@ -530,3 +530,6 @@ html.onhero .hd:not(.solid) .burger i{background:#fff}
 @media(min-width:861px){.uhf{margin-bottom:calc(min(320px,26vw)*.625 + 40px)}}
 .gpcard{top:clamp(14px,2.5vw,28px);bottom:auto}
 @media(max-width:860px){.gpcard{top:auto}}
+html.menu-open.onhero .hd{color:var(--ink)!important}html.menu-open.onhero .hd .burger i{background:var(--ink)!important}
+.ahero2:after{background:linear-gradient(180deg,rgba(6,26,34,.7),rgba(6,26,34,.35) 45%,rgba(6,26,34,.1) 65%,rgba(6,26,34,.7))}
+.ahtop .lead{text-shadow:0 1px 18px rgba(0,0,0,.45)}
