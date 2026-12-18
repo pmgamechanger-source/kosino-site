@@ -462,3 +462,6 @@ html.qon .qfab{opacity:1;transform:none;pointer-events:auto}
  .agt .track>*{flex-basis:70vw}
  .slide .ring{width:70%}
 }
+@media(min-width:861px){.bh{left:56%}}
+.bar .btn{white-space:nowrap}
+@media(max-width:860px){.dcmp{background:rgba(30,14,6,.72)}}

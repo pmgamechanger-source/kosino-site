@@ -178,7 +178,7 @@
   const T = {
     'Готель': ['Hotel', 'Szálloda'], 'Відновлення': ['Recovery', 'Gyógyulás'], 'SPA': ['SPA', 'SPA'], 'Ресторани': ['Restaurants', 'Éttermek'], 'Аквапарк': ['Aquapark', 'Aquapark'], 'Як доїхати': ['Getting here', 'Megközelítés'],
     'Забронювати': ['Book now', 'Foglalás'], 'Головна': ['Home', 'Főoldal'], 'Ціни': ['Prices', 'Árak'], 'Мій день': ['My day', 'Az én napom'], 'Сертифікат': ['Gift card', 'Ajándékkártya'],
-    'Передзвоніть мені': ['Call me back', 'Hívjanak vissza'], 'Сторінки': ['Pages', 'Oldalak'], 'Телефони': ['Phones', 'Telefonok'], 'Адреса': ['Address', 'Cím'], 'Прокласти маршрут': ['Plan the route', 'Útvonaltervezés'],
+    'Передзвоніть мені': ['Call me back', 'Hívjanak vissza'], 'Передзвонити': ['Call me', 'Visszahívás'], 'Сторінки': ['Pages', 'Oldalak'], 'Телефони': ['Phones', 'Telefonok'], 'Адреса': ['Address', 'Cím'], 'Прокласти маршрут': ['Plan the route', 'Útvonaltervezés'],
     'Тепло, що піднялось з 1 200 метрів': ['Warmth that rose from 1,200 metres', 'Melegség 1200 méter mélyről'],
     'Забронювати номер': ['Book a room', 'Szobafoglalás'], 'Скільки коштує': ['How much is it', 'Mennyibe kerül'],
     'Від першого купання до сну': ['From the first swim to sleep', 'Az első fürdéstől az alvásig'], 'Ваш день у Косино': ['Your day at Kosino', 'Egy nap Kosinóban'],

@@ -74,7 +74,7 @@ def footer(key):
         ('', 'Головна'), ('hotel', 'Grand Hotel'), ('vidnovlennia', 'Відновлення'), ('spa', 'SPA & Wellness'),
         ('restorany', 'Ресторани й бари'), ('aquapark', 'Аквапарк'), ('yak-doikhaty', 'Як доїхати'),
         ('booking', 'Бронювання'), ('sertyfikat', 'Сертифікат'), ('miy-den', 'Мій день')])
-    bar_left = '<button class="btn ghost" type="button" data-quick>Передзвоніть мені</button>'
+    bar_left = '<button class="btn ghost" type="button" data-quick>Передзвонити</button>'
     bar = '' if key == 'booking' else f'<div class="bar" id="bar">{bar_left}<a class="btn" href="/booking/">Забронювати</a></div>'
     quick = '''<button class="qfab" type="button" data-quick aria-label="Швидка заявка: передзвоніть мені"><span>Передзвоніть мені</span></button>
 <dialog class="qdlg" id="qdlg" aria-labelledby="qdt"><form class="dform" id="qform" data-demo novalidate method="dialog"><button class="x" type="button" aria-label="Закрити">×</button><p class="eyebrow">Швидка заявка</p><h2 class="h3" id="qdt">Передзвонимо за 15 хвилин</h2><p class="muted">Підберемо номер чи квитки й відповімо на всі питання.</p><label>Імʼя<input name="n" autocomplete="name" required></label><label>Телефон<input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="067 000 00 00" required></label><button class="btn">Передзвоніть мені <i aria-hidden="true"></i></button><p class="msg" role="status"></p></form></dialog>'''
