@@ -220,3 +220,5 @@
   b.onclick = () => { d.showModal(); window.KS && KS.lenis && KS.lenis.stop(); v.play().catch(() => { }); };
   const c = () => d.close(); d.querySelector('.x').onclick = c; d.addEventListener('click', e => { if (e.target === d) c(); });
   d.addEventListener('close', () => { v.pause(); window.KS && KS.lenis && KS.lenis.start(); }); })();
+(() => { const h = document.querySelector('.uhero,.ahero2,.ahero'); if (!h) return; const H = document.documentElement;
+  const f = () => H.classList.toggle('onhero', scrollY < h.offsetHeight - 90); addEventListener('scroll', f, { passive: true }); f(); })();
