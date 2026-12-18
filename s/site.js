@@ -179,7 +179,7 @@
   const T = {
     'Готель': ['Hotel', 'Szálloda'], 'Відновлення': ['Recovery', 'Gyógyulás'], 'SPA': ['SPA', 'SPA'], 'Ресторани': ['Restaurants', 'Éttermek'], 'Аквапарк': ['Aquapark', 'Aquapark'], 'Як доїхати': ['Getting here', 'Megközelítés'],
     'Забронювати': ['Book now', 'Foglalás'], 'Головна': ['Home', 'Főoldal'], 'Ціни': ['Prices', 'Árak'], 'Мій день': ['My day', 'Az én napom'], 'Сертифікат': ['Gift card', 'Ajándékkártya'],
-    'Передзвоніть мені': ['Call me back', 'Hívjanak vissza'], 'Передзвонити': ['Call me', 'Visszahívás'], 'Сторінки': ['Pages', 'Oldalak'], 'Телефони': ['Phones', 'Telefonok'], 'Адреса': ['Address', 'Cím'], 'Прокласти маршрут': ['Plan the route', 'Útvonaltervezés'],
+    'Передзвоніть мені': ['Call me back', 'Hívjanak vissza'], 'Передзвонити': ['Call me', 'Visszahívás'], 'Квиток на день': ['Day ticket', 'Napijegy'], 'Номер з басейнами': ['Room with pools', 'Szoba fürdőkkel'], 'термальних басейнів': ['thermal pools', 'termálmedence'], 'вода цілий рік': ['water all year', 'víz egész évben'], 'Grand Hotel поруч': ['Grand Hotel next door', 'Grand Hotel a közelben'], 'Косино · Закарпаття': ['Kosino · Transcarpathia', 'Kosino · Kárpátalja'], 'Подивіться, як тут': ['See what it is like', 'Nézze meg'], 'Сторінки': ['Pages', 'Oldalak'], 'Телефони': ['Phones', 'Telefonok'], 'Адреса': ['Address', 'Cím'], 'Прокласти маршрут': ['Plan the route', 'Útvonaltervezés'],
     'Тепло, що піднялось з 1 200 метрів': ['Warmth that rose from 1,200 metres', 'Melegség 1200 méter mélyről'],
     'Забронювати номер': ['Book a room', 'Szobafoglalás'], 'Скільки коштує': ['How much is it', 'Mennyibe kerül'],
     'Від першого купання до сну': ['From the first swim to sleep', 'Az első fürdéstől az alvásig'], 'Ваш день у Косино': ['Your day at Kosino', 'Egy nap Kosinóban'],
@@ -194,7 +194,7 @@
     'Вода, яка відновлює': ['Water that restores', 'Gyógyító víz'], 'Як доїхати до Косино': ['How to get to Kosino', 'Hogyan jut el Kosinóba'],
     'Забронюйте за хвилину': ['Book in a minute', 'Foglaljon egy perc alatt'], 'Подаруйте тепло': ['Give the gift of warmth', 'Ajándékozzon melegséget'], 'Мій день у Косино': ['My day at Kosino', 'Az én napom Kosinóban']
   };
-  const nodes = () => $$('.hd nav a,.hd .btn,.menu a,.menu .btn,.bar .btn,.qfab span,.ft .eyebrow,.ftp a,.ft .lnk,h1,h2,.eyebrow,.btn,.qdlg label,.lead');
+  const nodes = () => $$('.uhf span,.uhvid small,.hd nav a,.hd .btn,.menu a,.menu .btn,.bar .btn,.qfab span,.ft .eyebrow,.ftp a,.ft .lnk,h1,h2,.eyebrow,.btn,.qdlg label,.lead');
   const setL = l => {
     const ix = l === 'en' ? 0 : l === 'hu' ? 1 : -1;
     nodes().forEach(el => {
@@ -209,6 +209,7 @@
       if (el.querySelector('.w')) { el.textContent = val; return; } // split headings: plain text
       if (tn) tn.textContent = tn.textContent.replace(tn.textContent.trim(), val); else el.textContent = val;
     });
+    $$('[data-en]').forEach(el => { if (!el.dataset.uah) el.dataset.uah = el.innerHTML; el.innerHTML = ix < 0 ? el.dataset.uah : (ix ? el.dataset.hu : el.dataset.en) || el.dataset.uah; });
     H.lang = l === 'en' ? 'en' : l === 'hu' ? 'hu' : 'uk';
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
     try { localStorage.setItem('kLang', l); } catch (e) { }
