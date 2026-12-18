@@ -30,24 +30,18 @@
 <div class="menu" id="menu" aria-label="Меню"><a href="/" aria-current="page">Головна</a><a href="/hotel/">Готель</a><a href="/vidnovlennia/">Відновлення</a><a href="/spa/">SPA</a><a href="/restorany/">Ресторани</a><a href="/aquapark/">Аквапарк</a><a href="/yak-doikhaty/">Як доїхати</a><div class="more"><a href="/#prices">Ціни</a><a href="/miy-den/">Мій день</a><a href="/sertyfikat/">Сертифікат</a></div><div class="mtel"><a href="tel:+380679075500"><small>Готель</small>067 907 55 00</a><a href="tel:+380679035500"><small>Басейни</small>067 903 55 00</a></div><a class="btn" href="/booking/">Забронювати <i aria-hidden="true"></i></a></div>
 <div class="ruler" id="ruler" aria-hidden="true"><b></b><span>0 м</span></div>
 <main id="main">
-<section class="hero" id="top">
-  <canvas id="hsteam" aria-hidden="true"></canvas>
-  <div class="tx">
-    <p class="eyebrow">Косино · Закарпаття</p>
-    <h1 class="disp" data-split>Тепло, що піднялось з&nbsp;<em>1&nbsp;200&nbsp;метрів</em></h1>
-    <p class="lead" data-fade>Термальні басейни, готель і SPA в&nbsp;200-річному дубовому гаю. Приїжджайте на день або залишайтеся на кілька.</p>
-    <div class="cta" data-fade><a class="btn" href="/booking/">Забронювати номер <i aria-hidden="true"></i></a><a class="btn ghost" href="#prices">Скільки це коштує</a></div>
+<section class="uhero" id="top">
+  <div class="uhbg"><video src="https://kosino.ua/wp-content/uploads/2026/05/main.mp4" poster="/assets/35a2df8784.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+  <div class="uhin">
+    <div class="uhl"><p class="eyebrow">Косино · Закарпаття</p>
+      <h1 data-split>Тепло, що піднялось з&nbsp;1&nbsp;200&nbsp;метрів</h1>
+      <p class="uhv">Термальні басейни +38&nbsp;°C серед дубового гаю. Купайтеся цілий рік: день від <b>1&nbsp;300&nbsp;грн</b>, ночівля з басейнами від <b>13&nbsp;000&nbsp;грн</b>.</p>
+      <div class="cta"><a class="btn light" href="/booking/?type=day">Квиток на день <i aria-hidden="true"></i></a><a class="btn ghostl" href="/hotel/">Номер з басейнами</a></div></div>
+    <button class="uhvid" type="button" id="uhvid" aria-label="Подивитися відео про Косино, 25 секунд"><video src="https://kosino.ua/wp-content/uploads/2026/05/water.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span><small>Подивіться, як тут</small><b>Відео · 25 с</b></span><i aria-hidden="true"></i></button><div class="uhf"><div><b>7</b><span>термальних басейнів</span></div><div><b>37–38&nbsp;°C</b><span>вода цілий рік</span></div><div><b>5★</b><span>Grand Hotel поруч</span></div></div>
   </div>
-  <div class="fig">
-    <div class="arch" id="harch"><img src="/assets/9e260c37db.webp" width="1440" height="837" alt="Золотий кран здоровʼя: фонтан із термальною водою посеред басейну" decoding="async" fetchpriority=high data-hero></div>
-    <div class="disc" data-fade><img src="/assets/c9dcb6aa5b.webp" width="1440" height="812" alt="Басейн H₂O у формі молекули води згори" decoding="async" fetchpriority=high></div>
-    <span class="cap" aria-hidden="true">Золотий кран здоровʼя</span>
-  </div>
-  <div class="facts3" data-fade>
-    <div><b>37–38&nbsp;°C</b><span>вода в термальних басейнах</span></div>
-    <div><b>7</b><span>басейнів, у кожного свій настрій</span></div>
-    <div><b>5★</b><span>Grand Hotel поруч із басейнами</span></div>
-  </div>
+  
+  <dialog class="vdlg" id="vdlg" aria-label="Відео Косино"><button class="x" type="button" aria-label="Закрити">×</button><video controls playsinline preload="none" src="https://kosino.ua/wp-content/uploads/2026/05/main.mp4" poster="/assets/35a2df8784.webp"></video></dialog>
+  <a class="uhdown" href="#descent" aria-label="Гортайте вниз"><span>Гортайте: спускаємось на 1&nbsp;200&nbsp;м</span><i></i></a>
 </section>
 
 
@@ -62,7 +56,7 @@
   <div class="dcol well"><div class="dfig" style="--h:1"><i class="wtrack"></i><i class="wfill"></i></div><b>1&nbsp;200&nbsp;м</b><span>свердловина Косино</span></div></div></div>
   <div class="dpool" aria-hidden="true"><div class="dpw"></div><div class="dpt"><b>+38&nbsp;°C</b><span>і вода вже в басейні</span><a class="lnk" href="/vidnovlennia/">Воду визнали лікувальною: як вона діє</a></div></div>
   <div class="dhud"><p class="eyebrow">Спуск</p><div class="dcount"><b id="dn">1&nbsp;200</b><span>м</span></div><p class="dsay" id="dsay">Звідси вода піднімається гарячою</p></div>
-  <p class="dnote">Розріз художній, порядок порід умовний</p>
+  <ul class="dfacts" aria-label="Що чекає на поверхні"><li style="--t:0.16"><b>7 термальних басейнів</b><span>+38 °C цілий рік</span></li><li style="--t:0.34"><b>200-річний дубовий гай</b><span>тінь і прогулянки</span></li><li style="--t:0.52"><b>Grand Hotel 5★</b><span>11 категорій номерів</span></li><li style="--t:0.7"><b>7 Королівських саун</b><span>і масаж після води</span></li><li style="--t:0.86"><b>Аквапарк</b><span>11 гірок улітку</span></li></ul><p class="dnote">Розріз художній, порядок порід умовний</p>
 </div></section>
 <section class="pools" id="pools" data-bg="paper">
   <div class="top"><h2 class="h2" data-split>Сім басейнів, сім настроїв</h2><p>Гарячі, прохолодні й дитячі. Від тихого гідромасажу до семи кроків по камінцях у Ванні Кнайпа.</p></div>

@@ -216,3 +216,7 @@
   let l0 = 'uk'; try { l0 = localStorage.getItem('kLang') || 'uk'; } catch (e) { }
   if (l0 !== 'uk') addEventListener('load', () => setTimeout(() => setL(l0), 1500));
 })();
+(() => { const b = document.getElementById('uhvid'), d = document.getElementById('vdlg'); if (!b || !d) return; const v = d.querySelector('video');
+  b.onclick = () => { d.showModal(); window.KS && KS.lenis && KS.lenis.stop(); v.play().catch(() => { }); };
+  const c = () => d.close(); d.querySelector('.x').onclick = c; d.addEventListener('click', e => { if (e.target === d) c(); });
+  d.addEventListener('close', () => { v.pause(); window.KS && KS.lenis && KS.lenis.start(); }); })();
