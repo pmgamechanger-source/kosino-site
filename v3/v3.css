@@ -430,3 +430,18 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
 }
 @media(max-width:860px){.pause{min-height:60svh}.pz-t{font-size:clamp(34px,11vw,52px)}}
 @media(min-width:861px){.water10{margin-inline:0}.pause.dark{margin-inline:0;border-radius:0}}
+/* === Готель: картки номерів — один номер на екран, преміальна подача === */
+.rdesc{color:var(--soft);font-size:clamp(15px,1.15vw,17px);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.am.pre li{font-size:13px;padding:5px 12px}.rinc{font-size:13.5px;color:var(--soft);margin:0}.rinc b{color:var(--ink);font-weight:500}
+@media(min-width:861px){
+ .rooms{gap:clamp(36px,9svh,110px)}
+ .room{align-items:center;min-height:min(78svh,720px);scroll-margin-top:110px;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+ .room:nth-child(even){grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+ .gal{aspect-ratio:auto;height:clamp(340px,calc(100svh - 190px),680px);border-radius:999px 999px 32px 32px}
+ .room:nth-child(even) .gal{border-radius:32px 32px 999px 999px}
+ .room .rin{display:grid;gap:clamp(10px,1.8svh,18px);align-content:center}
+ .room .rt h3{font-size:clamp(34px,4.4vw,64px);line-height:.98;letter-spacing:-.025em}
+ .room .rp{border-top:0;padding:clamp(10px,1.6svh,16px) 0;border-block:1px solid var(--line)}
+ .room.sel .gal{box-shadow:0 0 0 3px var(--ember)}
+}
+@media(min-width:861px){.gal,.room:nth-child(even) .gal{border-radius:clamp(180px,20vw,320px) clamp(180px,20vw,320px) 32px 32px}}
