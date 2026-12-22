@@ -76,11 +76,5 @@ function callDialog(){
  $('#co').hidden=true;$('#callf').querySelector('button[type=submit]').hidden=false;$('#ce').textContent='';d.showModal();
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if(a){e.preventDefault();callDialog()}});
-/* на окремому домені V3 адреси без префікса /v3 */
-const CLEAN=/^kosino-site-v3\./.test(location.hostname)||new URLSearchParams(location.search).has('clean');
-const url=p=>CLEAN?p.replace(/^\/v3(?=\/)/,''):p;
-const fixLinks=r=>{if(!CLEAN)return;(r||document).querySelectorAll('a[href^="/v3/"]').forEach(a=>a.setAttribute('href',url(a.getAttribute('href'))))};
-fixLinks();
-document.addEventListener('click',e=>{if(!CLEAN||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const a=e.target.closest('a[href^="/v3/"]');if(a){e.preventDefault();location.href=url(a.getAttribute('href'))}});
-window.V3={url,fixLinks,KD,$,$$,img,fmt,iso,parse,addDays,diff,fdate,fshort,MON,sched,SCHED,ROOMS,period,split,roomTotal,fits,get S(){return S},set,on,save,syncKids,calc,toast,callDialog,pad};
+window.V3={KD,$,$$,img,fmt,iso,parse,addDays,diff,fdate,fshort,MON,sched,SCHED,ROOMS,period,split,roomTotal,fits,get S(){return S},set,on,save,syncKids,calc,toast,callDialog,pad};
 })();

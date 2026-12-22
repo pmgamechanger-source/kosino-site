@@ -28,7 +28,7 @@ function list(){
  $('#hnote').textContent=(hid?`Не показано номерів, які не вміщують обраних гостей: ${hid}. `:'')+'Ціни демонстраційні. Новорічні та січневі дати тарифікуються вище.';
  $$('.more').forEach(m=>m.classList.remove('on'));
  $$('[data-more]').forEach(b=>b.onclick=()=>{const m=$('#m-'+b.dataset.more),o=!m.classList.contains('on');m.classList.toggle('on',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Згорнути':'Детальніше'});
- $$('[data-book]').forEach(b=>b.onclick=()=>{set({room:b.dataset.book},true);location.href=V3.url('/v3/booking/')});
+ $$('[data-book]').forEach(b=>b.onclick=()=>{set({room:b.dataset.book},true);location.href='/v3/booking/'});
  $$('.gal').forEach(g=>{const t=$('.gtr',g),d=$$('.gd i',g),go=k=>{const w=t.clientWidth,c=Math.round(t.scrollLeft/w),x=Math.max(0,Math.min(d.length-1,c+k));t.scrollTo({left:x*w,behavior:'smooth'})};$('.ga.l',g).onclick=()=>go(-1);$('.ga.r',g).onclick=()=>go(1);
   t.addEventListener('scroll',()=>{const c=Math.round(t.scrollLeft/t.clientWidth);d.forEach((x,i)=>x.classList.toggle('on',i==c))},{passive:true});
   t.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}})});
