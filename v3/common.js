@@ -18,13 +18,23 @@ const SCHED={'2027-01-18':{hours:'09:00–20:00',closed:['emerald']},'2027-01-19
 const todayIso=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const sched=d=>SCHED[d]||null;
 /* ---------- номери (ціни за добу, ДЕМО; Сімейний, Люкс за ТЗ/V2) ---------- */
+const RB='https://kosino.ua/wp-content/uploads/2026/05/room-';
+const rp=(n,e)=>RB+n+'-grand-hotel-kosino.'+(e=='j'?'jpg':'jpg.webp');
+const G=(k,e,ns)=>ns.map(n=>rp(k+'-bedroom-'+String(n).padStart(2,'0'),e));
+/* Фото номерів — з офіційного сайту kosino.ua/hotel (підключені напряму); місцеве фото ph — запасне */
 const ROOMS=[
- {id:'romantic',n:'Мансарда Романтік',ph:'romantic',area:'19,5 м²',ad:2,ch:0,p:[13000,19500,16000],cap:'2 дорослих',d:'Затишна мансарда для пари.',am:['Двоспальне ліжко','Мансардна стеля з вагонки','Мінібар']},
- {id:'mdelux',n:'Мансарда Делюкс',ph:'mdelux',area:'50–70 м²',ad:2,ch:0,p:[15000,22500,18000],cap:'2 дорослих',d:'Просторий номер під дахом для двох.',am:['Двоспальне ліжко','Зона відпочинку','Мінібар']},
- {id:'family',n:'Сімейний',ph:'incl',area:'42 м²',ad:2,ch:2,p:[18000,27000,21600],cap:'2 дорослих і до 2 дітей до 14 років',d:'Номер для сімейного відпочинку.',am:['Двоспальне ліжко','Душ','Кондиціонер','Сейф'],note:'Прання та додаткове місце оплачуються окремо.'},
- {id:'fdelux',n:'Мансарда Сімейний Делюкс',ph:'fdelux',area:'62 м²',ad:2,ch:2,p:[20000,30000,24000],cap:'2 дорослих і 2 дітей',d:'Мансарда для сім’ї з двома дітьми.',am:['Двоспальне ліжко','Диван','Телевізор']},
- {id:'lux',n:'Люкс',ph:null,area:'',ad:2,ch:2,p:[22000,33000,26400],cap:'2 дорослих і 2 дітей',d:'Номер підвищеної комфортності.',am:[],nophoto:true},
- {id:'royal',n:'Королівський',ph:'royal',area:'150 м²',ad:2,ch:2,p:[25000,37500,30000],cap:'2 дорослих і 2 дітей',d:'Найбільший номер готелю.',am:['Окремі зони','Масажне крісло']}];
+ {id:'romantic',n:'Мансарда Романтік',ph:'romantic',g:G('mansardromantic','w',[1,2,3,4]),area:'19,5 м²',ad:2,ch:1,p:[13000,19500,16000],cap:'2 дорослих і 1 дитина',d:'Затишна мансарда для пари.',am:['Двоспальне ліжко','Мансардна стеля з вагонки','Мінібар']},
+ {id:'std',n:'Стандарт',ph:'romantic',g:G('standart','w',[1,2,3,4,5,6]),area:'23 м²',ad:2,ch:1,p:[14000,21000,16800],cap:'2 дорослих і 1 дитина',d:'Компактний номер для двох гостей і дитини.',am:[]},
+ {id:'mdelux',n:'Мансарда Делюкс',ph:'mdelux',g:G('mansarddeluxe','w',[1,2]),area:'50–70 м²',ad:2,ch:2,p:[15000,22500,18000],cap:'2 дорослих і 2 дітей',d:'Просторий номер під дахом для двох.',am:['Двоспальне ліжко','Зона відпочинку','Мінібар']},
+ {id:'incl',n:'Сімейний (для гостей з обмеженими можливостями)',ph:'incl',g:G('inklyuzyvnyj','w',[1,2,3,4]),area:'46 м²',ad:3,ch:2,p:[17000,25500,20400],cap:'2 дорослих і 2 дітей або 3 дорослих і 1 дитина',d:'Номер, облаштований для гостей з обмеженими можливостями.',am:[]},
+ {id:'family',n:'Сімейний',ph:'incl',g:G('family','w',[1,2,3,4,5]),area:'42 м²',ad:3,ch:2,p:[18000,27000,21600],cap:'2 дорослих і 2 дітей або 3 дорослих і 1 дитина',d:'Номер для сімейного відпочинку.',am:['Двоспальне ліжко','Душ','Кондиціонер','Сейф'],note:'Прання та додаткове місце оплачуються окремо.'},
+ {id:'fdelux',n:'Мансарда Сімейний Делюкс',ph:'fdelux',g:G('familymansarddeluxe','w',[1,2,3]),area:'62 м²',ad:3,ch:4,p:[20000,30000,24000],cap:'3 дорослих і 2 дітей або 2 дорослих і 4 дітей',d:'Мансарда для сім’ї з дітьми.',am:['Двоспальне ліжко','Диван','Телевізор']},
+ {id:'fdx',n:'Сімейний Делюкс',ph:'fdelux',g:G('familydeluxe','w',[1,2,3,4,5,6,7]),area:'50–65 м²',ad:3,ch:3,p:[20000,30000,24000],cap:'2 дорослих і 3 дітей або 3 дорослих і 2 дітей',d:'Просторий сімейний номер.',am:[]},
+ {id:'fd2',n:'Сімейний Делюкс двокімнатний',ph:'fdelux',g:G('familydeluxe2room','w',[3,4]),area:'62–69 м²',ad:4,ch:4,p:[21000,31500,25200],cap:'4 дорослих і 2 дітей або 2 дорослих і 4 дітей',d:'Двокімнатний сімейний номер.',am:[]},
+ {id:'md2',n:'Мансарда Делюкс двокімнатний',ph:'mdelux',g:G('mansarddeluxe2room','j',[1,2,3,4]),area:'99 м²',ad:6,ch:6,p:[21000,31500,25200],cap:'6 дорослих і 2 дітей або 2 дорослих і 6 дітей',d:'Двокімнатна мансарда для великої родини чи компанії.',am:[]},
+ {id:'lux',n:'Люкс',ph:'garden',g:[...G('lux','w',[1,2]),rp('lux-attic-01','w')],area:'93 м²',ad:3,ch:4,p:[22000,33000,26400],cap:'2 дорослих і 4 дітей або 3 дорослих і 3 дітей',d:'Номер підвищеної комфортності.',am:[]},
+ {id:'royal',n:'Королівський',ph:'royal',g:G('royal','w',[1,2,3,4,5,6,7,8]),area:'150 м²',ad:2,ch:2,p:[25000,37500,30000],cap:'2 дорослих і 2 дітей',d:'Найбільший номер готелю.',am:['Окремі зони','Масажне крісло']}];
+const rimg=r=>r.g&&r.g[0]||img(r.ph);
 const period=d=>{const x=parse(d),m=x.getMonth()+1,dd=x.getDate();if((m==12&&dd==31)||(m==1&&dd<=2))return 1;if(m==1&&dd>=3&&dd<=5)return 2;return 0};
 /* гості: дітям від 14 років як дорослим */
 const split=(S)=>{const kids=S.kids.slice(0,S.ch);const older=kids.filter(k=>k.age!=null&&k.age>=14).length;return{ad:S.ad+older,ch:kids.length-older}};
@@ -78,5 +88,5 @@ function callDialog(){
  $('#co').hidden=true;$('#callf').querySelector('button[type=submit]').hidden=false;$('#ce').textContent='';d.showModal();
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if(a){e.preventDefault();callDialog()}});
-window.V3={KD,$,$$,img,fmt,iso,parse,addDays,diff,fdate,fshort,MON,sched,SCHED,todayIso,ROOMS,period,split,roomTotal,fits,get S(){return S},set,on,save,syncKids,calc,toast,callDialog,pad};
+window.V3={KD,$,$$,img,fmt,iso,parse,addDays,diff,fdate,fshort,MON,sched,SCHED,todayIso,ROOMS,rimg,period,split,roomTotal,fits,get S(){return S},set,on,save,syncKids,calc,toast,callDialog,pad};
 })();

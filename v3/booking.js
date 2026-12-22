@@ -9,7 +9,7 @@ if(!room||!S.out||S.out<=S.date){steps(0);g.innerHTML=`<div class="empty"><h2>С
 const n=diff(S.date,S.out),tot=roomTotal(room,S.date,S.out),per=Math.round(tot/n);
 const kids=S.kids.slice(0,S.ch),G=()=>Object.assign({n:'',s:'',p:'',extra:[]},S.guest||{});
 const guests=`${S.ad} ${S.ad==1?'дорослий':'дорослих'}${S.ch?', '+S.ch+' '+(S.ch==1?'дитина':S.ch<5?'дитини':'дітей')+(kids.some(k=>k.age!=null)?' ('+kids.map(k=>k.age!=null?k.age+' '+ag(k.age):'вік не вказано').join(', ')+')':''):''}`;
-const sum=`<aside class="bsum"><div class="rim">${room.nophoto?'<div class="nop"><span>Фото номера уточнюється</span></div>':`<img src="${img(room.ph)}" alt="${room.n}">`}</div>
+const sum=`<aside class="bsum"><div class="rim"><img src="${V3.rimg(room)}" onerror="this.onerror=null;this.src='${img(room.ph)}'" alt="${room.n}"></div>
 <div class="bs-b"><h2>${room.n}</h2><p class="cap">${room.cap}${room.area?' · '+room.area:''}</p>
 <dl><div><dt>Заїзд</dt><dd>${fdate(S.date)}</dd></div><div><dt>Виїзд</dt><dd>${fdate(S.out)}</dd></div><div><dt>Тривалість</dt><dd>${n} ${nn(n)}</dd></div><div><dt>Гості</dt><dd>${guests}</dd></div><div><dt>За ніч</dt><dd>${fmt(per)} грн</dd></div></dl>
 <p class="tt"><small>Разом за весь період <span class="demo">Демо</span></small>${fmt(tot)}&nbsp;грн</p>

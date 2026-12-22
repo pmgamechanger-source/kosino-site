@@ -1,18 +1,19 @@
 (()=>{
-const {$,$$,S,set,fmt,syncKids,fdate,fshort,addDays,diff,ROOMS,img,fits,roomTotal,period,KD}=V3;
+const {$,$$,S,set,fmt,syncKids,fdate,fshort,addDays,diff,ROOMS,img,rimg,fits,roomTotal,period,KD}=V3;
+const HERO='https://kosino.ua/wp-content/uploads/2026/05/room-royal-bedroom-05-grand-hotel-kosino.jpg.webp';
 const nn=n=>n%10==1&&n%100!=11?'ніч':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'ночі':'ночей';
 const age=a=>a==1?'рік':a>1&&a<5?'роки':'років';
 if(S.fmt!='stay'||!S.out||S.out<=S.date){const p={out:addDays(S.date,1)};if(S.fmt!='stay')p.fmt='stay';set(p,true)}
 /* галерея: фото номера + підписані фото готелю (окремих фото кожного номера в демо немає) */
 const CTX=[['terrace','Тераса готелю'],['table','Ресторан готелю'],['garden','Територія Косино']];
-const slides=r=>{const a=[];if(!r.nophoto)a.push([r.ph,'Номер «'+r.n+'»']);else a.push(['garden','Фото номера «'+r.n+'» уточнюється · Територія Косино']);const o=CTX.slice(r.nophoto?0:r.id.length%2,(r.nophoto?0:r.id.length%2)+2);return a.concat(o)};
+const slides=r=>(r.g||[]).slice(0,6).map((u,i)=>[u,'Номер «'+r.n+'» · фото '+(i+1)]);
 function summary(){const k=S.kids.slice(0,S.ch).filter(x=>x.age!=null);return `${fshort(S.date)} – ${fshort(S.out)} · ${diff(S.date,S.out)} ${nn(diff(S.date,S.out))} · ${S.ad} дор.${S.ch?' + '+S.ch+' діт.':''}`}
 function ctrl(){syncKids();$('#h1').value=S.date;$('#h2').value=S.out;$('#h2').min=addDays(S.date,1);$('#vad').textContent=S.ad;$('#vch').textContent=S.ch;$('#hsmt').textContent=summary();
  $('#hkids').innerHTML=S.kids.slice(0,S.ch).map((k,i)=>`<label class="${k.age==null?'miss':''}">Вік дитини ${i+1}<select data-age="${i}"><option value="">Оберіть</option>${Array.from({length:18},(_,a)=>`<option value="${a}" ${k.age===a?'selected':''}>${a} ${age(a)}</option>`).join('')}</select></label>`).join('');
  $$('[data-age]').forEach(x=>x.onchange=()=>{S.kids[+x.dataset.age].age=x.value===''?null:+x.value;set({touched:true},true);ctrl();list()})}
 const card=(r,n,i)=>{const tot=roomTotal(r,S.date,S.out),per=tot/n,hol=[...Array(n)].some((_,j)=>period(addDays(S.date,j))!=0),sl=slides(r),sel=S.room==r.id;
  const ex=r.ch>0?`<li>Додаткове місце: дорослий ${fmt(KD.EXTRA.ad[0])} грн, дитина ${fmt(KD.EXTRA.ch[0])} грн за ніч <span class="demo">Демо</span></li>`:'';
- return `<article class="room${sel?' sel':''}" id="r-${r.id}" data-id="${r.id}"><div class="gal" role="group" aria-roledescription="галерея" aria-label="Фото: ${r.n}"><div class="gtr" tabindex="0">${sl.map((s,j)=>`<figure>${s[0]?`<img src="${img(s[0])}" alt="${s[1]}" loading="${i<1&&j<1?'eager':'lazy'}" decoding="async">`:'<div class="nop"><span>Фото номера уточнюється</span></div>'}<figcaption>${s[1]}</figcaption></figure>`).join('')}</div><button class="ga l" type="button" aria-label="Попереднє фото">←</button><button class="ga r" type="button" aria-label="Наступне фото">→</button><div class="gd">${sl.map((_,j)=>`<i${j==0?' class="on"':''}></i>`).join('')}</div></div>
+ return `<article class="room${sel?' sel':''}" id="r-${r.id}" data-id="${r.id}"><div class="gal" role="group" aria-roledescription="галерея" aria-label="Фото: ${r.n}"><div class="gtr" tabindex="0">${sl.map((s,j)=>`<figure>${s[0]?`<img src="${s[0]}" onerror="this.onerror=null;this.src='${img(r.ph)}'" alt="${s[1]}" loading="${i<1&&j<1?'eager':'lazy'}" decoding="async">`:'<div class="nop"><span>Фото номера уточнюється</span></div>'}<figcaption>${s[1].split(' · ')[0]}</figcaption></figure>`).join('')}</div><button class="ga l" type="button" aria-label="Попереднє фото">←</button><button class="ga r" type="button" aria-label="Наступне фото">→</button><div class="gd">${sl.map((_,j)=>`<i${j==0?' class="on"':''}></i>`).join('')}</div></div>
  <div class="rin"><div class="rt"><h3>${r.n}</h3>${sel?'<span class="chosen">Ваш вибір</span>':''}</div>
  <dl class="rs"><div><dt>Вмістимість</dt><dd>${r.cap}</dd></div><div><dt>Площа</dt><dd>${r.area||'уточнюється'}</dd></div></dl>
  <p class="rdesc">${r.d}</p>${r.am.length?`<ul class="am pre">${r.am.slice(0,4).map(a=>`<li>${a}</li>`).join('')}</ul>`:''}<p class="rinc"><b>Входить:</b> басейни, SPA &amp; Wellness, повний пансіон, дитячий клуб</p>
@@ -33,7 +34,7 @@ function list(){
  $$('.gal').forEach(g=>{const t=$('.gtr',g),d=$$('.gd i',g),go=k=>{const w=t.clientWidth,c=Math.round(t.scrollLeft/w),x=Math.max(0,Math.min(d.length-1,c+k));t.scrollTo({left:x*w,behavior:'smooth'})};$('.ga.l',g).onclick=()=>go(-1);$('.ga.r',g).onclick=()=>go(1);
   t.addEventListener('scroll',()=>{const c=Math.round(t.scrollLeft/t.clientWidth);d.forEach((x,i)=>x.classList.toggle('on',i==c))},{passive:true});
   t.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}})});
- const f=suit[0]||ROOMS[0];$('#hhimg').src=img(S.room&&ROOMS.find(r=>r.id==S.room&&!r.nophoto)?ROOMS.find(r=>r.id==S.room).ph:f.nophoto?'romantic':f.ph);
+ const f=suit[0]||ROOMS[0];$('#hhimg').src=HERO;
 }
 const sm=$('#hsm');sm.onclick=()=>{const o=!$('#hsb').classList.contains('open');$('#hsb').classList.toggle('open',o);sm.setAttribute('aria-expanded',o)};
 $('#h1').onchange=e=>{if(!e.target.value)return;const p={date:e.target.value};if(S.out<=p.date)p.out=addDays(p.date,1);set(p,true);ctrl();list()};
