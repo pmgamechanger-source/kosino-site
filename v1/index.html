@@ -217,6 +217,7 @@ float L(float a,float b){return smoothstep(a,b,T);}
 vec2 span(float a){float r=R.x/R.y;return r>a?vec2(1.,a/r):vec2(r/a,1.);}
 vec2 cov(vec2 u,float a,vec2 f,float z){vec2 s=span(a)/z;return clamp(f,s*.5,1.-s*.5)+(u-.5)*s;}
 float ca(vec2 p,float k){float v=0.;for(int i=0;i<3;i++){p+=vec2(sin(p.y*1.3+k),cos(p.x*1.2-k*.8))*.62;p=mat2(.8,.6,-.6,.8)*p*1.22;v+=abs(sin(p.x)+sin(p.y+k*.3));}return pow(max(0.,1.-v*.27),3.2);}
+float cw(vec2 q,float t){vec2 p=mod(q*6.28318,6.28318)-250.;vec2 i=p;float c=1.;for(int n=0;n<5;n++){float tt=t*(1.-3.5/float(n+1));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1./length(vec2(p.x/(sin(i.x+tt)/.006),p.y/(cos(i.y+tt)/.006)));}c/=5.;c=1.17-pow(c,1.4);return clamp(pow(abs(c),7.),0.,1.4);}
 vec3 sea(vec2 u){
  float d=clamp((T-26.)/32.,0.,1.);vec2 p=(u-.5)*vec2(R.x/R.y,1.);p+=(M-.5)*.07;
  float lift=L(54.,61.);vec3 tp=mix(vec3(.36,.80,.78),vec3(.24,.66,.68),d),md=mix(vec3(.05,.47,.53),vec3(.03,.36,.44),d),bt=mix(vec3(.02,.28,.35),vec3(.01,.19,.27),d);
@@ -224,8 +225,7 @@ vec3 sea(vec2 u){
  vec3 v=vec3(p.x,p.y-.02+lift*.22,1.);float z=T*.55;
  if(v.y<-.02){float hh=.95+d*.35;vec2 f=v.xz/-v.y*hh;f.y+=z;float ds=length(v.xz/v.y)*hh;vec2 g=f*5.;vec2 q=fract(g);float aa=clamp(ds*.045,.01,.5);
   float gr=smoothstep(.0,.05+aa,q.x)*smoothstep(0.,.05+aa,q.y)*smoothstep(1.,.95-aa,q.x)*smoothstep(1.,.95-aa,q.y);gr=mix(gr,.8,smoothstep(3.,8.,ds));
-  float hs=h1(floor(g));vec3 tl=mix(vec3(.10,.50,.55),vec3(.42,.82,.78),hs*.8);tl=mix(tl,vec3(.80,.66,.30),step(.965,hs)*.8);tl*=.55+.45*gr;
-  float k=ca(f*1.55,t*.7)+.6*ca(f*2.6+4.,t*.9);tl=tl*(.62+.28*smoothstep(0.,6.,ds))+vec3(.75,1.,.92)*k*(1.05-.35*d);
+  float k=cw(f*.5,t*.45)+.6*cw(f*.95+.3,t*.6);vec3 tl=mix(vec3(.01,.33,.43),vec3(.03,.55,.62),smoothstep(0.,7.,ds));tl+=vec3(.7,1.,.95)*min(k,1.4)*1.0*(1.-.2*d)*(.5+.5*smoothstep(1.,6.,ds));
   c=mix(tl,c,1.-exp(-ds*.19));}
  else if(v.y>.02){float hh=mix(.55,1.5,d)*(1.-lift*.65);vec2 f=v.xz/v.y*hh;f.y+=z*1.2;float ds=length(v.xz/v.y)*hh;float k=ca(f*1.1,t*.8)+.5*ca(f*2.3+9.,t);
   vec2 w=vec2(ns(f*2.+t*.5),ns(f*2.+9.-t*.4))-.5;vec3 sk=texture2D(s1,clamp(vec2(.5+p.x*.35,.97-.2*p.y)+w*.16,.01,.99)).rgb;
