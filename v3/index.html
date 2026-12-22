@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<title>Косино: термальний відпочинок для всієї родини · V3 демо</title>
+<meta name="description" content="Косино: термальні басейни, сауни, SPA та Grand Hotel у дубовому гаю на Закарпатті. Графік, калькулятор і програма дня.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="/assets/dd24ad9490.png">
+<link rel="preload" href="/assets/63154d5cc1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/ea5ee8bfa2.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
+<link rel="stylesheet" href="/v2/v2.css"><link rel="stylesheet" href="/v3/v3.css">
+
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><div><b id="inum">0</b><span>м</span></div><p>Косино</p></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<a class="skip" href="#main">До змісту</a>
+<header class="hd" id="hd">
+  <a class="logo" href="/v3/#top" aria-label="Косино, на головну"><img src="/assets/dd24ad9490.png" width="170" height="240" alt="" decoding="async"><span>Косино</span></a>
+  <nav aria-label="Основна навігація"><a href="/v3/#pools">Басейни</a><a href="/v3/#pools" data-sched>Графік</a><a href="/v3/hotel/" data-nav="hotel">Готель</a><a href="/v3/#calc">Ціни</a><a href="/v3/#spa">SPA</a><a href="/v3/#aqua">Аквапарк</a><a href="/v3/#visit">Як доїхати</a></nav>
+  <a class="btn" href="/v3/booking/" data-nav="booking">Бронювання</a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" aria-label="Меню"><a href="/v3/#pools">Басейни</a><a href="/v3/#pools">Графік</a><a href="/v3/hotel/">Готель</a><a href="/v3/#calc">Ціни</a><a href="/v3/#spa">SPA</a><a href="/v3/#aqua">Аквапарк</a><a href="/v3/#visit">Як доїхати</a><a class="btn" href="/v3/booking/">Бронювання <i aria-hidden="true"></i></a></div>
+
+<div class="ruler" id="ruler" aria-hidden="true"><b></b><span>0 м</span></div>
+<main id="main">
+
+<!-- 01 -->
+<section class="hero" id="top">
+  <canvas id="hsteam" aria-hidden="true"></canvas>
+  <div class="tx">
+    <p class="eyebrow">Косино · Закарпаття</p>
+    <div class="hvs">
+      <div class="hv on" data-v="a">
+        <h1 class="disp" data-split>Термальний відпочинок для&nbsp;всієї&nbsp;<em>родини</em></h1>
+        <p class="lead" data-fade>Сучасний оздоровчо-рекреаційний комплекс серед 200-річного дубового гаю. Термальні басейни, королівські сауни, SPA та п’ятизірковий готель в одному місці.</p>
+        <div class="cta" data-fade><a class="btn" href="/v3/hotel/">Обрати номер <i aria-hidden="true"></i></a><a class="btn ghost" href="#calc" data-fmt="day">Ціни на басейни</a></div>
+      </div>
+      <div class="hv" data-v="b" aria-hidden="true">
+        <h1 class="disp" data-split>Тут тепло. І&nbsp;не&nbsp;лише <em>через воду.</em></h1>
+        <p class="lead" data-fade>Косино — сучасний оздоровчо-рекреаційний комплекс на Закарпатті. Приїжджайте відпочити на кілька годин або залишайтеся на цілу відпустку.</p>
+        <div class="cta" data-fade><a class="btn" href="#format" tabindex="-1">Спланувати відпочинок <i aria-hidden="true"></i></a><a class="btn ghost" href="/v3/hotel/" tabindex="-1">Забронювати номер</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="fig">
+    <div class="arch" id="harch"><img src="/assets/9e260c37db.webp" width="1440" height="837" alt="Золотий кран здоровʼя: термальний басейн, у якому відпочивають гості" decoding="async" fetchpriority=high data-hero></div>
+    <span class="cap" aria-hidden="true">Золотий кран здоровʼя</span>
+  </div>
+  <div class="facts4" data-fade>
+    <div><b>37–38&nbsp;°C</b><span>температура термальної води</span></div>
+    <div><b>7</b><span>басейнів для різних форматів відпочинку</span></div>
+    <div><b>5★</b><span>Grand Hotel: відпочинок із проживанням</span></div>
+    <div><b>200</b><span>років дубовому гаю навколо комплексу</span></div>
+  </div>
+</section>
+<div class="abx" id="abx" role="group" aria-label="Варіант першого екрана (для показу)"><button type="button" data-ab="a" aria-pressed="true">А</button><button type="button" data-ab="b" aria-pressed="false">Б</button></div>
+
+<!-- 02 -->
+<section class="format" id="format" data-bg="paper">
+  <div class="fh"><p class="eyebrow">Три способи приїхати</p><h2 class="h2" data-split>Оберіть свій відпочинок</h2></div>
+  <div class="fcards" id="fcards">
+    <a class="fc" href="#pools" data-fmt="day" data-go="#pools"><img src="/assets/55c8b700e6.webp" width="1440" height="812" alt="Родина відпочиває в термальних басейнах Косино" loading="lazy" decoding="async"><div class="ft2"><span class="tg">На один день</span><h3>Відпочити</h3><p>Термальні басейни й королівські сауни без ночівлі</p><span class="bt">Переглянути басейни та ціни <i></i></span></div></a>
+    <a class="fc" href="#hotel" data-fmt="stay" data-go="#hotel"><img src="/assets/bf31f0491d.webp" width="1150" height="665" alt="Ранок у номері Grand Hotel Kosino" loading="lazy" decoding="async"><div class="ft2"><span class="tg">З проживанням</span><h3>Залишитися довше</h3><p>Номер, повний пансіон, басейни та SPA</p><span class="bt">Що входить у вартість <i></i></span></div></a>
+    <a class="fc" href="#spa" data-fmt="wellness" data-go="#spa"><img src="/assets/bff07f4ecb.webp" width="1300" height="751" alt="Тиха сауна зони Wellness із видом на сад" loading="lazy" decoding="async"><div class="ft2"><span class="tg">Для відновлення</span><h3>Відновитися</h3><p>Термальна вода, масажі та простір Wellness</p><span class="bt">Дізнатися більше <i></i></span></div></a>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="pools3" id="pools" data-bg="paper">
+  <div class="ph"><p class="eyebrow">Демо-графік · січень 2027</p><h2 class="h2" data-split>Актуально перед поїздкою</h2></div>
+  <div class="sch">
+    <div class="cal" id="cal"></div>
+    <div class="stat3" id="stat3" aria-live="polite"></div>
+  </div>
+  <div class="ps" id="ps">
+    <div class="pt" id="ptabs" role="tablist" aria-label="Басейни"></div>
+    <div class="pv"><button class="ar l" id="pprev" aria-label="Попередній басейн">←</button><div class="trk" id="ptrk" tabindex="0"></div><button class="ar r" id="pnext" aria-label="Наступний басейн">→</button></div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="hotel4" id="hotel" data-bg="paper">
+  <div class="hcol"><div class="big"><img src="/assets/bf31f0491d.webp" width="1150" height="665" alt="Спальня у Grand Hotel Kosino" loading="lazy" decoding="async"></div><div class="sm"><img src="/assets/a4ca9224cf.webp" width="1150" height="665" alt="Сімейна зона відпочинку в номері Grand Hotel Kosino" loading="lazy" decoding="async"></div></div>
+  <div class="hr"><p class="eyebrow">Готель</p><h2 class="h2" data-split>Прокинутися поруч із термальною водою</h2>
+    <p class="lead2">Залишайтеся на вечерю, а ранок почніть у термальному басейні.</p>
+    <ul class="incl" aria-label="У проживання входить"><li>Басейни</li><li>SPA &amp; Wellness</li><li>Повний пансіон</li><li>Дитячий клуб</li><li>Спортзал</li><li>Охоронювана парковка</li></ul>
+    <p class="note">Трансфер — за доплату.</p>
+    <p class="pr4"><b>13 000–25 000 грн</b> за ніч залежно від номера й дат <span class="demo">Демо</span></p>
+    <div><a class="btn" href="/v3/hotel/" data-keep>Переглянути номери <i aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="calc" id="calc" data-bg="mist">
+  <div class="ch"><p class="eyebrow">Калькулятор <span class="demo">Демо</span></p><h2 class="h2" data-split>Скільки коштуватиме ваш відпочинок?</h2></div>
+  <div class="cbox" id="cbox">
+    <div class="cprog"><span id="cstep">1 з 3</span><div class="bar3"><i id="cbar"></i></div></div>
+    <div class="cbody" id="cbody"></div>
+    <div class="cnav"><button class="btn ghost" id="cback" type="button">Назад</button><div class="csum" id="csum" aria-live="polite"></div><button class="btn" id="cnext" type="button">Далі <i aria-hidden="true"></i></button></div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="day6" id="myday" data-bg="paper">
+  <div class="dh"><p class="eyebrow">My Day <span class="demo">Демо</span></p><h2 class="h2" data-split>Яким буде ваш день у Косино?</h2></div>
+  <div class="dtabs" id="dtabs" role="tablist" aria-label="Програми дня"></div>
+  <div class="dbody"><div class="dph" id="dph"></div><div class="dpl" id="dpl"></div></div>
+  <div class="dcta"><button class="btn" id="dcalc" type="button">Розрахувати вартість <i aria-hidden="true"></i></button><button class="btn ghost" id="dedit" type="button">Змінити програму</button><p class="note" id="dnote"></p></div>
+</section>
+
+<!-- 07 -->
+<section class="spa" id="spa" data-bg="mist">
+  <div class="mos"><div class="a" data-mask><img src="/assets/6b41cf70d7.webp" width="724" height="837" alt="Мозаїчна парна Королівських саун" decoding="async" loading=lazy data-par></div><div class="b" data-mask><img src="/assets/6631d42ec0.webp" width="1111" height="837" alt="Критий басейн Wellness" decoding="async" loading=lazy></div><div class="c" data-mask><img src="/assets/a7517e1760.webp" width="718" height="837" alt="Масаж" decoding="async" loading=lazy></div></div>
+  <div class="spt"><p class="eyebrow">SPA &amp; Wellness</p><h2 class="h2" style="margin-top:14px" data-split>Тепло, яке залишається надовго</h2>
+    <p class="lead2" style="margin-top:18px">Після термальної води: парні, соляна кімната, джакузі на терасі й масаж.</p>
+    <ul class="spl3">
+      <li><b>Королівські сауни</b><span>Щодня 10:00–19:00</span><em class="inc">Для всіх гостей курорту</em></li>
+      <li><b>Територія Wellness</b><span>3 години або без обмежень</span><em class="inc">Гостям готелю безкоштовно</em><em class="paid">Для інших: від 3&nbsp;000&nbsp;грн за 3&nbsp;години</em></li>
+      <li><b>Масаж</b><span>09:00–20:00, лише за записом</span><em class="paid">Оплачується окремо</em></li>
+    </ul>
+    <p class="cta2"><a class="btn" href="#calc" data-fmt="wellness">Розрахувати вартість Wellness <i aria-hidden="true"></i></a> <a class="lnk" href="https://kosino.ua/wellness/" target="_blank" rel="noopener">Про Wellness</a></p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="aqua" id="aqua" data-bg="paper" style="margin-top:clamp(70px,12svh,150px)">
+  <div class="fr"><img src="/assets/8ef87ecae1.webp" width="1440" height="832" alt="Аквапарк Косино згори: гірки та басейн" decoding="async" loading=lazy>
+    <div class="in"><div><span class="chip" id="aqchip">Працює влітку</span><h2 data-split>Власне море в&nbsp;серці Закарпаття</h2><p class="aqs" id="aqs"></p></div>
+    <div class="aq3"><div><b>135&nbsp;м</b><span>«Анаконда», найдовша гірка. Від 16 років</span></div><div><b>1&nbsp;280&nbsp;м²</b><span>Басейн «Хвиля», глибина 1,5 м</span></div><div><b>до&nbsp;10</b><span>Окрема аквазона для малечі до 10 років, під наглядом батьків</span></div></div></div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="food" id="food" data-bg="paper">
+  <p class="eyebrow">Смак</p><h2 class="h2" style="margin-top:14px;max-width:14em" data-split>Бограч, палинка й&nbsp;бар просто у воді</h2>
+  <p class="fnote" id="fnote"></p>
+  <div class="fgrid" id="fgrid"></div>
+</section>
+
+<!-- 10 -->
+<section class="water10" id="water" data-bg="paper">
+  <div class="wh"><p class="eyebrow">Вода</p><h2 class="disp w10" data-split>Тепло, що піднялось з&nbsp;<em>1&nbsp;200&nbsp;метрів</em></h2></div>
+  <div class="wl">
+    <div class="shaft" id="shaft"><div class="sk"><i></i><i></i><i></i><i></i></div><div class="bore"><b class="pipe"></b><b class="wat"></b><b class="bit"></b></div>
+      <div class="sc"><b id="sdep">0</b><span>м</span></div><p class="sn" id="sn">Натисніть, щоб побачити шлях води</p>
+      <p class="dn">Розріз художній, порядок порід умовний</p></div>
+    <div class="wr">
+      <p class="lead">Бальнеологічний висновок МОЗ України №99 від 12 грудня 2006 року рекомендує косинську воду для зовнішнього застосування.</p>
+      <div class="stat"><b>37–38&nbsp;°C</b><span>Вода піднімається гарячою з 1&nbsp;200 метрів. У басейні, після природного змішування, вона саме така, як тепло людського тіла.</span></div>
+      <div class="stat"><b>15–20&nbsp;хв</b><span>Один захід, до трьох разів на день. Це не марафон: вода діє м’яко.</span></div>
+      <p class="warn"><b>Не можна:</b> при відкритих ранах, видимих захворюваннях шкіри та хворобах у стадії загострення. Якщо маєте сумніви, порадьтеся з лікарем.</p>
+      <div class="wb"><button class="btn" id="wgo" type="button">Побачити шлях води <i aria-hidden="true"></i></button><a class="lnk" href="https://kosino.ua/water/" target="_blank" rel="noopener">Склад води та документи</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="map11" id="map" data-bg="paper">
+  <div class="mh"><p class="eyebrow">Територія</p><h2 class="h2" data-split>Уся територія з висоти</h2><p class="mhint" id="mhint">Оберіть об’єкт, і ми покажемо його на плані.</p><div class="mchips" id="mchips"></div></div>
+  <div class="mv" id="mv"><div class="mw" id="mw"><img src="/assets/55c8b700e6.webp" width="1440" height="812" alt="Територія Косино з висоти" loading="lazy" decoding="async"><div class="tip" id="tip"></div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="visit" id="visit" data-bg="paper">
+  <div><p class="eyebrow">Дорога</p><h2 class="h2" data-split>Як доїхати</h2>
+    <address class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Закарпатська область, Берегівський район, село Косонь, Урочище 1</span></address>
+    <form class="rf" id="rf"><label for="from">Звідки ви їдете?</label><div class="row"><input id="from" placeholder="Місто або адреса" autocomplete="address-level2"><button class="btn" type="submit">Прокласти маршрут <i aria-hidden="true"></i></button></div>
+    <div class="chips" role="group" aria-label="Швидкий вибір міста"><button type="button" data-c="Ужгород">Ужгород</button><button type="button" data-c="Мукачево">Мукачево</button><button type="button" data-c="Берегове">Берегове</button><button type="button" data-c="Львів">Львів</button><button type="button" data-c="Київ">Київ</button><button type="button" data-c="Будапешт">Будапешт</button></div>
+    <p class="st" id="rst" role="status"></p></form>
+    <p style="margin-top:6px"><button class="lnk" type="button" id="copy">Скопіювати адресу</button></p>
+  </div>
+  <div class="ph3"><p class="eyebrow" style="padding-bottom:16px">Телефони</p>
+    <a href="tel:+380679075500"><span>Готель і групи</span><b>067 907 55 00</b></a>
+    <a href="tel:+380679035500"><span>Відвідування басейнів</span><b>067 903 55 00</b></a>
+    <div class="vb"><a class="btn" href="/v3/hotel/" data-keep>Обрати номер <i aria-hidden="true"></i></a><button class="btn ghost" type="button" data-call>Замовити дзвінок</button></div>
+    <div class="vimg" data-mask><img src="/assets/35a2df8784.webp" width="1440" height="811" alt="Садиба Косино з дрона: готель, фонтан і дубовий гай" decoding="async" loading=lazy></div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="links"><a href="https://kosino.ua/vacancy/" target="_blank" rel="noopener">Вакансії</a><a href="https://kosino.ua/oferta/" target="_blank" rel="noopener">Публічна оферта</a><a href="https://www.instagram.com/kosino_termal/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/KosinoTermalniVody/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@kosino2012" target="_blank" rel="noopener">TikTok</a></div><div class="giant" aria-hidden="true">КОСИНО</div><small>Версія V3 · демо для показу · ціни, графіки й програми позначені «Демо», дані буде звірено з комплексом</small></footer>
+
+<script src="/lib/gsap.min.js" defer></script><script src="/lib/ScrollTrigger.min.js" defer></script><script src="/lib/lenis.min.js" defer></script><script src="/lab/shared/kdata.js" defer></script><script src="/v3/common.js" defer></script><script src="/v3/base.js" defer></script><script src="/v3/home.js" defer></script>
+</body></html>
