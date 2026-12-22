@@ -451,3 +451,30 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
 @media(max-width:900px){.v3x .vmap{height:340px;margin:0;border-radius:22px}}
 .v3x .vx-r .vmap{grid-column:1;grid-row:auto;width:100%}
 @media(max-width:900px){.v3x .vx-r .vmap{margin:0}}
+/* 04: Grand Hotel Kosino ★ */
+.stars{color:var(--ember);letter-spacing:.18em;margin-left:8px;font-size:14px}
+.inclbox{border:1.5px solid var(--ink);border-radius:22px;padding:clamp(12px,1.8svh,18px) clamp(14px,1.6vw,22px);display:grid;gap:10px}.incl-t{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}.inclbox .incl{margin:0}
+.hotel4 .big img{object-position:center 40%}
+/* калькулятор: вибір номера */
+.rsel{position:relative;display:grid;gap:6px;margin-top:14px}.rlab{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.rbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--line);padding:12px 16px;background:#fff;transition:box-shadow .3s}.rbtn:hover,.rbtn[aria-expanded=true]{box-shadow:inset 0 0 0 1.5px var(--ink)}.rbtn>i{font-style:normal;font-size:20px;transition:transform .3s}.rbtn[aria-expanded=true]>i{transform:rotate(180deg)}
+.rb-i{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;flex:1;min-width:0}.ro-n{font:400 clamp(18px,1.5vw,22px) var(--disp)}.ro-p{grid-column:1;font-size:13px;color:var(--soft)}.ro-c{grid-column:2;grid-row:1/span 2;font-weight:500;white-space:nowrap;text-align:right}.ro-c small{color:var(--soft);font-weight:400}
+.rlist{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 24px 50px -20px rgba(20,32,27,.4);padding:6px;max-height:min(320px,46svh);overflow:auto;list-style:none;margin:0}.rlist[hidden]{display:none}
+.rlist li{padding:10px 12px;border-radius:14px;cursor:pointer}.rlist li:hover{background:var(--mist)}.rlist li[aria-selected=true]{background:var(--mist);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* 03: заголовок про басейни, графік нижче й дрібніше, сьогодні підсвічено */
+.pl-lead{color:var(--soft);max-width:30em}.bhd{display:grid;gap:2px;margin-bottom:10px}.bhd h3{font:400 clamp(20px,1.8vw,26px) var(--disp);letter-spacing:-.01em}
+.dr-t .d.today{box-shadow:inset 0 0 0 1.5px #ff9a64}.dr-t .d.today i{color:#ff9a64}.dr-t .d.today[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ff9a64}
+.dr-h .ctod{width:auto;height:34px;border-radius:99px;padding:0 14px;font-size:13px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);color:#fff}.dr-h .ctod:hover{background:#fff;color:var(--ink)}
+@media(min-width:861px){
+ .pools3{grid-template-areas:"ph ps" "bh ps" "board ps";grid-template-rows:auto auto 1fr}
+ .pools3 .ph{grid-area:ph}.pools3 .bhd{grid-area:bh;margin-top:clamp(8px,2svh,24px)}.pools3 .ph .eyebrow{display:block}
+ .pools3 .ph .h2{font-size:clamp(34px,7svh,76px)}.pools3 .pl-lead{font-size:clamp(14px,2svh,17px)}
+}
+/* Бронювання: «Додати гостя» */
+.bform .addg{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;border-radius:18px;border:1.5px dashed rgba(20,32,27,.35);color:var(--ink);font-weight:500;font-size:16px;transition:.3s;background:transparent}
+.bform .addg i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px;line-height:1}
+.bform .addg:hover{border-style:solid;border-color:var(--ink);background:var(--mist)}.bform .addg[hidden]{display:none}
+.bform .exr{position:relative;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px 12px;display:grid;gap:10px;margin:0;background:var(--paper)}
+.bform .exr legend{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:0 8px}
+.bform .exr .rm{position:absolute;right:10px;top:-14px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-size:18px}.bform .exr .rm:hover{background:var(--ink);color:#fff}
+#ex{display:grid;gap:12px}#ex:empty{display:none}

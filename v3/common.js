@@ -14,6 +14,8 @@ const fdate=s=>{const d=parse(s);return d?d.getDate()+' '+MON[d.getMonth()]+' '+
 const fshort=s=>{const d=parse(s);return d?d.getDate()+' '+MON[d.getMonth()]:''};
 /* ---------- розклад на дату (ДЕМО) ---------- */
 const SCHED={'2027-01-18':{hours:'09:00–20:00',closed:['emerald']},'2027-01-19':{hours:'09:00–20:00',closed:[]}};
+(()=>{const t=new Date();for(let i=0;i<7;i++){const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');if(!SCHED[k])SCHED[k]={hours:'09:00–18:00',closed:[]}}})();
+const todayIso=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const sched=d=>SCHED[d]||null;
 /* ---------- номери (ціни за добу, ДЕМО; Сімейний, Люкс за ТЗ/V2) ---------- */
 const ROOMS=[
@@ -60,7 +62,7 @@ function calc(S){
   if(o.missing.length)return o;
   const rs=ROOMS.filter(r=>fits(r,S)).map(r=>({r,tot:roomTotal(r,S.date,S.out)}));rs.sort((a,b)=>a.tot-b.tot);o.rooms=rs;o.nights=n;
   if(!rs.length){o.ok=false;o.missing.push('Для такої кількості гостей немає підходящого номера в демо: зателефонуйте нам');return o}
-  const m=rs[0];o.total=m.tot;o.lines.push([`${m.r.n}: ${n} ${n==1?'ніч':n<5?'ночі':'ночей'} (мінімальна ціна серед підходящих номерів)`,m.tot]);
+  const pick=S.room&&rs.find(x=>x.r.id==S.room),m=pick||rs[0];o.picked=!!pick;o.total=m.tot;o.lines.push([`${m.r.n}: ${n} ${n==1?'ніч':n<5?'ночі':'ночей'}${pick?' (ваш вибір)':' (мінімальна ціна серед підходящих номерів)'}`,m.tot]);
   o.lines.push(['Басейни, SPA & Wellness, повний пансіон, дитячий клуб, спортзал, паркінг',0,'включено']);
   o.sub='Проживання';o.note='Туристичний збір 43,24 грн з особи за добу сплачується окремо. Додаткове місце та прання оплачуються окремо.';
  }
@@ -76,5 +78,5 @@ function callDialog(){
  $('#co').hidden=true;$('#callf').querySelector('button[type=submit]').hidden=false;$('#ce').textContent='';d.showModal();
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-call]');if(a){e.preventDefault();callDialog()}});
-window.V3={KD,$,$$,img,fmt,iso,parse,addDays,diff,fdate,fshort,MON,sched,SCHED,ROOMS,period,split,roomTotal,fits,get S(){return S},set,on,save,syncKids,calc,toast,callDialog,pad};
+window.V3={KD,$,$$,img,fmt,iso,parse,addDays,diff,fdate,fshort,MON,sched,SCHED,todayIso,ROOMS,period,split,roomTotal,fits,get S(){return S},set,on,save,syncKids,calc,toast,callDialog,pad};
 })();

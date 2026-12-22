@@ -21,11 +21,12 @@ const closedOn=(d)=>{const s=sched(d);return s?s.closed:null};
 function status(id,d){const c=closedOn(d);if(!c)return'unk';return c.includes(id)?'cl':'ok'}
 function renderCal(){
  const days=new Date(cm.y,cm.m+1,0).getDate();
- let h=`<div class="dr-h"><button type="button" id="cprev" aria-label="Попередній місяць" ${cm.y==MIN.y&&cm.m==MIN.m?'disabled':''}>←</button><b>${MN[cm.m]} ${cm.y}</b><button type="button" id="cnext2" aria-label="Наступний місяць" ${cm.y==MAX.y&&cm.m==MAX.m?'disabled':''}>→</button></div><div class="dr-t" role="group" aria-label="Оберіть дату">`;
+ let h=`<div class="dr-h"><button type="button" id="cprev" aria-label="Попередній місяць" ${cm.y==MIN.y&&cm.m==MIN.m?'disabled':''}>←</button><b>${MN[cm.m]} ${cm.y}</b><button type="button" class="ctod" id="ctoday">Сьогодні</button><button type="button" id="cnext2" aria-label="Наступний місяць" ${cm.y==MAX.y&&cm.m==MAX.m?'disabled':''}>→</button></div><div class="dr-t" role="group" aria-label="Оберіть дату">`;
  for(let i=1;i<=days;i++){const d=cm.y+'-'+V3.pad(cm.m+1)+'-'+V3.pad(i),s=sched(d),w=DOW[(new Date(cm.y,cm.m,i).getDay()+6)%7];
-  h+=`<button type="button" class="d${s?' has':''}${s&&s.closed.length?' cl':''}" data-d="${d}" aria-pressed="${d==S.date}" aria-label="${i} ${MON[cm.m]}${s?(s.closed.length?', є профілактика':', працюють усі басейни'):', графік уточнюється'}"><i>${w}</i><b>${i}</b><u></u></button>`}
+  h+=`<button type="button" class="d${s?' has':''}${s&&s.closed.length?' cl':''}${d==V3.todayIso()?' today':''}" data-d="${d}" aria-pressed="${d==S.date}" aria-label="${d==V3.todayIso()?'Сьогодні, ':''}${i} ${MON[cm.m]}${s?(s.closed.length?', є профілактика':', працюють усі басейни'):', графік уточнюється'}"><i>${w}</i><b>${i}</b><u></u></button>`}
  h+=`</div><p class="lg"><span><em class="g"></em>Усі басейни</span><span><em class="e"></em>Є профілактика</span><span>Без крапки: графік уточнюється</span></p>`;
  $('#cal').innerHTML=h;
+ $('#ctoday').onclick=()=>{const d=V3.todayIso(),p={date:d};if(S.out&&S.out<=d)p.out=addDays(d,1);cm={y:+d.slice(0,4),m:+d.slice(5,7)-1};set(p)};
  $('#cprev').onclick=()=>{cm.m--;if(cm.m<0){cm.m=11;cm.y--}renderCal()};$('#cnext2').onclick=()=>{cm.m++;if(cm.m>11){cm.m=0;cm.y++}renderCal()};
  $$('#cal .d').forEach(b=>b.onclick=()=>{const d=b.dataset.d;const p={date:d};if(S.out&&S.out<=d)p.out=addDays(d,1);set(p)});
  const sel=$('#cal .d[aria-pressed=true]'),tr=$('#cal .dr-t');if(sel&&tr)tr.scrollLeft=Math.max(0,sel.offsetLeft-tr.clientWidth/2+sel.clientWidth/2);
@@ -67,13 +68,26 @@ const pl=(n,a,b,c)=>n%10==1&&n%100!=11?a:[2,3,4].includes(n%10)&&![12,13,14].inc
 let step=Math.min(2,S.step||0);
 const needDur=()=>S.fmt!='stay';
 function valid0(){if(!S.date)return 'Оберіть дату';if(S.fmt=='stay'){if(!S.out)return 'Оберіть дату виїзду';if(diff(S.date,S.out)<1)return 'Виїзд має бути після заїзду'}return ''}
+function roomSel(){
+ const box=$('#rsel');if(!box)return;const n=(S.out&&S.date)?V3.diff(S.date,S.out):1,to=S.out||addDays(S.date,1);
+ const rs=V3.ROOMS.filter(r=>V3.fits(r,S));const cur=rs.find(r=>r.id==S.room);
+ const row=r=>{const per=Math.round(V3.roomTotal(r,S.date,to)/Math.max(n,1));return `<span class="ro-n">${r.n}</span><span class="ro-p">${r.cap}${r.area?' · '+r.area:''}</span><span class="ro-c">${fmt(per)} грн<small> / ніч</small></span>`};
+ box.innerHTML=`<span class="rlab">Номер</span><button type="button" class="rbtn" id="rbtn" aria-haspopup="listbox" aria-expanded="false">${cur?`<span class="rb-i">${row(cur)}</span>`:`<span class="rb-i"><span class="ro-n">Будь-який підходящий номер</span><span class="ro-p">Покажемо мінімальну ціну</span><span class="ro-c">${rs.length?'від '+fmt(Math.round(Math.min(...rs.map(r=>V3.roomTotal(r,S.date,to)))/Math.max(n,1)))+' грн<small> / ніч</small>':''}</span></span>`}<i aria-hidden="true">⌄</i></button>
+ <ul class="rlist" id="rlist" role="listbox" hidden><li role="option" data-r="" aria-selected="${!cur}"><span class="rb-i"><span class="ro-n">Будь-який підходящий номер</span><span class="ro-p">Мінімальна ціна серед підходящих</span></span></li>${rs.map(r=>`<li role="option" data-r="${r.id}" aria-selected="${cur&&cur.id==r.id}"><span class="rb-i">${row(r)}</span></li>`).join('')}</ul>`;
+ const bt=$('#rbtn'),ls=$('#rlist'),close=()=>{ls.hidden=true;bt.setAttribute('aria-expanded','false')};
+ bt.onclick=e=>{e.stopPropagation();ls.hidden=!ls.hidden;bt.setAttribute('aria-expanded',String(!ls.hidden))};
+ $$('li',ls).forEach(li=>li.onclick=()=>{set({room:li.dataset.r},true);roomSel();upd()});
+ document.addEventListener('click',function f(e){if(!document.body.contains(box)){document.removeEventListener('click',f);return}if(!box.contains(e.target))close()});
+ box.onkeydown=e=>{if(e.key=='Escape'){close();bt.focus()}};
+}
 function render(){
  syncKids();step=Math.max(0,Math.min(2,step));set({step},true);
  $('#cstep').textContent='Крок '+(step+1)+' з 3';$('#cbar').style.width=((step+1)/3*100)+'%';
  const b=$('#cbody');
  if(step==0){
   b.innerHTML=`<h3>Формат і дати</h3><div class="fopts" role="group" aria-label="Формат">${FM.map(f=>`<button type="button" class="fopt" data-f="${f[0]}" aria-pressed="${S.fmt==f[0]}"><b>${f[1]}</b><span>${f[2]}</span></button>`).join('')}</div>
-  <div class="cf">${S.fmt=='stay'?`<label>Заїзд<input type="date" id="cd1" value="${S.date}"></label><label>Виїзд<input type="date" id="cd2" value="${S.out||''}" min="${S.date?addDays(S.date,1):''}"></label>`:`<label>Дата візиту<input type="date" id="cd1" value="${S.date}"></label><div class="lab">Тривалість<div class="opts" id="cdur"><button type="button" data-dur="3" aria-pressed="${S.dur=='3'}">3 години</button><button type="button" data-dur="u" aria-pressed="${S.dur!='3'}">Без обмежень</button></div></div>`}</div><p class="cerr" id="cerr" role="alert"></p>`;
+  <div class="cf">${S.fmt=='stay'?`<label>Заїзд<input type="date" id="cd1" value="${S.date}"></label><label>Виїзд<input type="date" id="cd2" value="${S.out||''}" min="${S.date?addDays(S.date,1):''}"></label>`:`<label>Дата візиту<input type="date" id="cd1" value="${S.date}"></label><div class="lab">Тривалість<div class="opts" id="cdur"><button type="button" data-dur="3" aria-pressed="${S.dur=='3'}">3 години</button><button type="button" data-dur="u" aria-pressed="${S.dur!='3'}">Без обмежень</button></div></div>`}</div>${S.fmt=='stay'?'<div class="rsel" id="rsel"></div>':''}<p class="cerr" id="cerr" role="alert"></p>`;
+  if(S.fmt=='stay')roomSel();
   $$('.fopt',b).forEach(x=>x.onclick=()=>{const f=x.dataset.f;const p={fmt:f};if(f=='stay'&&S.out&&S.out<=S.date)p.out=addDays(S.date,1);set(p);render()});
   $('#cd1').onchange=e=>{const p={date:e.target.value};if(S.out&&p.date&&S.out<=p.date)p.out=addDays(p.date,1);set(p);render()};
   const d2=$('#cd2');if(d2)d2.onchange=e=>{set({out:e.target.value},true);upd()};
@@ -91,7 +105,7 @@ function render(){
   if(!c.ok){b.innerHTML=`<h3>Підсумок</h3><p class="cerr">${c.missing.join('. ')}.</p><p class="note">Поверніться назад і доповніть дані.</p>`}
   else{
    const n=c.nights;const sub=S.fmt=='stay'?`${fdate(S.date)} → ${fdate(S.out)}, ${n} ${pl(n,'ніч','ночі','ночей')}, ${S.ad} дор.${S.ch?' + '+S.ch+' діт.':''}`:`${fdate(S.date)}, ${S.dur=='3'?'3 години':'без обмежень'}, ${S.ad} дор.${S.ch?' + '+S.ch+' діт.':''}`;
-   b.innerHTML=`<div class="res"><p class="eyebrow">${c.sub} <span class="demo">Демо</span></p><div class="big3" id="tot">${fmt(c.total)}<small>грн</small></div><p class="sub">${sub}</p>${S.fmt=='stay'&&c.rooms.length?`<p class="sub"><b style="color:var(--ink);font-weight:500">Номер «${c.rooms[0].r.n}»</b>: мінімальна ціна серед підходящих (${c.rooms.length})</p>`:''}<details ${innerWidth>860?'open':''}><summary>Розрахунок</summary><ul class="ln">${c.lines.map(l=>`<li><span>${l[0]}</span><b>${l[2]||fmt(l[1])+' грн'}</b></li>`).join('')}</ul>${c.note?`<p class="nt">${c.note}</p>`:''}${c.rooms.length>1?`<div class="rl"><span><b style="color:var(--ink);font-weight:500">Підходящі номери</b></span>${c.rooms.map(x=>`<span>${x.r.n}<b>${fmt(x.tot)} грн</b></span>`).join('')}</div>`:''}</details>
+   b.innerHTML=`<div class="res"><p class="eyebrow">${c.sub} <span class="demo">Демо</span></p><div class="big3" id="tot">${fmt(c.total)}<small>грн</small></div><p class="sub">${sub}</p>${S.fmt=='stay'&&c.rooms.length?`<p class="sub"><b style="color:var(--ink);font-weight:500">Номер «${(c.rooms.find(x=>x.r.id==S.room)||c.rooms[0]).r.n}»</b>${c.picked?': ваш вибір':': мінімальна ціна серед підходящих ('+c.rooms.length+')'}</p>`:''}<details ${innerWidth>860?'open':''}><summary>Розрахунок</summary><ul class="ln">${c.lines.map(l=>`<li><span>${l[0]}</span><b>${l[2]||fmt(l[1])+' грн'}</b></li>`).join('')}</ul>${c.note?`<p class="nt">${c.note}</p>`:''}${c.rooms.length>1?`<div class="rl"><span><b style="color:var(--ink);font-weight:500">Підходящі номери</b></span>${c.rooms.map(x=>`<span>${x.r.n}<b>${fmt(x.tot)} грн</b></span>`).join('')}</div>`:''}</details>
    <div class="ra">${S.fmt=='day'?`<a class="btn" href="#visit">Як доїхати <i></i></a><button class="btn ghost" id="rstay" type="button">А якщо залишитися?</button><a class="btn ghost" href="#myday">Програма дня</a>`:S.fmt=='wellness'?`<button class="btn" type="button" data-call>Замовити дзвінок <i></i></button><a class="btn ghost" href="#visit">Як доїхати</a>`:`<a class="btn" href="/v3/hotel/" id="rpick">Обрати номер <i></i></a><a class="btn ghost" href="#myday">Програма дня</a>`}</div></div>`;
    const rs=$('#rstay');if(rs)rs.onclick=()=>{set({fmt:'stay',out:'',step:0});step=0;render();markFmtGlobal();$('#calc').scrollIntoView({behavior:'smooth'});toast('Дата візиту стала датою заїзду. Оберіть виїзд і вік дітей')}}
  }

@@ -5,7 +5,7 @@ const age=a=>a==1?'рік':a>1&&a<5?'роки':'років';
 if(S.fmt!='stay'||!S.out||S.out<=S.date){const p={out:addDays(S.date,1)};if(S.fmt!='stay')p.fmt='stay';set(p,true)}
 /* галерея: фото номера + підписані фото готелю (окремих фото кожного номера в демо немає) */
 const CTX=[['terrace','Тераса готелю'],['table','Ресторан готелю'],['garden','Територія Косино']];
-const slides=r=>{const a=[];if(!r.nophoto)a.push([r.ph,'Номер «'+r.n+'»']);else a.push([null,'Фото номера уточнюється']);const o=CTX.slice(r.id.length%2,r.id.length%2+2);return a.concat(o)};
+const slides=r=>{const a=[];if(!r.nophoto)a.push([r.ph,'Номер «'+r.n+'»']);else a.push(['garden','Фото номера «'+r.n+'» уточнюється · Територія Косино']);const o=CTX.slice(r.nophoto?0:r.id.length%2,(r.nophoto?0:r.id.length%2)+2);return a.concat(o)};
 function summary(){const k=S.kids.slice(0,S.ch).filter(x=>x.age!=null);return `${fshort(S.date)} – ${fshort(S.out)} · ${diff(S.date,S.out)} ${nn(diff(S.date,S.out))} · ${S.ad} дор.${S.ch?' + '+S.ch+' діт.':''}`}
 function ctrl(){syncKids();$('#h1').value=S.date;$('#h2').value=S.out;$('#h2').min=addDays(S.date,1);$('#vad').textContent=S.ad;$('#vch').textContent=S.ch;$('#hsmt').textContent=summary();
  $('#hkids').innerHTML=S.kids.slice(0,S.ch).map((k,i)=>`<label class="${k.age==null?'miss':''}">Вік дитини ${i+1}<select data-age="${i}"><option value="">Оберіть</option>${Array.from({length:18},(_,a)=>`<option value="${a}" ${k.age===a?'selected':''}>${a} ${age(a)}</option>`).join('')}</select></label>`).join('');
@@ -23,7 +23,7 @@ function list(){
  const n=diff(S.date,S.out),box=$('#rooms'),miss=S.kids.slice(0,S.ch).some(k=>k.age==null);
  $('#hsmt').textContent=summary();$('#herr').textContent=miss?'Вкажіть вік кожної дитини, щоб показати підходящі номери':'';
  if(miss){box.innerHTML='';$('#hcount').textContent='';$('#hnote').textContent='';return}
- const suit=ROOMS.filter(r=>fits(r,S)),hid=ROOMS.length-suit.length;
+ const suit=ROOMS.filter(r=>fits(r,S)).sort((a,b)=>roomTotal(b,S.date,S.out)-roomTotal(a,S.date,S.out)),hid=ROOMS.length-suit.length;
  $('#hcount').textContent=suit.length?`Підходить номерів: ${suit.length}. ${n} ${nn(n)}, ${S.ad} дор.${S.ch?' + '+S.ch+' діт.':''}`:'';
  box.innerHTML=suit.length?suit.map((r,i)=>card(r,n,i)).join(''):'<div class="empty"><h3>Для такої кількості гостей у демо немає номера</h3><p>Зменште кількість гостей або зателефонуйте нам.</p><button class="btn" data-call type="button">Замовити дзвінок <i aria-hidden="true"></i></button></div>';
  $('#hnote').textContent=(hid?`Не показано номерів, які не вміщують обраних гостей: ${hid}. `:'')+'Ціни демонстраційні. Новорічні та січневі дати тарифікуються вище.';
