@@ -24,7 +24,7 @@ function form(){steps(1);const v=G();
  <div id="ex"></div><button class="addg" type="button" id="addg"><i aria-hidden="true">+</i><span>Додати гостя</span></button>
  <div class="acts"><button class="btn" type="submit">Далі: перевірка <i aria-hidden="true"></i></button><button class="btn ghost" type="button" data-call>Замовити дзвінок</button></div>
  <p class="note">Демо: дані нікуди не надсилаються.</p></form>`;
- const maxEx=Math.max(0,S.ad+S.ch-1),exBox=$('#ex');
+ const maxEx=Math.max(5,S.ad+S.ch-1),exBox=$('#ex');
  const drawEx=()=>{const e=G().extra||[];exBox.innerHTML=e.map((x,i)=>`<fieldset class="exr"><legend>Гість ${i+2}</legend><button type="button" class="rm" data-rm="${i}" aria-label="Прибрати гостя ${i+2}">×</button><div class="fr2"><label>Ім’я<input data-x="n" data-i="${i}" autocomplete="off" value="${x.n||''}" placeholder="Ім’я"></label><label>Прізвище<input data-x="s" data-i="${i}" autocomplete="off" value="${x.s||''}" placeholder="Прізвище"></label></div><label>Телефон<input data-x="p" data-i="${i}" type="tel" inputmode="tel" value="${x.p||''}" placeholder="+380 67 000 00 00"><em class="fe" data-xe="${i}"></em></label></fieldset>`).join('');
   $$('[data-x]',exBox).forEach(x=>x.oninput=()=>{const gg=G();gg.extra[+x.dataset.i][x.dataset.x]=x.value;set({guest:gg},true)});
   $$('[data-rm]',exBox).forEach(b=>b.onclick=()=>{const gg=G();gg.extra.splice(+b.dataset.rm,1);set({guest:gg},true);drawEx()});

@@ -496,3 +496,9 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
  .pools3 .sl{height:auto;min-height:100%;flex:0 0 100%}
  .pools3 .board{align-self:end}
 }
+/* 05: список номерів — оверлей, не розтягує блок */
+.calc .cbox{overflow:visible}
+.calc .cside{border-radius:36px 0 0 36px}
+.calc .cmain{position:relative}
+.calc .rlist{position:absolute;left:0;right:0;top:calc(100% + 6px);margin-top:0;max-height:min(300px,40svh);z-index:30}
+@media(max-width:860px){.calc .cbox{overflow:visible}.calc .rlist{position:absolute}}
