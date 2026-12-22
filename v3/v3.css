@@ -445,3 +445,9 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
  .room.sel .gal{box-shadow:0 0 0 3px var(--ember)}
 }
 @media(min-width:861px){.gal,.room:nth-child(even) .gal{border-radius:clamp(180px,20vw,320px) clamp(180px,20vw,320px) 32px 32px}}
+/* === Як доїхати: карта з маршрутом усередині сайту === */
+.v3x .vmap{height:clamp(300px,calc(100svh - 270px),600px);min-height:0;border-radius:32px;box-shadow:0 30px 60px -34px rgba(20,32,27,.45);overflow:hidden}
+.v3x #rres{margin:0}.v3x #rres:not([hidden]){display:block}
+@media(max-width:900px){.v3x .vmap{height:340px;margin:0;border-radius:22px}}
+.v3x .vx-r .vmap{grid-column:1;grid-row:auto;width:100%}
+@media(max-width:900px){.v3x .vx-r .vmap{margin:0}}

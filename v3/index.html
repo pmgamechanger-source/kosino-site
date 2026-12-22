@@ -11,7 +11,7 @@
 <link rel="preload" href="/assets/63154d5cc1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/ea5ee8bfa2.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
-<link rel="stylesheet" href="/v2/v2.css"><link rel="stylesheet" href="/v3/v3.css">
+<link rel="stylesheet" href="/v2/v2.css"><link rel="stylesheet" href="/lib/route/kroute.css?v=2"><link rel="stylesheet" href="/v3/v3.css">
 
 </head>
 <body>
@@ -200,13 +200,13 @@
 <section class="visit v3x" id="visit" data-bg="paper">
   <div class="vx-l"><p class="eyebrow">Дорога</p><h2 class="h2" data-split>Як доїхати</h2>
     <address class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Закарпатська область, Берегівський район, село Косонь, Урочище 1</span><button class="lnk" type="button" id="copy">Скопіювати</button></address>
-    <form class="rf" id="rf"><label for="from">Звідки ви їдете?</label><div class="row"><input id="from" placeholder="Місто або адреса" autocomplete="address-level2"><button class="btn" type="submit">Прокласти маршрут <i aria-hidden="true"></i></button></div>
-    <div class="chips" role="group" aria-label="Швидкий вибір міста"><button type="button" data-c="Ужгород">Ужгород</button><button type="button" data-c="Мукачево">Мукачево</button><button type="button" data-c="Берегове">Берегове</button><button type="button" data-c="Львів">Львів</button><button type="button" data-c="Київ">Київ</button><button type="button" data-c="Будапешт">Будапешт</button></div>
-    <p class="st" id="rst" role="status"></p></form>
+    <form class="rf" id="rf"><label for="from">Звідки ви їдете?</label><div class="row"><input id="from" placeholder="Місто, вулиця й номер будинку" autocomplete="address-level2"><button class="btn" type="submit">Прокласти маршрут <i aria-hidden="true"></i></button></div>
+    <div class="chips" role="group" aria-label="Швидкий вибір міста"><button type="button" id="geo">Де я</button><button type="button" data-c="Ужгород">Ужгород</button><button type="button" data-c="Мукачево">Мукачево</button><button type="button" data-c="Берегове">Берегове</button><button type="button" data-c="Львів">Львів</button><button type="button" data-c="Київ">Київ</button><button type="button" data-c="Будапешт">Будапешт</button></div>
+    <p class="st" id="rst" role="status"></p></form><div id="rres" hidden></div>
     <div class="vb"><a class="btn" href="/v3/hotel/" data-keep>Обрати номер <i aria-hidden="true"></i></a><button class="btn ghost" type="button" data-call>Замовити дзвінок</button></div>
   </div>
   <div class="vx-r">
-    <div class="vimg" data-mask><img src="/assets/35a2df8784.webp" width="1440" height="811" alt="Садиба Косино з дрона: готель, фонтан і дубовий гай" decoding="async" loading=lazy><span class="vtag">Косонь · Закарпаття</span></div>
+    <div class="vmap" id="vmap" aria-label="Карта маршруту до Косино"></div>
     <div class="ph3"><a href="tel:+380679075500"><i aria-hidden="true">☎</i><span>Готель і групи</span><b>067 907 55 00</b></a><a href="tel:+380679035500"><i aria-hidden="true">☎</i><span>Відвідування басейнів</span><b>067 903 55 00</b></a></div>
   </div>
   
@@ -225,5 +225,5 @@
 </main>
 <footer class="ft"><div class="links"><a href="https://kosino.ua/vacancy/" target="_blank" rel="noopener">Вакансії</a><a href="https://kosino.ua/oferta/" target="_blank" rel="noopener">Публічна оферта</a><a href="https://www.instagram.com/kosino_termal/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/KosinoTermalniVody/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@kosino2012" target="_blank" rel="noopener">TikTok</a></div><div class="giant" aria-hidden="true">КОСИНО</div><small>Версія V3 · демо для показу · ціни, графіки й програми позначені «Демо», дані буде звірено з комплексом</small></footer>
 
-<script src="/lib/gsap.min.js" defer></script><script src="/lib/ScrollTrigger.min.js" defer></script><script src="/lib/lenis.min.js" defer></script><script src="/lab/shared/kdata.js" defer></script><script src="/v3/common.js" defer></script><script src="/v3/base.js" defer></script><script src="/v3/home.js" defer></script>
+<script src="/lib/gsap.min.js" defer></script><script src="/lib/ScrollTrigger.min.js" defer></script><script src="/lib/lenis.min.js" defer></script><script src="/lab/shared/kdata.js" defer></script><script src="/v3/common.js" defer></script><script src="/lib/route/kroute.js?v=2" defer></script><script src="/v3/base.js" defer></script><script src="/v3/home.js" defer></script>
 </body></html>

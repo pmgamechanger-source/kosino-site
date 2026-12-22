@@ -23,8 +23,8 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* ---------- route form ---------- */
 const D='Термальні води Косино, Косонь',rf=$('#rf'),from=$('#from'),rst=$('#rst');
 const open=o=>{const u='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(D)+(o?'&origin='+encodeURIComponent(o):'');window.open(u,'_blank','noopener');rst.textContent=o?'Відкрили маршрут з «'+o+'» у Google Maps.':'Відкрили Google Maps: маршрут буде від вашого місця.'};
-rf.onsubmit=e=>{e.preventDefault();open(from.value.trim())};
-$$('.chips [data-c]').forEach(b=>b.onclick=()=>{from.value=b.dataset.c;open(b.dataset.c)});
+if(window.KRoute&&$('#vmap')){KRoute({form:rf,input:from,status:rst,map:$('#vmap'),result:$('#rres'),chips:$$('.chips button'),geo:$('#geo'),colors:{paper:'#f3efe6',accent:'#b04e1d'}})}else{rf.onsubmit=e=>{e.preventDefault();open(from.value.trim())};
+$$('.chips [data-c]').forEach(b=>b.onclick=()=>{from.value=b.dataset.c;open(b.dataset.c)});}
 $('#copy').onclick=async()=>{const t='Закарпатська область, Берегівський район, село Косонь, Урочище 1',b=$('#copy');try{await navigator.clipboard.writeText(t);b.textContent='Адресу скопійовано'}catch(e){b.textContent=t}setTimeout(()=>b.textContent='Скопіювати адресу',2800)};
 /* ---------- idle image warm-up: nothing pops in while scrolling ---------- */
 addEventListener('load',()=>{const q=$$('img[loading=lazy]');const run=()=>{const i=q.shift();if(!i)return;i.loading='eager';(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(run,80))};setTimeout(()=>{run();run()},600)});
