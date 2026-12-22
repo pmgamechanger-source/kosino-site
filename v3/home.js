@@ -20,18 +20,22 @@ const MIN={y:2026,m:11},MAX={y:2027,m:2};
 const closedOn=(d)=>{const s=sched(d);return s?s.closed:null};
 function status(id,d){const c=closedOn(d);if(!c)return'unk';return c.includes(id)?'cl':'ok'}
 function renderCal(){
- const first=new Date(cm.y,cm.m,1),lead=(first.getDay()+6)%7,days=new Date(cm.y,cm.m+1,0).getDate();let h=`<div class="cm"><button id="cprev" aria-label="Попередній місяць" ${cm.y==MIN.y&&cm.m==MIN.m?'disabled':''}>←</button><b>${MN[cm.m]} ${cm.y}</b><button id="cnext2" aria-label="Наступний місяць" ${cm.y==MAX.y&&cm.m==MAX.m?'disabled':''}>→</button></div><div class="gr">`+DOW.map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(lead);
- for(let i=1;i<=days;i++){const d=cm.y+'-'+V3.pad(cm.m+1)+'-'+V3.pad(i),s=sched(d);h+=`<button class="d${s?' has':''}${s&&s.closed.length?' cl':''}" data-d="${d}" aria-pressed="${d==S.date}" aria-label="${i} ${MON[cm.m]}${s?(s.closed.length?', є профілактика':', працюють усі басейни'):', графік уточнюється'}">${i}</button>`}
- h+=`</div><p class="lg"><span><i></i>Усі басейни</span><span><i class="e"></i>Є профілактика</span><span>Без позначки: графік уточнюється</span></p>`;
+ const days=new Date(cm.y,cm.m+1,0).getDate();
+ let h=`<div class="dr-h"><button type="button" id="cprev" aria-label="Попередній місяць" ${cm.y==MIN.y&&cm.m==MIN.m?'disabled':''}>←</button><b>${MN[cm.m]} ${cm.y}</b><button type="button" id="cnext2" aria-label="Наступний місяць" ${cm.y==MAX.y&&cm.m==MAX.m?'disabled':''}>→</button></div><div class="dr-t" role="group" aria-label="Оберіть дату">`;
+ for(let i=1;i<=days;i++){const d=cm.y+'-'+V3.pad(cm.m+1)+'-'+V3.pad(i),s=sched(d),w=DOW[(new Date(cm.y,cm.m,i).getDay()+6)%7];
+  h+=`<button type="button" class="d${s?' has':''}${s&&s.closed.length?' cl':''}" data-d="${d}" aria-pressed="${d==S.date}" aria-label="${i} ${MON[cm.m]}${s?(s.closed.length?', є профілактика':', працюють усі басейни'):', графік уточнюється'}"><i>${w}</i><b>${i}</b><u></u></button>`}
+ h+=`</div><p class="lg"><span><em class="g"></em>Усі басейни</span><span><em class="e"></em>Є профілактика</span><span>Без крапки: графік уточнюється</span></p>`;
  $('#cal').innerHTML=h;
  $('#cprev').onclick=()=>{cm.m--;if(cm.m<0){cm.m=11;cm.y--}renderCal()};$('#cnext2').onclick=()=>{cm.m++;if(cm.m>11){cm.m=0;cm.y++}renderCal()};
  $$('#cal .d').forEach(b=>b.onclick=()=>{const d=b.dataset.d;const p={date:d};if(S.out&&S.out<=d)p.out=addDays(d,1);set(p)});
+ const sel=$('#cal .d[aria-pressed=true]'),tr=$('#cal .dr-t');if(sel&&tr)tr.scrollLeft=Math.max(0,sel.offsetLeft-tr.clientWidth/2+sel.clientWidth/2);
 }
 function renderStat(){
- const s=sched(S.date),dd=parse(S.date),title=dd.getDate()+' '+MON[dd.getMonth()]+' '+dd.getFullYear();let h=`<p class="eyebrow">Обрана дата <span class="demo">Демо</span></p><h3>${title}</h3>`;
- if(s){const n=P.length-s.closed.length;h+=`<p class="hr3">Басейни щодня ${s.hours}</p><span class="tag3${s.closed.length?' warn3':''}">${s.closed.length?'Доступні '+n+' із '+P.length:'Доступні всі '+P.length+' басейнів'}</span>`;
-  if(s.closed.length){const names=s.closed.map(id=>P.find(p=>p.id==id).n);h+=`<p>${names.join(', ')} — профілактика. ${altText(s.closed[0])}</p>`}}
- else h+=`<span class="tag3 unk">Графік уточнюється</span><p>Для цієї дати розклад ще не підтверджено. Ми звіримо його з комплексом після показу. Попередньо можна розрахувати вартість.</p>`;
+ const s=sched(S.date),dd=parse(S.date),wd=['неділя','понеділок','вівторок','середа','четвер',"пʼятниця",'субота'][dd.getDay()];
+ let h=`<p class="eyebrow">Обрана дата <span class="demo">Демо</span></p><div class="bigd"><b>${dd.getDate()}</b><span>${MON[dd.getMonth()]} ${dd.getFullYear()}<br>${wd}</span></div>`;
+ if(s){const n=P.length-s.closed.length;h+=`<p class="hr3">Басейни щодня ${s.hours}</p><div class="dots7" aria-hidden="true">${P.map(p=>`<i class="${s.closed.includes(p.id)?'cl':'ok'}" title="${p.n}"></i>`).join('')}</div><span class="tag3${s.closed.length?' warn3':''}">${s.closed.length?'Доступні '+n+' із '+P.length:'Доступні всі '+P.length+' басейнів'}</span>`;
+  if(s.closed.length){const names=s.closed.map(id=>P.find(p=>p.id==id).n);h+=`<p class="nt3">${names.join(', ')} — профілактика. ${altText(s.closed[0])}</p>`}}
+ else h+=`<div class="dots7" aria-hidden="true">${P.map(()=>'<i class="un"></i>').join('')}</div><span class="tag3 unk">Графік уточнюється</span><p class="nt3">Для цієї дати розклад ще не підтверджено. Ми звіримо його з комплексом після показу. Попередньо можна розрахувати вартість.</p>`;
  $('#stat3').innerHTML=h}
 function altText(id){const a=P.find(p=>p.id=='tap');return `Поруч відкритий «${a.n}»: ${a.t}.`}
 function renderPools(){
@@ -101,7 +105,10 @@ function upd(){
  let err='';if(step==0)err=valid0();if(step==1&&!c.ok&&S.fmt!='stay'||step==1&&S.fmt=='stay'&&c.missing.some(m=>/^Вік/.test(m)))err='Заповніть: '+c.missing.filter(m=>/^(Ріст|Вік)/.test(m)).join(', ');
  if(e)e.textContent=step==0&&err&&(S.fmt=='stay'&&!S.out)?err:(step==1?err:'');
  $('#cnext').disabled=!!err;
- $('#csum').innerHTML=c.ok?`<small>Орієнтовно</small>${fmt(c.total)} грн`:`<small>Орієнтовно</small>—`;
+ const tot=c.ok?`${fmt(c.total)}<small>грн</small>`:'—';$('#csum').innerHTML=tot;$('#csum2').innerHTML=c.ok?`<small>Орієнтовно</small>${fmt(c.total)} грн`:`<small>Орієнтовно</small>—`;
+ const FN={day:'На один день',stay:'З проживанням',wellness:'Wellness'},nn=S.out&&S.date?diff(S.date,S.out):0;
+ const L=[['Формат',FN[S.fmt]],[S.fmt=='stay'?'Заїзд':'Дата',fdate(S.date)]];if(S.fmt=='stay')L.push(['Виїзд',S.out?fdate(S.out)+' · '+nn+' '+pl(nn,'ніч','ночі','ночей'):'оберіть']);else L.push(['Тривалість',S.dur=='3'?'3 години':'без обмежень']);L.push(['Гості',S.ad+' дор.'+(S.ch?' + '+S.ch+' діт.':'')]);
+ const dt=$('#cdet');if(dt)dt.innerHTML=L.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('');
 }
 $('#cnext').onclick=()=>{const e=step==0?valid0():'';if(e)return;step++;render();$('#cbox').scrollIntoView({block:'nearest',behavior:'smooth'})};
 $('#cback').onclick=()=>{step--;render()};
@@ -129,19 +136,23 @@ function stepsOf(k){const sc=sched(S.date),closed=sc?sc.closed:[];const ed=S.edi
    if(closed.includes(pid)){const rep=KD.POOLS.find(p=>!closed.includes(p.id)&&p.id=='tap');if(k=='weekend'){name='Термальні басейни: '+rep.n;sub=nm+' на профілактиці в цю дату. Замінено на відкритий басейн.';rp=true}else{name=rep.n;sub=nm+' на профілактиці, замінено.';rp=true}}
    else if(k=='weekend'&&!ed[i])name='Термальні басейни: '+nm}
   return {t:s[0],name,sub,rp,alts,day2:!!s[4],i}})}
+let act=0;
 function render(){
  $$('#dtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p==cur));
- const P=PR[cur],st=stepsOf(cur);const dd=S.date?fdate(S.date):'';
- $('#dph').innerHTML=P.ph.map((k,i)=>`<div class="p${i+1}"><img src="${img(k)}" alt="" loading="lazy" decoding="async"></div>`).join('');
- let h=`<h3>${P.h}</h3><p class="dn">${P.n} <span class="demo">Демо</span></p>`,d2=false;
- st.forEach(s=>{if(s.day2&&!d2){d2=true;h+=`<p class="dy">Наступного дня</p>`}else if(!s.day2&&s.i==0&&cur=='weekend')h+=`<p class="dy">День заїзду</p>`;
-  h+=`<div class="st"><time>${s.t}</time><span class="nm">${s.name}${s.sub?`<span class="sb ${s.rp?'rp':''}">${s.sub}</span>`:''}</span>${edit&&s.alts?`<select data-e="${s.i}" aria-label="Замінити: ${s.t}">${s.alts.map((a,j)=>`<option value="${j}" ${(S.edits[cur]||{})[s.i]==j||(S.edits[cur]||{})[s.i]==null&&j==0?'selected':''}>${a}</option>`).join('')}</select>`:''}</div>`});
- $('#dpl').innerHTML=h;
- $$('#dpl select').forEach(x=>x.onchange=()=>{const e={...S.edits};e[cur]={...(e[cur]||{}),[x.dataset.e]:+x.value};set({edits:e},true);render()});
+ const P=PR[cur],st=stepsOf(cur);if(act>=st.length)act=0;
+ $('#dph').innerHTML=P.ph.map((k,i)=>`<img src="${img(k)}" alt="" loading="lazy" decoding="async" data-i="${i}">`).join('')+`<div class="dchip" aria-live="polite"><b id="dct"></b><span id="dcn"></span></div>`;
+ let h=`<h3>${P.h}</h3><p class="dn">${P.n} <span class="demo">Демо</span></p><div class="tl">`,d2=false;
+ st.forEach(s=>{if(s.day2&&!d2){d2=true;h+=`<p class="dy eyebrow">Наступного дня</p>`}else if(!s.day2&&s.i==0&&cur=='weekend')h+=`<p class="dy eyebrow">День заїзду</p>`;
+  h+=`<div class="st" tabindex="0" data-i="${s.i}"><time>${s.t}</time><span class="nm">${s.name}${s.sub?`<span class="sb ${s.rp?'rp':''}">${s.sub}</span>`:''}</span>${edit&&s.alts?`<select data-e="${s.i}" aria-label="Замінити: ${s.t}">${s.alts.map((a,j)=>`<option value="${j}" ${(S.edits[cur]||{})[s.i]==j||(S.edits[cur]||{})[s.i]==null&&j==0?'selected':''}>${a}</option>`).join('')}</select>`:''}</div>`});
+ $('#dpl').innerHTML=h+'</div>';
+ const setAct=i=>{act=i;const s=st[i]||st[0];$$('#dpl .st').forEach(x=>x.classList.toggle('on',+x.dataset.i==s.i));const k=Math.min(P.ph.length-1,Math.floor(i*P.ph.length/st.length));$$('#dph img').forEach((im,j)=>im.classList.toggle('on',j==k));$('#dct').textContent=s.t;$('#dcn').textContent=s.name.replace(/^Термальні басейни: /,'')};
+ $$('#dpl .st').forEach((x,i)=>{['mouseenter','focus','click'].forEach(ev=>x.addEventListener(ev,()=>setAct(i)))});
+ setAct(act);
+ $$('#dpl select').forEach(x=>{x.onclick=e=>e.stopPropagation();x.onchange=()=>{const e={...S.edits};e[cur]={...(e[cur]||{}),[x.dataset.e]:+x.value};set({edits:e},true);render()}});
  $('#dedit').textContent=edit?'Готово':'Змінити програму';$('#dedit').setAttribute('aria-pressed',edit);
  $('#dnote').textContent='Час і склад програми орієнтовні. Рекомендація «'+P.t+'» розраховується у форматі «'+({day:'На один день',stay:'З проживанням',wellness:'Wellness'})[P.fmt]+'».'}
-$('#dtabs').innerHTML=ORD.map(k=>`<button type="button" role="tab" data-p="${k}" aria-selected="false">${PR[k].t}</button>`).join('');
-$$('#dtabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.p;edit=false;set({prog:cur},true);render()});
+$('#dtabs').innerHTML=ORD.map(k=>`<button type="button" role="tab" data-p="${k}" aria-selected="false"><b>${PR[k].t}</b><span>${({day:'На один день · 3 години',stay:'З проживанням · вихідні',wellness:'Wellness · для себе'})[PR[k].fmt]}</span></button>`).join('');
+$$('#dtabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.p;edit=false;act=0;set({prog:cur},true);render()});
 $('#dedit').onclick=()=>{edit=!edit;render()};
 $('#dcalc').onclick=()=>{const P=PR[cur];const p={fmt:P.fmt,prog:cur,step:0};
  if(P.fmt=='stay'){if(!S.out||S.out<=S.date)p.out=addDays(S.date,1)}else{p.dur='3'}
@@ -162,12 +173,34 @@ function food(){const ok=summer(S.date),stay=S.fmt=='stay';
   let tag='',off=false;if(f.id=='ivan'){tag=stay?'<span class="tag">У повному пансіоні</span>':'<span class="tag no">Лише для гостей готелю</span>';off=!stay}
   else if(f.seasonal&&!ok){tag='<span class="tag no">Працює влітку</span>';off=true}else if(f.seasonal)tag='<span class="tag">Відкрито в сезон</span>';
   return `<article class="${off?'off':''}"><div class="im"><img src="${V3.img(f.ph)}" alt="${f.n}" loading="lazy"></div>${tag}<h3>${f.n}</h3><p class="tm">${f.hs}</p><p>${f.d}</p></article>`}).join('')}
-/* вода */
-(()=>{const b=$('#wgo'),sh=$('#shaft');let run=false;
- b.onclick=()=>{if(run)return;run=true;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,d=$('#sdep'),bit=$('.bit',sh),wat=$('.wat',sh),sn=$('#sn');
-  const H=sh.clientHeight-30;if(rm||!window.gsap){d.textContent='1 200';bit.style.transform=`translateY(${H}px)`;wat.style.height='100%';sn.textContent='Вода піднімається з 1 200 метрів гарячою: 37–38 °C.';run=false;return}
-  const o={v:0};sn.textContent='Буріння…';wat.style.height='0';
-  gsap.timeline({onComplete:()=>{run=false;b.textContent='Показати ще раз'}}).to(o,{v:1200,duration:3,ease:'power1.inOut',onUpdate:()=>{d.textContent=Math.round(o.v).toLocaleString('uk-UA').replace(/\u00a0/g,' ')}}).to(bit,{y:H,duration:3,ease:'power1.inOut'},0).add(()=>{sn.textContent='Вода піднімається нагору…'}).to(wat,{height:'100%',duration:2.2,ease:'power2.out'}).add(()=>{sn.textContent='Вода піднялась гарячою: 37–38 °C.'})}})();
+/* вода: автозапуск при появі в екрані */
+(()=>{const sh=$('#shaft'),rb=$('#wgo');if(!sh)return;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fm=n=>Math.round(n).toLocaleString('uk-UA').replace(/\u00a0/g,' ');
+ const el=id=>document.getElementById(id),D=el('sdep'),T=el('stmp'),SN=el('sn');let tl=null,started=false;
+ const fin=()=>{gsap&&gsap.killTweensOf('#wsvg *');el('cpr').setAttribute('height',520);el('wat').setAttribute('y',70);el('wat').setAttribute('height',520);el('glow').style.opacity=1;el('bit').style.opacity=0;el('jet').style.opacity=1;el('gut').style.opacity=1;el('steam').style.opacity=.5;D.textContent='1 200';T.textContent='38';SN.textContent='Вода піднялась гарячою: 37–38 °C.'};
+ function reset(){gsap.killTweensOf('#wsvg *');gsap.set('#cpr',{attr:{height:0}});gsap.set('#wat',{attr:{y:590,height:0}});gsap.set('#glow,#jet,#gut,#steam,#bub',{opacity:0});gsap.set('#bit',{y:0,opacity:1});D.textContent='0';T.textContent='0';gsap.set('#pool',{attr:{y:56,height:12}})}
+ function play(){if(rm||!window.gsap){fin();return}reset();rb.hidden=true;const o={d:0,t:0};SN.textContent='Буріння: свердловина йде вниз…';
+  tl=gsap.timeline({onComplete:()=>{rb.hidden=false}});
+  tl.to(o,{d:1200,duration:4.2,ease:'power1.inOut',onUpdate:()=>{D.textContent=fm(o.d)}},0)
+   .to('#bit',{y:520,duration:4.2,ease:'power1.inOut'},0).to('#cpr',{attr:{height:520},duration:4.2,ease:'power1.inOut'},0)
+   .to('#teeth',{scaleX:-1,transformOrigin:'0px 0px',duration:.07,repeat:59,yoyo:true,ease:'none'},0)
+   .to('#spk circle',{scale:1.9,opacity:.1,transformOrigin:'center',duration:.3,repeat:13,stagger:.05,ease:'none'},0)
+   .to('#glow',{opacity:1,duration:1.4,ease:'power2.in'},2.8)
+   .add(()=>{SN.textContent='Знайшли термальний горизонт. Вода йде вгору…'},4.2)
+   .to('#bit',{opacity:0,duration:.4},4.2)
+   .to('#wat',{attr:{y:70,height:520},duration:3.2,ease:'power2.inOut'},4.4)
+   .to('#bub',{opacity:1,duration:.4},4.5)
+   .to(o,{t:38,duration:3.2,ease:'power2.inOut',onUpdate:()=>{T.textContent=Math.round(o.t)}},4.4)
+   .to('#glow',{opacity:.55,duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut'},7.6)
+   .add(()=>{SN.textContent='Вода піднялась гарячою: 37–38 °C.'},7.6)
+   .to('#gut',{opacity:1,duration:.5},7.4).to('#jet',{opacity:1,duration:.4},7.4).to('#pool',{attr:{y:52,height:16},duration:1.2,ease:'power2.out'},7.6)
+   .to('#steam',{opacity:.6,duration:1},7.6);
+  gsap.utils.toArray('#bub circle').forEach((c,i)=>gsap.fromTo(c,{attr:{cy:590}},{attr:{cy:70},duration:2.2+i*.35,repeat:-1,ease:'none',delay:4.5+i*.4}));
+  gsap.utils.toArray('#jet circle').forEach((c,i)=>gsap.to(c,{y:-10-i*2,opacity:.2,duration:.9,repeat:-1,yoyo:true,delay:7.4+i*.1,ease:'sine.inOut'}));
+  gsap.utils.toArray('#steam circle').forEach((c,i)=>gsap.fromTo(c,{y:0,scale:.7},{y:-38,scale:1.6,duration:3+i*.4,repeat:-1,ease:'sine.out',delay:i*.5}))}
+ rb.onclick=play;
+ if('IntersectionObserver' in window){new IntersectionObserver((e,io)=>{if(e[0].isIntersecting&&!started){started=true;play();io.disconnect()}},{threshold:.35}).observe(sh)}else{started=true;play()}
+ window.V3water={play,fin};
+})();
 /* карта */
 const PIN=[['hotel','Grand Hotel',370,215,'П’ятизірковий готель серед дубового гаю. Басейни й SPA входять у проживання.'],['yin','Інь-Ян',285,395,'Дві ванни поруч: +40 і +10 °C.'],['h2o','H₂O з аквабаром',450,300,'Басейн з аквабаром, коктейлі прямо у воді (улітку).'],['kids','Дитячий басейн',573,238,'+31 °C, глибина 40 см, гірка-восьминіг.'],['tap','Золотий кран здоровʼя',668,330,'+38 °C, найбільший термальний басейн.'],['swim','Плавальний',1235,470,'Пʼять доріжок по 25 метрів.']];
 let msel=null;const PINSVG='<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48S3 30 3 18a17 17 0 0 1 34 0c0 12-17 30-17 30Z"/><circle cx="20" cy="18" r="6"/></svg>';
