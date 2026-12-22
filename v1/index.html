@@ -225,7 +225,7 @@ vec3 sea(vec2 u){
  vec3 v=vec3(p.x,p.y-.02+lift*.22,1.);float z=T*.55;
  if(v.y<-.02){float hh=.95+d*.35;vec2 f=v.xz/-v.y*hh;f.y+=z;float ds=length(v.xz/v.y)*hh;vec2 g=f*5.;vec2 q=fract(g);float aa=clamp(ds*.045,.01,.5);
   float gr=smoothstep(.0,.05+aa,q.x)*smoothstep(0.,.05+aa,q.y)*smoothstep(1.,.95-aa,q.x)*smoothstep(1.,.95-aa,q.y);gr=mix(gr,.8,smoothstep(3.,8.,ds));
-  float k=cw(f*.5,t*.45)+.6*cw(f*.95+.3,t*.6);vec3 tl=mix(vec3(.01,.33,.43),vec3(.03,.55,.62),smoothstep(0.,7.,ds));tl+=vec3(.7,1.,.95)*min(k,1.4)*1.0*(1.-.2*d)*(.5+.5*smoothstep(1.,6.,ds));
+  float k=cw(f*.3,t*.4)+.7*cw(f*.62+.3,t*.55);vec3 tl=mix(vec3(.0,.38,.50),vec3(.02,.62,.72),smoothstep(0.,7.,ds));tl+=vec3(.7,1.,.95)*min(k,1.6)*1.5*(1.-.15*d)*(.55+.45*smoothstep(1.,5.,ds));
   c=mix(tl,c,1.-exp(-ds*.19));}
  else if(v.y>.02){float hh=mix(.55,1.5,d)*(1.-lift*.65);vec2 f=v.xz/v.y*hh;f.y+=z*1.2;float ds=length(v.xz/v.y)*hh;float k=ca(f*1.1,t*.8)+.5*ca(f*2.3+9.,t);
   vec2 w=vec2(ns(f*2.+t*.5),ns(f*2.+9.-t*.4))-.5;vec3 sk=texture2D(s1,clamp(vec2(.5+p.x*.35,.97-.2*p.y)+w*.16,.01,.99)).rgb;
