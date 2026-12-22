@@ -382,3 +382,6 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
  .v3x .addr{font-size:14px}.v3x .chips button{padding:6px 12px;font-size:13px}
 }
 .pools3 .nt3{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;grid-column:1/-1}
+/* 05: форма по центру */
+.calc .ch{text-align:center;justify-items:center}.calc .ch p{margin-inline:auto}
+.calc .cbox{max-width:1040px;margin-inline:auto}
