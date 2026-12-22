@@ -1,8 +1,14 @@
 {
   "redirects": [
-    { "source": "/", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/", "permanent": false }
+    { "source": "/v3", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/", "permanent": false },
+    { "source": "/v3/", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/", "permanent": false },
+    { "source": "/v3/hotel", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/hotel/", "permanent": false },
+    { "source": "/v3/hotel/", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/hotel/", "permanent": false },
+    { "source": "/v3/booking", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/booking/", "permanent": false },
+    { "source": "/v3/booking/", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/booking/", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/index.html" },
     { "source": "/hotel", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/hotel/index.html" },
     { "source": "/hotel/", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/hotel/index.html" },
     { "source": "/booking", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/booking/index.html" },

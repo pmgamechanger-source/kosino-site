@@ -1,28 +1,43 @@
 (()=>{
-const {$,$$,S,set,fmt,calc,syncKids,fdate,addDays,diff,ROOMS,img,fits,roomTotal,split}=V3;
-const pl=(n)=>n%10==1&&n%100!=11?'ніч':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'ночі':'ночей';
+const {$,$$,S,set,fmt,syncKids,fdate,fshort,addDays,diff,ROOMS,img,fits,roomTotal,period,KD}=V3;
+const nn=n=>n%10==1&&n%100!=11?'ніч':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'ночі':'ночей';
+const age=a=>a==1?'рік':a>1&&a<5?'роки':'років';
 if(S.fmt!='stay'||!S.out||S.out<=S.date){const p={out:addDays(S.date,1)};if(S.fmt!='stay')p.fmt='stay';set(p,true)}
-function ctrl(){syncKids();$('#h1').value=S.date;$('#h2').value=S.out;$('#h2').min=addDays(S.date,1);$('#vad').textContent=S.ad;$('#vch').textContent=S.ch;
- $('#hkids').innerHTML=S.kids.slice(0,S.ch).map((k,i)=>`<label class="${k.age==null?'miss':''}">Вік дитини ${i+1}<select data-age="${i}"><option value="">Оберіть</option>${Array.from({length:18},(_,a)=>`<option value="${a}" ${k.age===a?'selected':''}>${a} ${a==1?'рік':a>1&&a<5?'роки':'років'}</option>`).join('')}</select></label>`).join('');
+/* галерея: фото номера + підписані фото готелю (окремих фото кожного номера в демо немає) */
+const CTX=[['terrace','Тераса готелю'],['table','Ресторан готелю'],['garden','Територія Косино']];
+const slides=r=>{const a=[];if(!r.nophoto)a.push([r.ph,'Номер «'+r.n+'»']);else a.push([null,'Фото номера уточнюється']);const o=CTX.slice(r.id.length%2,r.id.length%2+2);return a.concat(o)};
+function summary(){const k=S.kids.slice(0,S.ch).filter(x=>x.age!=null);return `${fshort(S.date)} – ${fshort(S.out)} · ${diff(S.date,S.out)} ${nn(diff(S.date,S.out))} · ${S.ad} дор.${S.ch?' + '+S.ch+' діт.':''}`}
+function ctrl(){syncKids();$('#h1').value=S.date;$('#h2').value=S.out;$('#h2').min=addDays(S.date,1);$('#vad').textContent=S.ad;$('#vch').textContent=S.ch;$('#hsmt').textContent=summary();
+ $('#hkids').innerHTML=S.kids.slice(0,S.ch).map((k,i)=>`<label class="${k.age==null?'miss':''}">Вік дитини ${i+1}<select data-age="${i}"><option value="">Оберіть</option>${Array.from({length:18},(_,a)=>`<option value="${a}" ${k.age===a?'selected':''}>${a} ${age(a)}</option>`).join('')}</select></label>`).join('');
  $$('[data-age]').forEach(x=>x.onchange=()=>{S.kids[+x.dataset.age].age=x.value===''?null:+x.value;set({touched:true},true);ctrl();list()})}
+const card=(r,n,i)=>{const tot=roomTotal(r,S.date,S.out),per=tot/n,hol=[...Array(n)].some((_,j)=>period(addDays(S.date,j))!=0),sl=slides(r),sel=S.room==r.id;
+ const ex=r.ch>0?`<li>Додаткове місце: дорослий ${fmt(KD.EXTRA.ad[0])} грн, дитина ${fmt(KD.EXTRA.ch[0])} грн за ніч <span class="demo">Демо</span></li>`:'';
+ return `<article class="room${sel?' sel':''}" id="r-${r.id}" data-id="${r.id}"><div class="gal" role="group" aria-roledescription="галерея" aria-label="Фото: ${r.n}"><div class="gtr" tabindex="0">${sl.map((s,j)=>`<figure>${s[0]?`<img src="${img(s[0])}" alt="${s[1]}" loading="${i<1&&j<1?'eager':'lazy'}" decoding="async">`:'<div class="nop"><span>Фото номера уточнюється</span></div>'}<figcaption>${s[1]}</figcaption></figure>`).join('')}</div><button class="ga l" type="button" aria-label="Попереднє фото">←</button><button class="ga r" type="button" aria-label="Наступне фото">→</button><div class="gd">${sl.map((_,j)=>`<i${j==0?' class="on"':''}></i>`).join('')}</div></div>
+ <div class="rin"><div class="rt"><h3>${r.n}</h3>${sel?'<span class="chosen">Ваш вибір</span>':''}</div>
+ <dl class="rs"><div><dt>Вмістимість</dt><dd>${r.cap}</dd></div><div><dt>Площа</dt><dd>${r.area||'уточнюється'}</dd></div></dl>
+ <div class="rp"><p class="pn"><b>${fmt(per)}&nbsp;грн</b><span> за ніч ${hol?'(середня, є святкові дати)':''}</span></p><p class="pt">${fmt(tot)}&nbsp;грн <span>за ${n}&nbsp;${nn(n)}</span> <i class="demo">Демо</i></p></div>
+ <div class="acts"><button class="btn ghost" type="button" data-more="${r.id}" aria-expanded="false" aria-controls="m-${r.id}">Детальніше</button><button class="btn" type="button" data-book="${r.id}">Забронювати <i aria-hidden="true"></i></button></div>
+ <div class="more" id="m-${r.id}"><div class="mi"><p>${r.d}</p>${r.am.length?`<p class="mh">У номері</p><ul class="am">${r.am.map(a=>`<li>${a}</li>`).join('')}</ul>`:'<p class="note">Комплектація уточнюється.</p>'}<p class="mh">Входить у вартість</p><ul class="am">${KD.INCLUDED.map(a=>`<li>${a}</li>`).join('')}</ul><ul class="ex"><li>${r.note||'Прання оплачується окремо'}</li>${ex}<li>Туристичний збір 43,24 грн з особи за добу сплачується окремо</li></ul></div></div></div></article>`};
 function list(){
  const n=diff(S.date,S.out),box=$('#rooms'),miss=S.kids.slice(0,S.ch).some(k=>k.age==null);
- $('#herr').textContent=miss?'Вкажіть вік кожної дитини, щоб показати підходящі номери':'';
- if(miss){box.innerHTML='';$('#hnote').textContent='';return}
- const suit=ROOMS.filter(r=>fits(r,S)),oth=ROOMS.filter(r=>!fits(r,S));
- const card=r=>{const tot=roomTotal(r,S.date,S.out),per=tot/n,sel=S.room==r.id;
-  return `<article class="room" data-id="${r.id}"><div class="rim">${r.nophoto?'<div class="nop"><span>Фото номера уточнюється</span></div>':`<img src="${img(r.ph)}" alt="${r.n}" loading="lazy" decoding="async">`}</div>
-  <div class="rin"><h3>${r.n}</h3><p class="cap">${r.cap}${r.area?' · '+r.area:''}</p><p class="pr"><b>${fmt(per)}&nbsp;грн</b> за ніч <span class="demo">Демо</span></p><p class="pt">${fmt(tot)}&nbsp;грн за ${n}&nbsp;${pl(n)}</p>
-  <div class="acts"><button class="btn ghost" type="button" data-more="${r.id}" aria-expanded="false">Детальніше</button><button class="btn" type="button" data-book="${r.id}">Забронювати <i aria-hidden="true"></i></button></div>
-  <div class="more" id="m-${r.id}" hidden><p>${r.d}</p>${r.am.length?`<ul>${r.am.map(a=>`<li>${a}</li>`).join('')}</ul>`:'<p class="note">Перелік зручностей уточнюється.</p>'}<p class="note">Входить: басейни, SPA &amp; Wellness, повний пансіон, дитячий клуб, спортзал, паркінг. ${r.note||'Додаткове місце та прання оплачуються окремо.'}</p></div></div></article>`};
- box.innerHTML=suit.length?suit.map(card).join(''):'<p class="cerr">Для такої кількості гостей у демо немає номера. <button class="lnk" data-call type="button">Замовити дзвінок</button></p>';
- $('#hnote').textContent=oth.length?'Інші номери не вміщують обраних гостей, тому їх не показано. Туристичний збір 43,24 грн з особи за добу сплачується окремо. Ціни демонстраційні.':'Туристичний збір 43,24 грн з особи за добу сплачується окремо. Ціни демонстраційні.';
- $$('[data-more]').forEach(b=>b.onclick=()=>{const m=$('#m-'+b.dataset.more),o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Згорнути':'Детальніше'});
- $$('[data-book]').forEach(b=>b.onclick=()=>{set({room:b.dataset.book},true);location.href='/v3/booking/'});
- const f=suit[0]||ROOMS[0];$('#hhimg').src=img(f.nophoto?'romantic':f.ph);
+ $('#hsmt').textContent=summary();$('#herr').textContent=miss?'Вкажіть вік кожної дитини, щоб показати підходящі номери':'';
+ if(miss){box.innerHTML='';$('#hcount').textContent='';$('#hnote').textContent='';return}
+ const suit=ROOMS.filter(r=>fits(r,S)),hid=ROOMS.length-suit.length;
+ $('#hcount').textContent=suit.length?`Підходить номерів: ${suit.length}. ${n} ${nn(n)}, ${S.ad} дор.${S.ch?' + '+S.ch+' діт.':''}`:'';
+ box.innerHTML=suit.length?suit.map((r,i)=>card(r,n,i)).join(''):'<div class="empty"><h3>Для такої кількості гостей у демо немає номера</h3><p>Зменште кількість гостей або зателефонуйте нам.</p><button class="btn" data-call type="button">Замовити дзвінок <i aria-hidden="true"></i></button></div>';
+ $('#hnote').textContent=(hid?`Не показано номерів, які не вміщують обраних гостей: ${hid}. `:'')+'Ціни демонстраційні. Новорічні та січневі дати тарифікуються вище.';
+ $$('.more').forEach(m=>m.classList.remove('on'));
+ $$('[data-more]').forEach(b=>b.onclick=()=>{const m=$('#m-'+b.dataset.more),o=!m.classList.contains('on');m.classList.toggle('on',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Згорнути':'Детальніше'});
+ $$('[data-book]').forEach(b=>b.onclick=()=>{set({room:b.dataset.book},true);location.href=V3.url('/v3/booking/')});
+ $$('.gal').forEach(g=>{const t=$('.gtr',g),d=$$('.gd i',g),go=k=>{const w=t.clientWidth,c=Math.round(t.scrollLeft/w),x=Math.max(0,Math.min(d.length-1,c+k));t.scrollTo({left:x*w,behavior:'smooth'})};$('.ga.l',g).onclick=()=>go(-1);$('.ga.r',g).onclick=()=>go(1);
+  t.addEventListener('scroll',()=>{const c=Math.round(t.scrollLeft/t.clientWidth);d.forEach((x,i)=>x.classList.toggle('on',i==c))},{passive:true});
+  t.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}})});
+ const f=suit[0]||ROOMS[0];$('#hhimg').src=img(S.room&&ROOMS.find(r=>r.id==S.room&&!r.nophoto)?ROOMS.find(r=>r.id==S.room).ph:f.nophoto?'romantic':f.ph);
 }
+const sm=$('#hsm');sm.onclick=()=>{const o=!$('#hsb').classList.contains('open');$('#hsb').classList.toggle('open',o);sm.setAttribute('aria-expanded',o)};
 $('#h1').onchange=e=>{if(!e.target.value)return;const p={date:e.target.value};if(S.out<=p.date)p.out=addDays(p.date,1);set(p,true);ctrl();list()};
-$('#h2').onchange=e=>{if(!e.target.value||e.target.value<=S.date){ctrl();return}set({out:e.target.value},true);list()};
+$('#h2').onchange=e=>{if(!e.target.value||e.target.value<=S.date){ctrl();return}set({out:e.target.value},true);ctrl();list()};
 $$('[data-g]').forEach(x=>x.onclick=()=>{const k=x.dataset.g,p={touched:true};if(k=='ad-')p.ad=Math.max(1,S.ad-1);if(k=='ad+')p.ad=Math.min(10,S.ad+1);if(k=='ch-')p.ch=Math.max(0,S.ch-1);if(k=='ch+')p.ch=Math.min(8,S.ch+1);set(p,true);ctrl();list()});
 ctrl();list();
+if(location.hash.startsWith('#r-')||S.room){const t=$('#r-'+(S.room||''));if(t&&document.referrer.includes('/booking'))setTimeout(()=>t.scrollIntoView({block:'center'}),300)}
 })();
