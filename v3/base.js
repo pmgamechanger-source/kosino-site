@@ -11,6 +11,8 @@ const go=(id,instant)=>{const e=$(id);if(!e)return;const y=e.getBoundingClientRe
 const burger=$('#burger'),setMenu=o=>{H.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);lenis&&(o?lenis.stop():lenis.start());if(!lenis)document.body.style.overflow=o?'hidden':''};
 burger.onclick=()=>setMenu(!H.classList.contains('menu-open'));
 addEventListener('keydown',e=>{if(e.key=='Escape')setMenu(false)});
+/* на головній посилання виду /v3/#id працюють як внутрішні якорі */
+if(/^\/v3\/?(index\.html)?$/.test(location.pathname))$$('a[href^="/v3/#"]').forEach(a=>a.setAttribute('href',a.getAttribute('href').slice(4)));
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2||!$(id))return;e.preventDefault();setMenu(false);setTimeout(()=>{go(id);history.replaceState(null,'',id)},H.classList.contains('menu-open')?0:0)}));
 /* ---------- header, ruler, current section ---------- */
 const bar=$('#bar');let ly=0;const secs=$$('main>section[id]'),links=$$('.hd nav a');
