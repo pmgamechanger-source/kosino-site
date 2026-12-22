@@ -266,3 +266,119 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
 .sfoot{background:#0e1512;padding:14px 16px;display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap}.sfoot .hud,.sfoot .sn,.sfoot .rep{position:static}.sfoot .hud{order:1}.sfoot .hud>div{background:rgba(255,255,255,.08);backdrop-filter:none}.sfoot .sn{order:3;flex:1 1 100%;background:none;padding:0;color:rgba(255,255,255,.8);margin:0}.sfoot .rep{order:2;margin-left:auto}
 .wl{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}.v3x .rf .st:empty{display:none}
 @media(max-width:860px){.wl{grid-template-columns:minmax(0,1fr)}.shaft #wsvg{aspect-ratio:420/560}}
+/* === Бронювання на один екран === */
+.bk{padding:clamp(10px,2svh,24px) var(--gut) clamp(16px,3svh,36px);min-height:calc(100svh - 92px)}
+.bk-h{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-bottom:clamp(10px,2svh,22px)}
+.bk-h .eyebrow{position:absolute;margin:0;transform:translateY(-1.6em)}
+.bk-h .h2{font-size:clamp(30px,3.4vw,52px);line-height:1}
+.bk-h .steps{margin:0}
+.bk-g{gap:clamp(14px,2.4vw,36px);align-items:stretch}
+.bsum{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto}
+.bsum .rim{aspect-ratio:auto;height:100%;min-height:0}.bsum .rim img{height:100%}
+.bs-b{padding:clamp(14px,1.6vw,22px);gap:8px}.bs-b h2{font-size:clamp(22px,2vw,30px);line-height:1.05}
+.bsum dl{gap:5px}.bsum dl>div{padding-bottom:5px}dt,dd{font-size:13px}
+.bsum .tt{font-size:clamp(26px,2.4vw,36px)}.bsum .note{font-size:12px;line-height:1.35}
+.bsum .btn{min-height:40px;padding:0 18px;font-size:14px}
+.bform{padding:clamp(16px,2vw,28px);gap:clamp(8px,1.6svh,14px);align-content:start}
+.bform h2{font-size:clamp(22px,2vw,30px)}.bform input{padding:6px 0}
+@media(max-width:1100px) and (min-width:861px){.bsum{grid-template-columns:minmax(0,1fr)}.bsum .rim{height:150px}}
+@media(max-width:860px){
+ .bk{padding-top:8px;min-height:calc(100svh - 80px)}.bk-h{margin-bottom:8px}.bk-h .eyebrow{display:none}.bk-h .h2{font-size:28px}
+ .bk-g{gap:10px}
+ .bsum{grid-template-columns:96px minmax(0,1fr);border-radius:20px}.bsum .rim{height:100%;min-height:100%}
+ .bs-b{padding:12px 14px;gap:6px}.bs-b h2{font-size:20px}.bs-b .cap{margin:-4px 0 0;font-size:13px}
+ .bsum dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.bsum dl>div{display:grid;gap:0;border:0;padding:0}.bsum dl>div:nth-child(n+3){display:none}
+ .bsum .tt{font-size:24px}.bsum .tt small{display:inline;margin-right:8px}.bsum .note,.bsum #chg{display:none}
+ .bform{border-radius:20px;padding:14px 16px;gap:8px}.bform h2{font-size:22px}.bform>.note{display:none}
+ .bform label{font-size:11px;gap:2px}.bform input{font-size:17px;padding:4px 0}.bform .btn{min-height:46px}.bform .acts{display:flex;gap:8px;margin:0}
+ .fr2{gap:8px}
+}
+.bk-h{flex-wrap:nowrap}.bk-h>div,.bk-h .eyebrow{position:static;transform:none}.bk-h .eyebrow{display:block;margin-bottom:4px}.bk-h .eyebrow+h1{margin:0}
+@media(max-width:860px){
+ .bk-h .h2{font-size:24px}.bk-h .steps{gap:2px}.bk-h .steps li i{width:26px;height:26px;font-size:12px}
+ .fr2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bsum{grid-template-columns:78px minmax(0,1fr)}.bs-b{padding:10px 12px;gap:4px}.bs-b h2{font-size:18px}.bsum dl{gap:2px 10px}.bsum .tt{font-size:20px}
+ .bk-g{gap:8px}.bform{padding:12px 14px;gap:6px}.bform input{font-size:16px}
+ .bform .btn{min-height:44px;font-size:15px;padding:0 16px}.bform .acts{flex-wrap:wrap}.bform .acts .btn{flex:1 1 auto}
+ .bform>p:last-child{display:none}
+}
+.bk-h .steps{flex-direction:row;flex-wrap:nowrap;white-space:nowrap;flex:0 0 auto}.bk-t{min-width:0}
+@media(max-width:860px){.bk-h{align-items:center}.bk-h .eyebrow{display:none}.bk-h .steps li{flex-direction:row}.bk-h .steps li:not(:last-child)::after{width:10px}}
+@media(min-width:861px) and (max-height:720px){.bsum .note{display:none}}
+/* === Основні блоки в один екран (десктоп) === */
+@media(min-width:861px){
+ #format,#pools,#hotel,#calc,#myday,#spa,#food,#water,#map,#visit{padding-top:clamp(16px,4svh,56px);padding-bottom:clamp(16px,4svh,56px);min-height:0}
+ #format .h2,#pools .h2,#calc .h2,#myday .h2,#map .h2,#water .w10,#food .h2,#hotel .h2,#spa .h2,#visit .h2{font-size:clamp(28px,6svh,60px);line-height:1}
+ .fh,.pools3 .ph,.calc .ch,.day6 .dh,.map11 .mh,.water10 .wh{gap:6px;margin-bottom:clamp(10px,2.4svh,28px)}
+ .fh p:not(.eyebrow),.ph p:not(.eyebrow),.ch p:not(.eyebrow),.dh p:not(.eyebrow),.mh p:not(.eyebrow):not(.mhint){font-size:clamp(14px,2svh,17px);margin:0}
+ /* 01 */ .fcards .fc{aspect-ratio:auto;height:clamp(280px,calc(100svh - 240px),620px)}
+ /* 03 */ .pools3 .board{padding:clamp(12px,2svh,22px) clamp(16px,2vw,28px)}.pools3 .sch{margin-bottom:clamp(8px,1.6svh,18px)}.pools3 .ps{gap:clamp(8px,1.4svh,14px)}.pt button{padding:7px 14px;font-size:14px}
+ .sl{padding:clamp(8px,1.2svh,14px);gap:clamp(14px,2vw,32px)}.sl .im{min-height:0;height:clamp(180px,calc(100svh - 470px),360px)}.sl .in3{gap:clamp(6px,1.2svh,12px);padding:0 8px}.sl h3{font-size:clamp(26px,5svh,44px)}.sl dl{margin:0;gap:10px 22px}.sl dd{font-size:19px}
+ /* 04 */ .hotel4 .big{aspect-ratio:auto;height:clamp(240px,calc(100svh - 190px),520px)}.hotel4 .hcol{padding-bottom:clamp(30px,6svh,60px)}.hotel4{padding-top:clamp(16px,4svh,56px);padding-bottom:clamp(16px,4svh,56px)}.hotel4 .hr{gap:clamp(8px,1.8svh,16px)}
+ /* 05 */ .calc .cbox{min-height:0}
+ /* 06 */ .day6 .dph,.day6 #dph{max-height:clamp(240px,calc(100svh - 330px),520px)}.day6 .dbody{align-items:start}.tl .st{padding-block:clamp(6px,1.2svh,12px)}
+ /* 07 */ .mos .a{aspect-ratio:auto;height:clamp(240px,calc(100svh - 190px),520px)}.mos .b{aspect-ratio:auto;height:clamp(90px,calc((100svh - 190px)*.42),210px)}.mos .c{width:auto;height:clamp(90px,calc((100svh - 190px)*.42),210px);justify-self:end}
+ /* 08 */ .fgrid{margin-top:clamp(12px,2.4svh,28px)}.fgrid article:nth-child(n){margin-top:0}.fgrid .im{aspect-ratio:auto;height:clamp(150px,calc(100svh - 400px),320px);margin-bottom:10px}.fgrid p{font-size:14px}
+ /* 10 */ .shaft #wsvg{aspect-ratio:auto;height:clamp(240px,calc(100svh - 330px),470px);width:auto;max-width:100%;margin-inline:auto}.water10 .wr{gap:clamp(6px,1.4svh,14px)}.water10 .stat{padding-block:clamp(6px,1.2svh,12px)}.wl{align-items:start}
+ /* 11 */ .mw{aspect-ratio:auto;height:clamp(240px,calc(100svh - 280px),620px);width:auto;min-width:0}.mv{overflow:hidden}.mw>img{width:100%}
+ /* 12 */ .v3x .vimg{aspect-ratio:auto;height:clamp(160px,calc(100svh - 300px),380px)}.v3x .rf{padding:clamp(12px,2svh,22px);gap:8px}.v3x .ph3 a{padding:12px 18px}.v3x .vx-l{gap:clamp(8px,1.8svh,18px)}
+}
+@media(min-width:861px){
+ .pools3 .board{padding:0}.pools3 .stat3{padding:clamp(14px,2.6svh,28px) clamp(18px,2.4vw,34px);gap:clamp(6px,1.2svh,10px)}.pools3 .cal{padding:clamp(14px,2.6svh,28px) clamp(18px,2.4vw,34px);gap:clamp(8px,1.4svh,14px)}
+ .bigd b{font-size:clamp(48px,11svh,96px)}.dots7 i{width:20px;height:20px}.pools3 .nt3{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .dr-t .d{min-height:0;padding:8px 0 7px;gap:3px;width:56px}.dr-t .d b{font-size:22px}.dr-t{padding:2px 2px 8px}.dr-h button{width:34px;height:34px}
+ #myday .dtabs button{padding-block:8px}#myday .dtabs{margin-bottom:clamp(8px,1.6svh,16px)}
+}
+@media(min-width:861px){
+ .pools3 .dots7{display:none}.sl .im{height:clamp(160px,calc(100svh - 540px),340px)}.sl .acts{margin-top:0}.sl .alt{font-size:14px}
+ .day6 #dph,.day6 .dph{max-height:clamp(220px,calc(100svh - 390px),480px)}#myday .dcta{margin-top:clamp(6px,1.4svh,14px)}
+}
+@media(min-width:861px){
+ .pools3 .nt3,.pools3 .cal .lg{display:none}.sl .im{height:auto;min-height:0;align-self:stretch}.sl .in3{gap:clamp(5px,1svh,9px)}.sl h3{font-size:clamp(24px,4.4svh,38px)}.sl .who{font-size:14px}.sl dl{gap:6px 20px}
+ .pools3 .ph .eyebrow{display:none}.pools3 .stat3 .tag3{padding:6px 14px;font-size:14px}.pools3 .sch{margin-bottom:clamp(8px,1.4svh,14px)}.pt{gap:6px}
+}
+@media(min-width:861px){#myday .dh{margin-bottom:6px}.day6 #dph,.day6 .dph{max-height:clamp(220px,calc(100svh - 410px),480px)}}
+/* === Мобільний: компактно, ~екран на блок === */
+@media(max-width:860px){
+ #format,#pools,#hotel,#calc,#myday,#spa,#food,#water,#map,#visit{padding-top:clamp(18px,3svh,28px);padding-bottom:clamp(18px,3svh,28px)}
+ #format .h2,#pools .h2,#calc .h2,#myday .h2,#map .h2,#water .w10,#food .h2,#hotel .h2,#spa .h2,#visit .h2{font-size:clamp(26px,4.2svh,34px);line-height:1.02}
+ .fh,.pools3 .ph,.calc .ch,.day6 .dh,.map11 .mh,.water10 .wh{gap:4px;margin-bottom:12px}
+ .fh p:not(.eyebrow),.ph p:not(.eyebrow),.ch p:not(.eyebrow),.dh p:not(.eyebrow),.mh p:not(.eyebrow):not(.mhint){font-size:14px;margin:0}
+ /* 01: горизонтальна стрічка */
+ .fcards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}.fcards::-webkit-scrollbar{display:none}
+ .fcards .fc{flex:0 0 78%;scroll-snap-align:center;aspect-ratio:auto;height:clamp(330px,calc(100svh - 260px),520px);border-radius:160px 160px 22px 22px}
+ /* 03 */
+ .pools3 .ph .eyebrow,.pools3 .dots7,.pools3 .nt3,.pools3 .cal .lg{display:none}
+ .pools3 .stat3{padding:14px 16px;gap:6px}.bigd b{font-size:54px}.pools3 .cal{padding:12px 14px;gap:8px}.dr-t .d{width:50px;min-height:0;padding:7px 0 6px}.dr-t .d b{font-size:20px}.dr-h button{width:32px;height:32px}
+ .sl{padding:10px;gap:10px}.sl .im{min-height:0;height:150px;border-radius:120px 120px 16px 16px}.sl h3{font-size:26px}.sl .who{display:none}.sl dl{margin:0;gap:4px 18px;grid-template-columns:repeat(3,auto)}.sl dd{font-size:17px}.sl .in3{gap:6px;padding:0 4px}.sl .st3{padding:6px 12px;font-size:14px}.sl .alt{display:none}.pv .ar{top:80px;width:36px;height:36px}.sch{margin-bottom:10px}.ps{gap:8px}
+ /* 04 */ .hotel4{gap:14px}.hotel4 .big{aspect-ratio:auto;height:clamp(150px,26svh,220px);border-radius:120px 120px 20px 20px}.hotel4 .hcol{padding-bottom:0}.hotel4 .sm{display:none}.hotel4 .hr{gap:8px}.hotel4 .lead,.hotel4 .hr p{font-size:14px}.incl{gap:4px 10px;font-size:13px}
+ /* 05 */ .calc .cbox{min-height:0}
+ /* 06 */ .day6 .dph{display:none}.day6 #dph{max-height:170px}.tl .st{padding-block:6px}
+ /* 07 */ .mos{grid-template-columns:1fr 1fr;gap:8px}.mos .a{grid-row:auto;aspect-ratio:auto;height:150px}.mos .b{aspect-ratio:auto;height:150px}.mos .c{display:none}
+ /* 08: стрічка */
+ .fgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:12px calc(var(--gut)*-1) 0;padding-inline:var(--gut);scrollbar-width:none}.fgrid::-webkit-scrollbar{display:none}.fgrid article{flex:0 0 72%;scroll-snap-align:center}.fgrid .im{aspect-ratio:auto;height:150px;margin-bottom:8px}.fgrid p{font-size:13px}
+ /* 10 */ .shaft #wsvg{aspect-ratio:auto;height:240px;width:auto;max-width:100%;margin-inline:auto}.water10 .wr{gap:6px}.water10 .stat{padding-block:6px;grid-template-columns:auto 1fr;gap:10px}.water10 .stat span{font-size:13px}.water10 .lead{font-size:14px}.water10 .warn{font-size:13px;padding:10px 12px}
+ /* 11 */ .mh .mhint{display:none}
+ /* 12 */ .v3x .vimg{aspect-ratio:auto;height:150px}.v3x .ph3 a{padding:10px 16px}.v3x .rf{padding:12px;gap:6px}.v3x .vx-l,.v3x .vx-r{gap:8px}
+}
+@media(max-width:860px){
+ .pools3 .board{display:block}.pools3 .stat3{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.pools3 .stat3 .eyebrow{grid-column:1/-1}.bigd span{display:none}.pools3 .stat3 .hr3{font-size:15px}.pools3 .stat3 .tag3{grid-column:1/-1;padding:4px 12px;font-size:13px}
+ .pools3 .cal .dr-h b{font-size:18px}.sl .im{height:120px}.sl .acts .btn{min-height:42px;padding:0 18px;font-size:14px}.sl .acts .lnk,.sl .acts button:not(.btn){font-size:13px}
+ .day6 .dtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.day6 .dtabs button{padding:8px 6px;flex-direction:column;text-align:center}.day6 .dtabs button span{display:none}.day6 .dtabs b{font-size:14px}
+ .day6 .dcta{gap:8px;margin-top:8px}.day6 .dcta .btn{min-height:44px}
+ .faq{display:block;max-width:none}.faq h3{font-size:22px}
+}
+.faq.faq{display:block;max-width:none;margin-top:clamp(6px,1.6svh,14px);border-top:1px solid var(--line)}.faq>.fq-s{cursor:pointer;font:400 clamp(20px,2svh,24px) var(--disp);padding:10px 0;list-style:none;display:flex;justify-content:space-between}.faq>.fq-s::-webkit-details-marker{display:none}.faq>.fq-s:after{content:"+";font-family:var(--sans)}.faq[open]>.fq-s:after{content:"–"}
+@media(max-width:860px){
+ .pools3 .stat3{padding:10px 14px;gap:4px}.bigd b{font-size:44px}.pools3 .cal{padding:8px 14px}.sl .im{height:100px}.sl h3{font-size:22px}.dr-t .d{padding:5px 0}
+ .day6 .dcta>p,.day6 .dcta .nt{display:none}.day6 .dcta{margin-top:6px}
+ .v3x .vx-r .vimg{display:none}.v3x .ph3{grid-template-columns:repeat(2,minmax(0,1fr))}.v3x .ph3 b{font-size:17px}
+ .water10 .shaft #wsvg{height:200px}.water10 .sfoot{padding:8px 12px}.water10 .hud b{font-size:22px}.water10 .shaft .sn{font-size:12px}
+ .spa .spt,.spt{gap:8px}.spt p{font-size:14px}
+}
+@media(max-width:860px){
+ .spa .mos{display:none}.water10 .shaft #wsvg{height:170px}.water10 .stat b{font-size:24px}
+ .calc .cmain{padding-block:12px}.calc .cbox [class*=opt],.calc .fopt{padding-block:10px}
+ .v3x .addr{font-size:14px}.v3x .chips button{padding:6px 12px;font-size:13px}
+}
+.pools3 .nt3{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;grid-column:1/-1}
