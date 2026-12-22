@@ -44,7 +44,7 @@ function renderPools(){
  $('#ptrk').scrollTo({left:pi*$('#ptrk').clientWidth,behavior:'auto'});
 }
 function goTo(i){pi=(i+P.length)%P.length;const t=$('#ptrk');t.scrollTo({left:pi*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});mark()}
-function mark(){$$('#ptabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i==pi);if(i==pi)b.scrollIntoView({block:'nearest',inline:'nearest'})})}
+function mark(){window.dispatchEvent(new CustomEvent('v3pool',{detail:P[pi].id}));$$('#ptabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i==pi);if(i==pi)b.scrollIntoView({block:'nearest',inline:'nearest'})})}
 let st;$('#ptrk').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const t=$('#ptrk'),i=Math.round(t.scrollLeft/t.clientWidth);if(i!=pi&&i>=0&&i<P.length){pi=i;mark()}},90)},{passive:true});
 $('#pprev').onclick=()=>goTo(pi-1);$('#pnext').onclick=()=>goTo(pi+1);
 $('#ptrk').addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();goTo(pi+1)}if(e.key=='ArrowLeft'){e.preventDefault();goTo(pi-1)}});
@@ -149,4 +149,38 @@ $('#dcalc').onclick=()=>{const P=PR[cur];const p={fmt:P.fmt,prog:cur,step:0};
  set(p);V3calc.goStep(0);document.querySelector('#calc').scrollIntoView({behavior:'smooth'});toast('Програму «'+P.t+'» перенесено в калькулятор')};
 on((s,p)=>{if(!p)return;if('fmt' in p&&AUTO[p.fmt]&&!('prog' in p)&&cur!=AUTO[p.fmt]){cur=AUTO[p.fmt];set({prog:cur},true);edit=false;render()}else if('date' in p)render()});
 render();
+})();
+/* ---------- 07-12 ---------- */
+(()=>{
+const {$,$$,S,set,on,KD,fdate,parse,MON}=V3;
+const summer=d=>{const m=parse(d).getMonth()+1;return m>=6&&m<=8};
+function aqua(){const ok=summer(S.date),c=$('#aqchip');c.textContent=ok?'Відкрито':'Працює влітку';c.classList.toggle('open',ok);
+ $('#aqs').textContent=ok?`На обрану дату (${fdate(S.date)}) аквапарк відкритий. Перевірте години в день візиту. Демо.`:`На обрану дату (${fdate(S.date)}) аквапарк не працює: сезон триває влітку. Відкриття влітку 2027.`}
+function food(){const ok=summer(S.date),stay=S.fmt=='stay';
+ $('#fnote').textContent=stay?'У форматі «З проживанням» харчування за повним пансіоном проходить в Iváncsó Birtok («Чарда»). Бари й літні заклади працюють за сезоном.':'Iváncsó Birtok («Чарда») працює для гостей готелю. Лобі-бар відкритий для всіх, а літні заклади працюють лише влітку.';
+ $('#fgrid').innerHTML=KD.FOOD.slice(0,3).concat(KD.FOOD.slice(3)).filter((x,i)=>i<3||x.seasonal).slice(0,3).map(f=>{
+  let tag='',off=false;if(f.id=='ivan'){tag=stay?'<span class="tag">У повному пансіоні</span>':'<span class="tag no">Лише для гостей готелю</span>';off=!stay}
+  else if(f.seasonal&&!ok){tag='<span class="tag no">Працює влітку</span>';off=true}else if(f.seasonal)tag='<span class="tag">Відкрито в сезон</span>';
+  return `<article class="${off?'off':''}"><div class="im"><img src="${V3.img(f.ph)}" alt="${f.n}" loading="lazy"></div>${tag}<h3>${f.n}</h3><p class="tm">${f.hs}</p><p>${f.d}</p></article>`}).join('')}
+/* вода */
+(()=>{const b=$('#wgo'),sh=$('#shaft');let run=false;
+ b.onclick=()=>{if(run)return;run=true;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,d=$('#sdep'),bit=$('.bit',sh),wat=$('.wat',sh),sn=$('#sn');
+  const H=sh.clientHeight-30;if(rm||!window.gsap){d.textContent='1 200';bit.style.transform=`translateY(${H}px)`;wat.style.height='100%';sn.textContent='Вода піднімається з 1 200 метрів гарячою: 37–38 °C.';run=false;return}
+  const o={v:0};sn.textContent='Буріння…';wat.style.height='0';
+  gsap.timeline({onComplete:()=>{run=false;b.textContent='Показати ще раз'}}).to(o,{v:1200,duration:3,ease:'power1.inOut',onUpdate:()=>{d.textContent=Math.round(o.v).toLocaleString('uk-UA').replace(/\u00a0/g,' ')}}).to(bit,{y:H,duration:3,ease:'power1.inOut'},0).add(()=>{sn.textContent='Вода піднімається нагору…'}).to(wat,{height:'100%',duration:2.2,ease:'power2.out'}).add(()=>{sn.textContent='Вода піднялась гарячою: 37–38 °C.'})}})();
+/* карта */
+const PIN=[['hotel','Grand Hotel',370,215,'П’ятизірковий готель серед дубового гаю. Басейни й SPA входять у проживання.'],['yin','Інь-Ян',285,395,'Дві ванни поруч: +40 і +10 °C.'],['h2o','H₂O з аквабаром',450,300,'Басейн з аквабаром, коктейлі прямо у воді (улітку).'],['kids','Дитячий басейн',573,238,'+31 °C, глибина 40 см, гірка-восьминіг.'],['tap','Золотий кран здоровʼя',668,330,'+38 °C, найбільший термальний басейн.'],['swim','Плавальний',1235,470,'Пʼять доріжок по 25 метрів.']];
+let msel=null;const PINSVG='<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48S3 30 3 18a17 17 0 0 1 34 0c0 12-17 30-17 30Z"/><circle cx="20" cy="18" r="6"/></svg>';
+$('#mw').insertAdjacentHTML('beforeend',PIN.map(p=>`<button type="button" class="pin" data-id="${p[0]}" aria-label="${p[1]}" aria-pressed="false" style="left:${p[2]/14.48}%;top:${p[3]/8.17}%">${PINSVG}</button>`).join(''));
+$('#mchips').innerHTML=PIN.map(p=>`<button type="button" data-id="${p[0]}" aria-pressed="false">${p[1]}</button>`).join('');
+function pick(id,scroll){const i=PIN.findIndex(p=>p[0]==id);const h=$('#mhint');
+ if(i<0){msel=null;$$('#mchips button,.pin').forEach(x=>x.setAttribute('aria-pressed',false));$('#tip').classList.remove('on');const p=KD.POOLS.find(x=>x.id==id);h.textContent=(p?p.n:'Цей об’єкт')+': точку на плані буде додано після уточнення розташування. Демо.';return}
+ msel=id;$$('#mchips button,.pin').forEach(x=>x.setAttribute('aria-pressed',x.dataset.id==id));const t=PIN[i],T=$('#tip'),w=$('#mw').offsetWidth,hw=T.offsetWidth/2+12,x=t[2]/14.48/100*w;
+ T.innerHTML=`<h3>${t[1]}</h3><p>${t[4]}</p>`;T.style.left=Math.max(hw,Math.min(w-hw,x))+'px';T.style.top=t[3]/8.17+'%';T.classList.add('on');h.textContent=t[1]+': '+t[4];
+ const mv=$('#mv');if(mv.scrollWidth>mv.clientWidth+4)mv.scrollTo({left:x-mv.clientWidth/2,behavior:'smooth'});
+ if(scroll)document.querySelector('#map').scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{const a=e.target.closest('.pin,#mchips button');if(a){pick(a.dataset.id);return}const m=e.target.closest('[data-map]');if(m)pick(m.dataset.map,true)});
+window.addEventListener('v3pool',e=>{if(!msel||PIN.some(p=>p[0]==e.detail))pick(e.detail)});
+on((s,p)=>{if(!p)return;if('date' in p){aqua();food()}if('fmt' in p){food();if(p.fmt=='stay')pick('hotel')}});
+aqua();food();
 })();
