@@ -54,8 +54,8 @@ function calc(S){
   if(S.ch)o.lines.push([`${S.ch} діт. × ${fmt(a.ch)} грн`,S.ch*a.ch]);
   o.total=S.ad*a.ad+S.ch*a.ch;o.sub='Територія Wellness';
  }else{
-  const n=diff(S.date,S.out);
-  if(!(n>0)){o.ok=false;o.missing.push('Дата виїзду після заїзду');return o}
+  const n=(S.out&&S.date)?diff(S.date,S.out):0;
+  if(!(n>0)){o.ok=false;o.missing.push(S.out?'Дата виїзду має бути після заїзду':'Оберіть дату виїзду');return o}
   kids.forEach((k,i)=>{if(k.age==null)o.missing.push('Вік дитини '+(i+1))});
   if(o.missing.length)return o;
   const rs=ROOMS.filter(r=>fits(r,S)).map(r=>({r,tot:roomTotal(r,S.date,S.out)}));rs.sort((a,b)=>a.tot-b.tot);o.rooms=rs;o.nights=n;
