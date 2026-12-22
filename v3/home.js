@@ -109,3 +109,44 @@ on((s,p)=>{if(!p)return;if(('date' in p||'out' in p||'fmt' in p)&&step==0&&!(doc
 render();
 window.V3calc={render:()=>{step=S.step||0;render()},goStep:n=>{step=n;render()}};
 })();
+/* ---------- 06: Мій день ---------- */
+(()=>{
+const {$,$$,S,set,on,KD,img,sched,fdate,addDays,toast}=V3;
+const PR={
+ kids:{t:'День із дітьми',fmt:'day',ph:['kids','tap','garden'],h:'День із дітьми',n:'Приїзд, діти у воді, перерва, сімейний відпочинок біля води. Один день без поспіху.',st:[
+  ['10:00','Приїзд'],['10:15','Дитячий басейн','kids',['Дитячий басейн','Золотий кран здоровʼя']],['11:00','Перерва',,['Перерва','Прогулянка територією']],['11:30','Сімейний відпочинок біля води',,['Сімейний відпочинок біля води','Басейн H₂O з аквабаром']],['12:30','Переодягання'],['13:00','Виїзд']]},
+ weekend:{t:'Вихідні удвох',fmt:'stay',ph:['romantic','emerald','charda'],h:'Вихідні удвох',n:'Заселення, термальна вода, Wellness і вечеря в готелі. Наступного ранку спокійний сніданок.',st:[
+  ['15:00','Заселення'],['15:30','Термальні басейни','emerald',['Смарагдовий','Золотий кран здоровʼя','Інь-Ян']],['17:00','Wellness',,['Wellness','Королівські сауни']],['19:00','Вечеря в готелі'],['08:30','Сніданок','',null,1],['10:00','Прогулянка дубовим гаєм',,['Прогулянка дубовим гаєм','Ще година в басейні'],1],['11:30','Виїзд',,,1]]},
+ me:{t:'Час для себе',fmt:'wellness',ph:['sauna','indoor','massage'],h:'Час для себе',n:'Тиха програма в Wellness: вхід, критий басейн, зона відпочинку й джакузі.',st:[
+  ['14:00','Вхід до Wellness'],['14:15','Критий басейн'],['15:00','Зона відпочинку',,['Зона відпочинку','Масаж за записом']],['16:00','Джакузі'],['17:00','Виїзд']]}};
+const ORD=['kids','weekend','me'],AUTO={day:'kids',stay:'weekend',wellness:'me'};
+let cur=S.prog&&PR[S.prog]?S.prog:'kids';
+const poolName=id=>(KD.POOLS.find(p=>p.id==id)||{}).n;
+let edit=false;
+function stepsOf(k){const sc=sched(S.date),closed=sc?sc.closed:[];const ed=S.edits[k]||{};
+ return PR[k].st.map((s,i)=>{let name=s[1],sub='',rp=false;const alts=s[3];if(ed[i]!=null&&alts)name=alts[ed[i]]||name;
+  if(s[2]&&(!ed[i])){const pid=s[2];const nm=poolName(pid);if(pid=='kids'){name=nm==name?name:name}
+   if(closed.includes(pid)){const rep=KD.POOLS.find(p=>!closed.includes(p.id)&&p.id=='tap');if(k=='weekend'){name='Термальні басейни: '+rep.n;sub=nm+' на профілактиці в цю дату. Замінено на відкритий басейн.';rp=true}else{name=rep.n;sub=nm+' на профілактиці, замінено.';rp=true}}
+   else if(k=='weekend'&&!ed[i])name='Термальні басейни: '+nm}
+  return {t:s[0],name,sub,rp,alts,day2:!!s[4],i}})}
+function render(){
+ $$('#dtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p==cur));
+ const P=PR[cur],st=stepsOf(cur);const dd=S.date?fdate(S.date):'';
+ $('#dph').innerHTML=P.ph.map((k,i)=>`<div class="p${i+1}"><img src="${img(k)}" alt="" loading="lazy" decoding="async"></div>`).join('');
+ let h=`<h3>${P.h}</h3><p class="dn">${P.n} <span class="demo">Демо</span></p>`,d2=false;
+ st.forEach(s=>{if(s.day2&&!d2){d2=true;h+=`<p class="dy">Наступного дня</p>`}else if(!s.day2&&s.i==0&&cur=='weekend')h+=`<p class="dy">День заїзду</p>`;
+  h+=`<div class="st"><time>${s.t}</time><span class="nm">${s.name}${s.sub?`<span class="sb ${s.rp?'rp':''}">${s.sub}</span>`:''}</span>${edit&&s.alts?`<select data-e="${s.i}" aria-label="Замінити: ${s.t}">${s.alts.map((a,j)=>`<option value="${j}" ${(S.edits[cur]||{})[s.i]==j||(S.edits[cur]||{})[s.i]==null&&j==0?'selected':''}>${a}</option>`).join('')}</select>`:''}</div>`});
+ $('#dpl').innerHTML=h;
+ $$('#dpl select').forEach(x=>x.onchange=()=>{const e={...S.edits};e[cur]={...(e[cur]||{}),[x.dataset.e]:+x.value};set({edits:e},true);render()});
+ $('#dedit').textContent=edit?'Готово':'Змінити програму';$('#dedit').setAttribute('aria-pressed',edit);
+ $('#dnote').textContent='Час і склад програми орієнтовні. Рекомендація «'+P.t+'» розраховується у форматі «'+({day:'На один день',stay:'З проживанням',wellness:'Wellness'})[P.fmt]+'».'}
+$('#dtabs').innerHTML=ORD.map(k=>`<button type="button" role="tab" data-p="${k}" aria-selected="false">${PR[k].t}</button>`).join('');
+$$('#dtabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.p;edit=false;set({prog:cur},true);render()});
+$('#dedit').onclick=()=>{edit=!edit;render()};
+$('#dcalc').onclick=()=>{const P=PR[cur];const p={fmt:P.fmt,prog:cur,step:0};
+ if(P.fmt=='stay'){if(!S.out||S.out<=S.date)p.out=addDays(S.date,1)}else{p.dur='3'}
+ if(!S.touched){p.ad=cur=='me'?1:2;p.ch=cur=='kids'?1:0;if(!p.ch)p.kids=[]}
+ set(p);V3calc.goStep(0);document.querySelector('#calc').scrollIntoView({behavior:'smooth'});toast('Програму «'+P.t+'» перенесено в калькулятор')};
+on((s,p)=>{if(!p)return;if('fmt' in p&&AUTO[p.fmt]&&!('prog' in p)&&cur!=AUTO[p.fmt]){cur=AUTO[p.fmt];set({prog:cur},true);edit=false;render()}else if('date' in p)render()});
+render();
+})();
