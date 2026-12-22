@@ -478,3 +478,21 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
 .bform .exr legend{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:0 8px}
 .bform .exr .rm{position:absolute;right:10px;top:-14px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-size:18px}.bform .exr .rm:hover{background:var(--ink);color:#fff}
 #ex{display:grid;gap:12px}#ex:empty{display:none}
+/* список номерів у калькуляторі: у потоці, з прокруткою */
+.rlist{position:static;margin-top:8px;max-height:min(260px,36svh);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* 04: більші фото, інша композиція */
+@media(min-width:861px){
+ .hotel4{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(24px,4vw,64px);align-items:center}
+ .hotel4 .hcol{padding-bottom:clamp(40px,7svh,80px);padding-right:clamp(0px,3vw,48px)}
+ .hotel4 .big{height:clamp(340px,calc(100svh - 120px),720px);border-radius:clamp(200px,24vw,380px) clamp(200px,24vw,380px) 32px 32px}
+ .hotel4 .big img{object-position:center 55%}
+ .hotel4 .sm{width:42%;aspect-ratio:4/3;right:0;bottom:0;border-radius:28px;box-shadow:0 0 0 clamp(6px,.7vw,12px) var(--paper),0 30px 60px -30px rgba(20,32,27,.5)}
+}
+/* 03: колонки однакової висоти (нижня лінія спільна) */
+@media(min-width:861px){
+ .pools3{align-items:stretch}
+ .pools3 .ps{display:flex;flex-direction:column;align-self:stretch}
+ .pools3 .pv{flex:1 1 auto;min-height:340px;display:flex}.pools3 .trk{flex:1;height:auto}
+ .pools3 .sl{height:auto;min-height:100%;flex:0 0 100%}
+ .pools3 .board{align-self:end}
+}
