@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/", "permanent": false }
+  ]
+}
