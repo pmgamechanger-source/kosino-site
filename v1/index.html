@@ -6,7 +6,7 @@
 <title>Kosino: подорож води та природи</title>
 <meta name="description" content="Термальний курорт Косино на Закарпатті: басейни 37–38 °C, Grand Hotel, SPA й аквапарк у 200-річному дубовому гаю.">
 <link rel="icon" href="/v1/assets/dd24ad9490.png">
-<link rel="preload" as="image" href="/v1/assets/aerial-4k.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/v1/assets/hero-wave.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="/v1/assets/2389686bf6.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/v1/assets/eae44810db.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/v1/assets/953e0a96ad.woff2" crossorigin>
@@ -207,7 +207,7 @@ select,.inp{min-height:54px;border:0;border-bottom:1.5px solid #8b8a74;backgroun
 </main>
 <div class="peek" id="peek" aria-hidden="true"></div>
 <script src="/lib/gsap.min.js"></script><script src="/lib/ScrollTrigger.min.js"></script><script src="/lib/lenis.min.js"></script>
-<script>const IMG={"aerial": "/v1/assets/aerial-4k.webp", "balcony": "/v1/assets/39ecc74b3f.webp", "bar": "/v1/assets/3104908fea.webp", "bridge": "/v1/assets/83aec5a52e.webp", "carved": "/v1/assets/d4672e7c0a.webp", "court": "/v1/assets/04e9aa8841.webp", "dining": "/v1/assets/7d0423ee06.webp", "garden": "/v1/assets/d99308be38.webp", "gdepth": "/v1/assets/c0c559329a.jpg", "grove": "/v1/assets/f759ad4048.webp", "hotel": "/v1/assets/18428210cf.webp", "kids": "/v1/assets/82b934975e.webp", "logo": "/v1/assets/dd24ad9490.png", "monarch": "/v1/assets/4a71cb81e6.webp", "r_fdelux": "/v1/assets/10b176b20f.webp", "r_incl": "/v1/assets/a4ca9224cf.webp", "r_mdelux": "/v1/assets/bf31f0491d.webp", "r_romantic": "/v1/assets/f2c3a49b34.webp", "r_royal": "/v1/assets/8804297782.webp", "rainbow": "/v1/assets/26d05b3e7d.webp", "relief": "/v1/assets/c44362ba9f.webp", "royalsauna": "/v1/assets/1dea96ad39.webp", "salt": "/v1/assets/b5c1243d89.webp", "sauna": "/v1/assets/619aa6b3b9.webp", "steam": "/v1/assets/651b3a11ee.webp", "swim": "/v1/assets/ffec15b801.webp", "tap": "/v1/assets/tap-4k.webp", "tubes": "/v1/assets/e71b8aa7a3.webp", "wave": "/v1/assets/0f335ee86e.webp"};</script>
+<script>const IMG={"aerial": "/v1/assets/aerial-4k.webp", "balcony": "/v1/assets/39ecc74b3f.webp", "bar": "/v1/assets/3104908fea.webp", "bridge": "/v1/assets/83aec5a52e.webp", "carved": "/v1/assets/d4672e7c0a.webp", "court": "/v1/assets/04e9aa8841.webp", "dining": "/v1/assets/7d0423ee06.webp", "garden": "/v1/assets/d99308be38.webp", "hero": "/v1/assets/hero-wave.webp", "gdepth": "/v1/assets/c0c559329a.jpg", "grove": "/v1/assets/f759ad4048.webp", "hotel": "/v1/assets/18428210cf.webp", "kids": "/v1/assets/82b934975e.webp", "logo": "/v1/assets/dd24ad9490.png", "monarch": "/v1/assets/4a71cb81e6.webp", "r_fdelux": "/v1/assets/10b176b20f.webp", "r_incl": "/v1/assets/a4ca9224cf.webp", "r_mdelux": "/v1/assets/bf31f0491d.webp", "r_romantic": "/v1/assets/f2c3a49b34.webp", "r_royal": "/v1/assets/8804297782.webp", "rainbow": "/v1/assets/26d05b3e7d.webp", "relief": "/v1/assets/c44362ba9f.webp", "royalsauna": "/v1/assets/1dea96ad39.webp", "salt": "/v1/assets/b5c1243d89.webp", "sauna": "/v1/assets/619aa6b3b9.webp", "steam": "/v1/assets/651b3a11ee.webp", "swim": "/v1/assets/ffec15b801.webp", "tap": "/v1/assets/tap-4k.webp", "tubes": "/v1/assets/e71b8aa7a3.webp", "wave": "/v1/assets/0f335ee86e.webp"};</script>
 <script id="fs" type="x">
 precision highp float;uniform float T,t,ta,tw,A1,A2,A3,A4;uniform vec2 R,M;uniform sampler2D s0,s1,s2,s3,s4,s5,s6;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -237,8 +237,8 @@ vec3 sea(vec2 u){
  return c;}
 vec3 surf(vec2 u){float z=1.+L(0.,9.)*.1+L(6.,17.)*L(6.,17.)*1.;
  vec2 sA=span(A1),sT=span(A2);float zT=1.15,ze=zT*(.205/.095)*(sA.x/sT.x);float k=L(3.,18.5);k=k*k*(3.-2.*k);z=exp(mix(log(1.02+.02*sin(t*.12)),log(max(ze,1.3)),k));
- vec2 m=(M-.5)*.012;vec2 f=mix(vec2(.5),vec2(.447,.565),smoothstep(0.,.8,k));vec3 c=vec3(0.);float x=L(14.2,18.2);
- if(x<1.){vec2 q=cov(u,A1,f,z)+m/z;float wm=smoothstep(.20,.12,length((q-vec2(.425,.24))*vec2(.72,1.)));q+=wm*.0016*vec2(sin(q.y*260.+t*2.2),cos(q.x*230.-t*1.8))/z;c=texture2D(s0,q).rgb;}
+ vec2 m=(M-.5)*.012;vec2 f=mix(vec2(.5),vec2(.447,.565),smoothstep(0.,.8,k));vec3 c=vec3(0.);float x=L(15.6,17.4);
+ if(x<1.){vec2 q=cov(u,A1,f,z)+m/z;float wm=0.;q+=wm*.0016*vec2(sin(q.y*260.+t*2.2),cos(q.x*230.-t*1.8))/z;c=texture2D(s0,q).rgb;}
  if(x>0.){float dn=L(19.,27.);vec2 q=cov(u,A2,vec2(.60,.60-dn*.17),zT+dn*.28)+m;float wt=smoothstep(.26,.18,q.y);q.x+=wt*.0035*sin(q.y*170.+t*2.4);vec3 b=texture2D(s1,q).rgb*1.12;c=mix(c,b,x);}
  float st=fbm(u*vec2(2.2,3.)+vec2(t*.05,-t*.13));float sb=smoothstep(.62,.0,u.y)*.34+4.*x*(1.-x)*.32;c=mix(c,vec3(.97,.98,.95),clamp(smoothstep(.42,.85,st)*sb,0.,.8));
  c*=1.-(.46*smoothstep(.62,.05,u.y)*(1.-L(6.,14.))+.12*smoothstep(.4,0.,u.y))*(1.-x);return c;}
@@ -387,8 +387,8 @@ $('#lang').onclick=()=>{setLang(EN?0:1);measure();ScrollTrigger.refresh()};
 setLang(0);measure();motion();
 ScrollTrigger.addEventListener('refreshInit',measure);let rw=innerWidth;addEventListener('resize',()=>{measure();size();line()});
 const ro=new ResizeObserver(()=>{clearTimeout(ro.t);ro.t=setTimeout(()=>ScrollTrigger.refresh(),150)});ro.observe($('#prices'));ro.observe($('#hotel'));
-(async()=>{try{initGL();const N=['aerial','tap','grove','gdepth','relief','hotel'];const im=await Promise.all(N.map(ld));await document.fonts.load('470 100px Playfair','KOSINO');im.forEach((m,i)=>tex(i,m));gl.uniform1f(U.A1,im[0].width/im[0].height);gl.uniform1f(U.A2,im[1].width/im[1].height);gl.uniform1f(U.A3,im[2].width/im[2].height);gl.uniform1f(U.A4,im[5].width/im[5].height);ok=true;size()}catch(e){console.error(String(e));document.body.classList.add('nogl');
-const F=[['aerial',0,20],['water',20,60],['grove',60,79],['carved',79,92],['hotel',92,200]];F.forEach(f=>{const d=document.createElement(f[0]=='water'?'div':'img');d.className='fb';if(f[0]=='water')d.style.background='linear-gradient(#7fdcd4,#0f8a90 50%,#05414f)';else d.src=IMG[f[0]];d.style.filter='brightness(.72)';$('#stage').prepend(d);gsap.ticker.add(()=>d.style.opacity=T>=f[1]&&T<f[2]?1:0)})}
+(async()=>{try{initGL();const N=['hero','tap','grove','gdepth','relief','hotel'];const im=await Promise.all(N.map(ld));await document.fonts.load('470 100px Playfair','KOSINO');im.forEach((m,i)=>tex(i,m));gl.uniform1f(U.A1,im[0].width/im[0].height);gl.uniform1f(U.A2,im[1].width/im[1].height);gl.uniform1f(U.A3,im[2].width/im[2].height);gl.uniform1f(U.A4,im[5].width/im[5].height);ok=true;size()}catch(e){console.error(String(e));document.body.classList.add('nogl');
+const F=[['hero',0,20],['water',20,60],['grove',60,79],['carved',79,92],['hotel',92,200]];F.forEach(f=>{const d=document.createElement(f[0]=='water'?'div':'img');d.className='fb';if(f[0]=='water')d.style.background='linear-gradient(#7fdcd4,#0f8a90 50%,#05414f)';else d.src=IMG[f[0]];d.style.filter='brightness(.72)';$('#stage').prepend(d);gsap.ticker.add(()=>d.style.opacity=T>=f[1]&&T<f[2]?1:0)})}
 requestAnimationFrame(frame);document.fonts.ready.then(()=>ScrollTrigger.refresh());bar()})();
 </script>
 </body></html>
