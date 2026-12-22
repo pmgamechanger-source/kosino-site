@@ -6,7 +6,7 @@ $$('[data-ab]').forEach(b=>b.onclick=()=>ab(b.dataset.ab));
 let v0='a';try{v0=localStorage.getItem('kosino.v3.ab')||'a'}catch(e){}ab(v0=='b'?'b':'a');
 /* ---------- формат: картки та кнопки data-fmt ---------- */
 const markFmt=()=>$$('#fcards .fc').forEach(c=>c.setAttribute('aria-current',c.dataset.fmt==S.fmt));
-document.addEventListener('click',e=>{const a=e.target.closest('[data-fmt]');if(!a)return;set({fmt:a.dataset.fmt,step:0});markFmt();if(a.dataset.fmt=='stay'&&S.out<=S.date)set({out:V3.addDays(S.date,1)},true)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-fmt]');if(!a)return;set({fmt:a.dataset.fmt,step:0});markFmt();if(a.dataset.fmt=='stay'&&S.out&&S.out<=S.date)set({out:V3.addDays(S.date,1)},true)});
 markFmt();
 window.addEventListener('v3fmt',markFmt);on(markFmt);
 })();
@@ -25,7 +25,7 @@ function renderCal(){
  h+=`</div><p class="lg"><span><i></i>Усі басейни</span><span><i class="e"></i>Є профілактика</span><span>Без позначки: графік уточнюється</span></p>`;
  $('#cal').innerHTML=h;
  $('#cprev').onclick=()=>{cm.m--;if(cm.m<0){cm.m=11;cm.y--}renderCal()};$('#cnext2').onclick=()=>{cm.m++;if(cm.m>11){cm.m=0;cm.y++}renderCal()};
- $$('#cal .d').forEach(b=>b.onclick=()=>{const d=b.dataset.d;const p={date:d};if(S.out<=d)p.out=addDays(d,1);set(p)});
+ $$('#cal .d').forEach(b=>b.onclick=()=>{const d=b.dataset.d;const p={date:d};if(S.out&&S.out<=d)p.out=addDays(d,1);set(p)});
 }
 function renderStat(){
  const s=sched(S.date),dd=parse(S.date),title=dd.getDate()+' '+MON[dd.getMonth()]+' '+dd.getFullYear();let h=`<p class="eyebrow">Обрана дата <span class="demo">Демо</span></p><h3>${title}</h3>`;
@@ -54,4 +54,58 @@ let last=S.date;on((s,p)=>{if(p&&p.date&&p.date!=last){last=p.date;cm={y:+p.date
 $$('[data-sched]').forEach(a=>a.addEventListener('click',()=>{}));
 window.addEventListener('resize',()=>{$('#ptrk').scrollTo({left:pi*$('#ptrk').clientWidth,behavior:'auto'})});
 window.V3pools={goTo:id=>goTo(P.findIndex(p=>p.id==id))};
+})();
+/* ---------- 05: калькулятор ---------- */
+(()=>{
+const {$,$$,S,set,on,fmt,calc,syncKids,fdate,addDays,diff,toast}=V3;
+const FM=[['day','На один день','Басейни Косино'],['stay','З проживанням','Номер, повний пансіон, басейни, SPA'],['wellness','Wellness','Територія Wellness']];
+const pl=(n,a,b,c)=>n%10==1&&n%100!=11?a:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?b:c;
+let step=Math.min(2,S.step||0);
+const needDur=()=>S.fmt!='stay';
+function valid0(){if(!S.date)return 'Оберіть дату';if(S.fmt=='stay'){if(!S.out)return 'Оберіть дату виїзду';if(diff(S.date,S.out)<1)return 'Виїзд має бути після заїзду'}return ''}
+function render(){
+ syncKids();step=Math.max(0,Math.min(2,step));set({step},true);
+ $('#cstep').textContent='Крок '+(step+1)+' з 3';$('#cbar').style.width=((step+1)/3*100)+'%';
+ const b=$('#cbody');
+ if(step==0){
+  b.innerHTML=`<h3>Формат і дати</h3><div class="fopts" role="group" aria-label="Формат">${FM.map(f=>`<button type="button" class="fopt" data-f="${f[0]}" aria-pressed="${S.fmt==f[0]}"><b>${f[1]}</b><span>${f[2]}</span></button>`).join('')}</div>
+  <div class="cf">${S.fmt=='stay'?`<label>Заїзд<input type="date" id="cd1" value="${S.date}"></label><label>Виїзд<input type="date" id="cd2" value="${S.out||''}" min="${S.date?addDays(S.date,1):''}"></label>`:`<label>Дата візиту<input type="date" id="cd1" value="${S.date}"></label><div class="lab">Тривалість<div class="opts" id="cdur"><button type="button" data-dur="3" aria-pressed="${S.dur=='3'}">3 години</button><button type="button" data-dur="u" aria-pressed="${S.dur!='3'}">Без обмежень</button></div></div>`}</div><p class="cerr" id="cerr" role="alert"></p>`;
+  $$('.fopt',b).forEach(x=>x.onclick=()=>{const f=x.dataset.f;const p={fmt:f};if(f=='stay'&&S.out&&S.out<=S.date)p.out=addDays(S.date,1);set(p);render()});
+  $('#cd1').onchange=e=>{const p={date:e.target.value};if(S.out&&p.date&&S.out<=p.date)p.out=addDays(p.date,1);set(p);render()};
+  const d2=$('#cd2');if(d2)d2.onchange=e=>{set({out:e.target.value},true);upd()};
+  $$('[data-dur]',b).forEach(x=>x.onclick=()=>{set({dur:x.dataset.dur},true);$$('[data-dur]',b).forEach(y=>y.setAttribute('aria-pressed',y==x));upd()});
+ }else if(step==1){
+  const kidsHtml=S.ch?S.kids.slice(0,S.ch).map((k,i)=>{
+   if(S.fmt=='day')return `<label class="${k.h==null?'miss':''}">Ріст дитини ${i+1}, см<input type="number" inputmode="numeric" min="40" max="210" data-h="${i}" value="${k.h??''}" placeholder="наприклад, 120"></label>`;
+   if(S.fmt=='stay')return `<label class="${k.age==null?'miss':''}">Вік дитини ${i+1}<select data-age="${i}"><option value="">Оберіть</option>${Array.from({length:18},(_,a)=>`<option value="${a}" ${k.age===a?'selected':''}>${a} ${pl(a,'рік','роки','років')}</option>`).join('')}</select></label>`;return ''}).join(''):'';
+  b.innerHTML=`<h3>Гості</h3><div class="cf"><div class="lab">Дорослі<div class="stp3"><button type="button" data-g="ad-" aria-label="Менше дорослих">−</button><b id="vad">${S.ad}</b><button type="button" data-g="ad+" aria-label="Більше дорослих">+</button></div></div><div class="lab">Діти<div class="stp3"><button type="button" data-g="ch-" aria-label="Менше дітей">−</button><b id="vch">${S.ch}</b><button type="button" data-g="ch+" aria-label="Більше дітей">+</button></div></div>${kidsHtml?`<div class="kid">${kidsHtml}</div>`:''}</div>${S.ch&&S.fmt=='wellness'?'<p class="note" style="margin-top:14px">Для Wellness діє дитячий тариф, зріст і вік не потрібні.</p>':''}${S.fmt=='day'&&S.ch?'<p class="note" style="margin-top:14px">Діти до 150 см входять безкоштовно.</p>':''}${S.fmt=='stay'?'<p class="note" style="margin-top:14px">Діти від 14 років у демо рахуються як дорослі.</p>':''}<p class="cerr" id="cerr" role="alert"></p>`;
+  $$('[data-g]',b).forEach(x=>x.onclick=()=>{const k=x.dataset.g;let p={};if(k=='ad-')p.ad=Math.max(1,S.ad-1);if(k=='ad+')p.ad=Math.min(10,S.ad+1);if(k=='ch-')p.ch=Math.max(0,S.ch-1);if(k=='ch+')p.ch=Math.min(8,S.ch+1);p.touched=true;set(p);syncKids();render()});
+  $$('[data-h]',b).forEach(x=>x.oninput=()=>{S.kids[+x.dataset.h].h=x.value===''?null:+x.value;set({},true);x.parentElement.classList.toggle('miss',x.value==='');upd()});
+  $$('[data-age]',b).forEach(x=>x.onchange=()=>{S.kids[+x.dataset.age].age=x.value===''?null:+x.value;set({},true);x.parentElement.classList.toggle('miss',x.value==='');upd()});
+ }else{
+  const c=calc(S);
+  if(!c.ok){b.innerHTML=`<h3>Підсумок</h3><p class="cerr">${c.missing.join('. ')}.</p><p class="note">Поверніться назад і доповніть дані.</p>`}
+  else{
+   const n=c.nights;const sub=S.fmt=='stay'?`${fdate(S.date)} → ${fdate(S.out)}, ${n} ${pl(n,'ніч','ночі','ночей')}, ${S.ad} дор.${S.ch?' + '+S.ch+' діт.':''}`:`${fdate(S.date)}, ${S.dur=='3'?'3 години':'без обмежень'}, ${S.ad} дор.${S.ch?' + '+S.ch+' діт.':''}`;
+   b.innerHTML=`<div class="res"><p class="eyebrow">${c.sub} <span class="demo">Демо</span></p><div class="big3" id="tot">${fmt(c.total)}<small>грн</small></div><p class="sub">${sub}</p><details ${innerWidth>860?'open':''}><summary>Розрахунок</summary><ul class="ln">${c.lines.map(l=>`<li><span>${l[0]}</span><b>${l[2]||fmt(l[1])+' грн'}</b></li>`).join('')}</ul>${c.note?`<p class="nt">${c.note}</p>`:''}${c.rooms.length>1?`<div class="rl"><span><b style="color:var(--ink);font-weight:500">Підходящі номери</b></span>${c.rooms.map(x=>`<span>${x.r.n}<b>${fmt(x.tot)} грн</b></span>`).join('')}</div>`:''}</details>
+   <div class="ra">${S.fmt=='day'?`<a class="btn" href="#visit">Як доїхати <i></i></a><button class="btn ghost" id="rstay" type="button">А якщо залишитися?</button><a class="btn ghost" href="#myday">Програма дня</a>`:S.fmt=='wellness'?`<button class="btn" type="button" data-call>Замовити дзвінок <i></i></button><a class="btn ghost" href="#visit">Як доїхати</a>`:`<a class="btn" href="/v3/hotel/" id="rpick">Обрати номер <i></i></a><a class="btn ghost" href="#myday">Програма дня</a>`}</div></div>`;
+   const rs=$('#rstay');if(rs)rs.onclick=()=>{set({fmt:'stay',out:'',step:0});step=0;render();markFmtGlobal();$('#calc').scrollIntoView({behavior:'smooth'});toast('Дата візиту стала датою заїзду. Оберіть виїзд і вік дітей')}}
+ }
+ upd();
+}
+function markFmtGlobal(){window.dispatchEvent(new Event('v3fmt'))}
+function upd(){
+ const c=calc(S),e=$('#cerr');
+ $('#cback').style.visibility=step==0?'hidden':'visible';
+ $('#cnext').hidden=step==2;
+ let err='';if(step==0)err=valid0();if(step==1&&!c.ok&&S.fmt!='stay'||step==1&&S.fmt=='stay'&&c.missing.some(m=>/^Вік/.test(m)))err='Заповніть: '+c.missing.filter(m=>/^(Ріст|Вік)/.test(m)).join(', ');
+ if(e)e.textContent=step==0&&err&&(S.fmt=='stay'&&!S.out)?err:(step==1?err:'');
+ $('#cnext').disabled=!!err;
+ $('#csum').innerHTML=c.ok?`<small>Орієнтовно</small>${fmt(c.total)} грн`:`<small>Орієнтовно</small>—`;
+}
+$('#cnext').onclick=()=>{const e=step==0?valid0():'';if(e)return;step++;render();$('#cbox').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('#cback').onclick=()=>{step--;render()};
+on((s,p)=>{if(!p)return;if(('date' in p||'out' in p||'fmt' in p)&&step==0&&!(document.activeElement&&document.activeElement.closest('#cbody')))render();else if('fmt' in p||'date' in p){if(step!=2)render();else{step=Math.min(step,2);render()}}});
+render();
+window.V3calc={render:()=>{step=S.step||0;render()},goStep:n=>{step=n;render()}};
 })();
