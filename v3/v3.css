@@ -385,3 +385,34 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
 /* 05: форма по центру */
 .calc .ch{text-align:center;justify-items:center}.calc .ch p{margin-inline:auto}
 .calc .cbox{max-width:1040px;margin-inline:auto}
+/* FAQ: окремий помітний блок */
+.faqs{background:var(--ink);color:#fff;border-radius:clamp(28px,5vw,80px);margin:clamp(8px,1.4vw,24px);padding:clamp(24px,6svh,72px) var(--gut)}
+.faqs .eyebrow{color:rgba(255,255,255,.6)}.faqs .h2{color:#fff;font-size:clamp(28px,6svh,60px);line-height:1}
+.fq-h{display:grid;gap:6px;margin-bottom:clamp(14px,3svh,32px)}
+.fq-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.fq-g article{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);border-radius:24px;padding:clamp(18px,2vw,30px);display:grid;gap:10px;align-content:start}
+.fq-g .q{font:400 clamp(28px,3vw,44px)/1 var(--disp);color:#ff9a64}.fq-g h3{font:400 clamp(20px,1.7vw,26px)/1.15 var(--disp)}.fq-g p{color:rgba(255,255,255,.75);font-size:15px;line-height:1.45}.fq-g a{color:#fff;border-bottom:1px solid currentColor}
+@media(max-width:860px){.fq-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}.fq-g::-webkit-scrollbar{display:none}.fq-g article{flex:0 0 82%;scroll-snap-align:center;padding:16px}.fq-g p{font-size:14px}.faqs{padding-block:24px}}
+/* === 03: нова структура (десктоп): ліворуч дата й графік, праворуч велика картка басейну === */
+@media(min-width:861px){
+ .pools3{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"ph ps" "board ps";grid-template-rows:auto 1fr;column-gap:clamp(20px,3.4vw,56px);align-items:start}
+ .pools3 .ph{grid-area:ph;margin-bottom:clamp(10px,2svh,22px)}.pools3 .ph .h2{font-size:clamp(28px,5.4svh,54px)}
+ .pools3 .board{grid-area:board;display:block;border-radius:32px;margin:0}
+ .pools3 .stat3{padding:clamp(16px,2.6svh,28px) clamp(18px,2vw,30px) clamp(10px,1.6svh,16px)}
+ .pools3 .cal{border-left:0;border-top:1px solid rgba(255,255,255,.12);padding:clamp(12px,2svh,20px) clamp(18px,2vw,30px)}
+ .pools3 .nt3{display:-webkit-box;font-size:13px}
+ .pools3 .ps{grid-area:ps;gap:clamp(8px,1.4svh,14px)}
+ .pools3 .pt{gap:6px}
+ .pools3 .pv .ar{top:auto;bottom:clamp(14px,2.4svh,26px);transform:none;width:44px;height:44px;z-index:3}.pools3 .pv .ar.l{left:auto;right:calc(clamp(14px,2vw,26px) + 52px)}.pools3 .pv .ar.r{right:clamp(14px,2vw,26px)}
+ .pools3 .trk{border-radius:32px}
+ .pools3 .sl{display:block;position:relative;padding:0;border-radius:0;box-shadow:none;background:var(--ink);height:clamp(340px,calc(100svh - 160px),600px)}
+ .pools3 .sl .im{position:absolute;inset:0;height:100%;min-height:0;border-radius:0;align-self:auto}
+ .pools3 .sl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,15,0) 35%,rgba(10,20,15,.88) 100%);pointer-events:none}
+ .pools3 .sl .in3{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:clamp(16px,2.4svh,28px) clamp(18px,2.2vw,32px);padding-right:clamp(120px,10vw,150px);color:#fff;gap:clamp(5px,.9svh,9px)}
+ .pools3 .sl .in3>*{color:#fff}.pools3 .sl .who{color:rgba(255,255,255,.82)}.pools3 .sl dt{color:rgba(255,255,255,.65)}.pools3 .sl dd{color:#fff}
+ .pools3 .sl .st3{background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(8px)}.pools3 .sl .st3.cl{background:rgba(224,138,90,.85);color:#fff}
+ .pools3 .sl .alt,.pools3 .sl .alt button{color:rgba(255,255,255,.85)}
+ .pools3 .sl .btn{background:#fff;color:var(--ink)}.pools3 .sl .lnk,.pools3 .sl .acts button:not(.btn),.pools3 .sl .acts a:not(.btn){color:#fff;border-color:#fff}
+ .pools3 .sl h3{font-size:clamp(30px,5.6svh,52px)}
+ .pools3 .sl>.in3 .num,.pools3 .sl .n3{color:rgba(255,255,255,.7)}
+}
