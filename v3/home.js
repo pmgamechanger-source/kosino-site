@@ -179,7 +179,7 @@ function food(){const ok=summer(S.date),stay=S.fmt=='stay';
  const fin=()=>{gsap&&gsap.killTweensOf('#wsvg *');el('cpr').setAttribute('height',520);el('wat').setAttribute('y',70);el('wat').setAttribute('height',520);el('glow').style.opacity=1;el('bit').style.opacity=0;el('jet').style.opacity=1;el('gut').style.opacity=1;el('steam').style.opacity=.5;D.textContent='1 200';T.textContent='38';SN.textContent='Вода піднялась гарячою: 37–38 °C.'};
  function reset(){gsap.killTweensOf('#wsvg *');gsap.set('#cpr',{attr:{height:0}});gsap.set('#wat',{attr:{y:590,height:0}});gsap.set('#glow,#jet,#gut,#steam,#bub',{opacity:0});gsap.set('#bit',{y:0,opacity:1});D.textContent='0';T.textContent='0';gsap.set('#pool',{attr:{y:56,height:12}})}
  function play(){if(rm||!window.gsap){fin();return}reset();rb.hidden=true;const o={d:0,t:0};SN.textContent='Буріння: свердловина йде вниз…';
-  tl=gsap.timeline({onComplete:()=>{rb.hidden=false}});
+  const SC=innerWidth>860&&window.ScrollTrigger;tl=gsap.timeline(SC?{paused:true}:{onComplete:()=>{rb.hidden=false}});
   tl.to(o,{d:1200,duration:4.2,ease:'power1.inOut',onUpdate:()=>{D.textContent=fm(o.d)}},0)
    .to('#bit',{y:520,duration:4.2,ease:'power1.inOut'},0).to('#cpr',{attr:{height:520},duration:4.2,ease:'power1.inOut'},0)
    .to('#teeth',{scaleX:-1,transformOrigin:'0px 0px',duration:.07,repeat:59,yoyo:true,ease:'none'},0)
@@ -190,15 +190,18 @@ function food(){const ok=summer(S.date),stay=S.fmt=='stay';
    .to('#wat',{attr:{y:70,height:520},duration:3.2,ease:'power2.inOut'},4.4)
    .to('#bub',{opacity:1,duration:.4},4.5)
    .to(o,{t:38,duration:3.2,ease:'power2.inOut',onUpdate:()=>{T.textContent=Math.round(o.t)}},4.4)
-   .to('#glow',{opacity:.55,duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut'},7.6)
+   .to('#glow',{opacity:.7,duration:.8,ease:'sine.inOut'},7.6)
    .add(()=>{SN.textContent='Вода піднялась гарячою: 37–38 °C.'},7.6)
    .to('#gut',{opacity:1,duration:.5},7.4).to('#jet',{opacity:1,duration:.4},7.4).to('#pool',{attr:{y:52,height:16},duration:1.2,ease:'power2.out'},7.6)
    .to('#steam',{opacity:.6,duration:1},7.6);
+  if(SC){window.V3wst&&window.V3wst.kill();const sec=document.getElementById('water');let loops=false;
+   window.V3wst=ScrollTrigger.create({trigger:sec,start:'top top',end:'+=170%',pin:true,scrub:.6,animation:tl,anticipatePin:1,onUpdate:s=>{if(s.progress>.55&&!loops){loops=true;gsap.to('#glow',{opacity:.45,duration:1.2,yoyo:true,repeat:-1,ease:'sine.inOut'})}if(s.progress>.97)rb.hidden=true}});
+   rb.hidden=true}
   gsap.utils.toArray('#bub circle').forEach((c,i)=>gsap.fromTo(c,{attr:{cy:590}},{attr:{cy:70},duration:2.2+i*.35,repeat:-1,ease:'none',delay:4.5+i*.4}));
   gsap.utils.toArray('#jet circle').forEach((c,i)=>gsap.to(c,{y:-10-i*2,opacity:.2,duration:.9,repeat:-1,yoyo:true,delay:7.4+i*.1,ease:'sine.inOut'}));
   gsap.utils.toArray('#steam circle').forEach((c,i)=>gsap.fromTo(c,{y:0,scale:.7},{y:-38,scale:1.6,duration:3+i*.4,repeat:-1,ease:'sine.out',delay:i*.5}))}
  rb.onclick=play;
- if('IntersectionObserver' in window){new IntersectionObserver((e,io)=>{if(e[0].isIntersecting&&!started){started=true;play();io.disconnect()}},{threshold:.35}).observe(sh)}else{started=true;play()}
+ if(innerWidth>860&&window.ScrollTrigger&&!rm){started=true;play();addEventListener('load',()=>ScrollTrigger.refresh())}else if('IntersectionObserver' in window){new IntersectionObserver((e,io)=>{if(e[0].isIntersecting&&!started){started=true;play();io.disconnect()}},{threshold:.35}).observe(sh)}else{started=true;play()}
  window.V3water={play,fin};
 })();
 /* карта */

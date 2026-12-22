@@ -416,3 +416,17 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
  .pools3 .sl h3{font-size:clamp(30px,5.6svh,52px)}
  .pools3 .sl>.in3 .num,.pools3 .sl .n3{color:rgba(255,255,255,.7)}
 }
+/* === Повітря: паузи, великі заголовки, ширші відступи === */
+.pause{min-height:78svh;display:grid;place-content:center;justify-items:center;text-align:center;gap:clamp(14px,3svh,28px);padding:clamp(40px,10svh,120px) var(--gut)}
+.pz-e{font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.pz-t{font:400 clamp(40px,8.4vw,132px)/.95 var(--disp);letter-spacing:-.03em;max-width:12em;text-wrap:balance}.pz-t em{font-style:normal;color:var(--ember)}
+.pause.dark{background:var(--ink);color:#fff;border-radius:clamp(28px,5vw,80px) clamp(28px,5vw,80px) 0 0;margin:0 clamp(8px,1.4vw,24px);min-height:70svh}.pause.dark .pz-e{color:rgba(255,255,255,.6)}.pause.dark .pz-t em{color:#ff9a64}
+.pz-a{width:1px;height:clamp(40px,9svh,90px);background:linear-gradient(#fff,transparent);opacity:.6}
+@media(min-width:861px){
+ #format .h2,#pools .h2,#calc .h2,#myday .h2,#map .h2,#water .w10,#food .h2,#hotel .h2,#spa .h2,#visit .h2,.pools3 .ph .h2{font-size:clamp(34px,7.6svh,84px);letter-spacing:-.03em}
+ #format,#pools,#hotel,#calc,#myday,#spa,#food,#map,#visit{padding-top:clamp(28px,6.5svh,84px);padding-bottom:clamp(28px,6.5svh,84px)}
+ .fh,.pools3 .ph,.calc .ch,.day6 .dh,.map11 .mh{margin-bottom:clamp(14px,3.4svh,40px)}
+ .water10{margin-top:0;border-radius:0 0 clamp(28px,5vw,80px) clamp(28px,5vw,80px)}
+}
+@media(max-width:860px){.pause{min-height:60svh}.pz-t{font-size:clamp(34px,11vw,52px)}}
+@media(min-width:861px){.water10{margin-inline:0}.pause.dark{margin-inline:0;border-radius:0}}
