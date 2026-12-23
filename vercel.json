@@ -1,11 +1,77 @@
 {
   "redirects": [
-    { "source": "/", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/", "permanent": false }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kosino-site-v3.vercel.app"
+        }
+      ],
+      "destination": "/v3/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/hotel", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/hotel/index.html" },
-    { "source": "/hotel/", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/hotel/index.html" },
-    { "source": "/booking", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/booking/index.html" },
-    { "source": "/booking/", "has": [{ "type": "host", "value": "kosino-site-v3.vercel.app" }], "destination": "/v3/booking/index.html" }
+    {
+      "source": "/hotel",
+      "has": [
+        {
+          "type": "host",
+          "value": "kosino-site-v3.vercel.app"
+        }
+      ],
+      "destination": "/v3/hotel/index.html"
+    },
+    {
+      "source": "/hotel/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kosino-site-v3.vercel.app"
+        }
+      ],
+      "destination": "/v3/hotel/index.html"
+    },
+    {
+      "source": "/booking",
+      "has": [
+        {
+          "type": "host",
+          "value": "kosino-site-v3.vercel.app"
+        }
+      ],
+      "destination": "/v3/booking/index.html"
+    },
+    {
+      "source": "/booking/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kosino-site-v3.vercel.app"
+        }
+      ],
+      "destination": "/v3/booking/index.html"
+    },
+    {
+      "source": "/hotel-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "kosino-site-v3.vercel.app"
+        }
+      ],
+      "destination": "/v3/hotel-2/index.html"
+    },
+    {
+      "source": "/hotel-2/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kosino-site-v3.vercel.app"
+        }
+      ],
+      "destination": "/v3/hotel-2/index.html"
+    }
   ]
 }
