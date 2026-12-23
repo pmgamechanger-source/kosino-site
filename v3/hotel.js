@@ -42,4 +42,16 @@ $('#h2').onchange=e=>{if(!e.target.value||e.target.value<=S.date){ctrl();return}
 $$('[data-g]').forEach(x=>x.onclick=()=>{const k=x.dataset.g,p={touched:true};if(k=='ad-')p.ad=Math.max(1,S.ad-1);if(k=='ad+')p.ad=Math.min(10,S.ad+1);if(k=='ch-')p.ch=Math.max(0,S.ch-1);if(k=='ch+')p.ch=Math.min(8,S.ch+1);set(p,true);ctrl();list()});
 ctrl();list();
 if(location.hash.startsWith('#r-')||S.room){const t=$('#r-'+(S.room||''));if(t&&document.referrer.includes('/booking'))setTimeout(()=>t.scrollIntoView({block:'center'}),300)}
+/* липка панель: прогрес стискання --p залежить від скролу, місце в потоці зберігається (без стрибків) */
+(()=>{const hs=$('.hs'),hx=$('.hx'),hd=document.getElementById('hd');let h0=0,tick=false;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const upd=()=>{tick=false;const H=hd?hd.offsetHeight:72;document.documentElement.style.setProperty('--hh',H+'px');
+  if(innerWidth<=860){hsb.style.removeProperty('--p');hsb.classList.remove('stuck');hs.style.removeProperty('--hsh');return}
+  const nat=hx.getBoundingClientRect().bottom+scrollY-34,range=Math.max(60,nat-(H+10)),p=clamp(scrollY/range,0,1);
+  if(p===0){hs.style.removeProperty('--hsh');h0=hsb.offsetHeight}else if(h0)hs.style.setProperty('--hsh',h0+'px');
+  hsb.style.setProperty('--p',p.toFixed(3));hsb.classList.toggle('stuck',p>=.98)};
+ const req=()=>{if(!tick){tick=true;requestAnimationFrame(upd)}};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);
+ if('ResizeObserver' in window)new ResizeObserver(()=>{if(scrollY<2)req()}).observe(hsb);
+ upd()})();
 })();

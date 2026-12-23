@@ -502,3 +502,16 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
 .calc .cmain{position:relative}
 .calc .rlist{position:absolute;left:0;right:0;top:calc(100% + 6px);margin-top:0;max-height:min(300px,40svh);z-index:30}
 @media(max-width:860px){.calc .cbox{overflow:visible}.calc .rlist{position:absolute}}
+/* === Липка панель пошуку на сторінці готелю: плавне стискання за прогресом скролу (--p 0→1) === */
+@media(min-width:861px){
+ .hs{position:sticky;top:calc(var(--hh,72px) + 10px);z-index:30;pointer-events:none;height:var(--hsh,auto)}
+ .hsb{pointer-events:auto;--p:0;margin-inline:auto;width:calc(100% - (100% - 900px)*var(--p));
+  padding:calc(clamp(16px,2vw,28px) - (clamp(16px,2vw,28px) - 8px)*var(--p)) calc(clamp(16px,2vw,28px) - (clamp(16px,2vw,28px) - 20px)*var(--p));
+  border-radius:calc(28px - 14px*var(--p));transition:box-shadow .3s}
+ .hsb.stuck{box-shadow:0 16px 40px -18px rgba(20,32,27,.5),0 0 0 1px var(--line)}
+ .hsb .hsf{gap:calc(18px - 10px*var(--p)) calc(28px - 12px*var(--p))}
+ .hsb .cf label,.hsb .cf .lab{gap:calc(6px - 3px*var(--p));font-size:calc(12px - 1px*var(--p))}
+ .hsb .cf input[type=date]{font-size:calc(24px - 8px*var(--p));padding-block:calc(8px - 4px*var(--p));min-height:calc(44px - 8px*var(--p))}
+ .hsb .stp3{gap:calc(14px - 6px*var(--p))}.hsb .stp3 button{width:calc(44px - 10px*var(--p));height:calc(44px - 10px*var(--p));font-size:calc(22px - 4px*var(--p))}.hsb .stp3 b{font-size:calc(30px - 10px*var(--p));min-width:calc(30px - 8px*var(--p))}
+}
+@media(max-width:860px){.hs{top:calc(var(--hh,64px) + 8px)}}
