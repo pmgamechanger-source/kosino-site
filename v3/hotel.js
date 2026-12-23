@@ -43,14 +43,17 @@ $$('[data-g]').forEach(x=>x.onclick=()=>{const k=x.dataset.g,p={touched:true};if
 ctrl();list();
 if(location.hash.startsWith('#r-')||S.room){const t=$('#r-'+(S.room||''));if(t&&document.referrer.includes('/booking'))setTimeout(()=>t.scrollIntoView({block:'center'}),300)}
 /* панель внизу екрана: з потоку плавно «з'їжджає» вниз і стискається; місце в потоці зберігається (без стрибків) */
-(()=>{const hs=$('.hs'),ftr=document.querySelector('footer');let h0=0,tick=false;
+(()=>{const hs=$('.hs'),ftr=document.querySelector('footer');let h0=0,tick=false,sx=0,tgt=0,raf2=0;const step=()=>{raf2=0;sx+=(tgt-sx)*.14;if(Math.abs(tgt-sx)<.5)sx=tgt;hsb.style.setProperty('--sx',sx.toFixed(1)+'px');if(sx!==tgt)raf2=requestAnimationFrame(step)};
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),R=300;
  const upd=()=>{tick=false;const vh=innerHeight,safe=0,p=clamp(scrollY/R,0,1);
   const cs=getComputedStyle(hs),w0=hs.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  hsb.style.setProperty('--w0',w0+'px');hsb.style.setProperty('--wc',Math.min(900,w0)+'px');hsb.style.setProperty('--p',p.toFixed(3));
+  hsb.style.setProperty('--w0',w0+'px');hsb.style.setProperty('--p',p.toFixed(3));
   if(p===0){hs.style.removeProperty('--hsh');hsb.style.setProperty('--dy','0px');const hh=hsb.offsetHeight;h0=hh;hs.style.setProperty('--hsh',hh+'px')}else if(h0)hs.style.setProperty('--hsh',h0+'px');
   const hc=hsb.offsetHeight,nb=hs.getBoundingClientRect().top+hc,tb=vh-14,dy=(1-p)*(nb-tb);hsb.style.setProperty('--dy',dy.toFixed(1)+'px');
-  hsb.classList.toggle('stuck',p>=.98);
+  hsb.classList.toggle('stuck',p>=.98);hsb.classList.toggle('side',p>=.6);
+  const rooms=[...document.querySelectorAll('.room')];let best=null,bd=1e9;rooms.forEach((r,i)=>{const b=r.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-vh/2);if(d<bd){bd=d;best={r,i}}});
+  if(best&&innerWidth>860){const rin=best.r.querySelector('.rin');if(rin){const q=rin.getBoundingClientRect(),wc=clamp(q.width,360,460),right=best.i%2===0,cx=right?q.right-wc/2:q.left+wc/2;hsb.style.setProperty('--wc',wc+'px');tgt=p*(cx-innerWidth/2)}}else tgt=0;
+  if(Math.abs(sx-tgt)>.5&&!raf2){raf2=1;requestAnimationFrame(step)}
   if(ftr){const fr=ftr.getBoundingClientRect();hsb.classList.toggle('away',fr.top<vh-40)}};
  const req=()=>{if(!tick){tick=true;requestAnimationFrame(upd)}};
  addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{h0=0;hs.style.removeProperty('--hsh');req()});addEventListener('load',req);
