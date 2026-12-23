@@ -515,12 +515,3 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
  .hsb .cf input[type=date]{font-size:calc(24px - 8px*var(--p));padding-block:calc(8px - 4px*var(--p));min-height:calc(44px - 8px*var(--p))}
  .hsb .stp3{gap:calc(14px - 6px*var(--p))}.hsb .stp3 button{width:calc(44px - 10px*var(--p));height:calc(44px - 10px*var(--p));font-size:calc(22px - 4px*var(--p))}.hsb .stp3 b{font-size:calc(30px - 10px*var(--p));min-width:calc(30px - 8px*var(--p))}
 }
-
-/* === Варіант 2: панель стає компактною і «живе» у вільному місці поруч з текстом номера, перемикаючи бік за розташуванням фото === */
-@media(min-width:861px){
- .sv2 .hsb{left:50%;transform:translate(calc(-50% + var(--sx,0px)),var(--dy,0px));width:calc(var(--w0,1000px) - (var(--w0,1000px) - var(--wc,420px))*var(--p))}
- .sv2 .hsb.side .hsf{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
- .sv2 .hsb.side .cf input[type=date]{font-size:17px;min-height:36px;width:100%}
- .sv2 .hsb.side .stp3 button{width:32px;height:32px;font-size:18px}.hsb.side .stp3 b{font-size:20px;min-width:22px;text-align:center}
- .sv2 .hsb{padding:calc(clamp(16px,2vw,28px) - (clamp(16px,2vw,28px) - 14px)*var(--p)) calc(clamp(16px,2vw,28px) - (clamp(16px,2vw,28px) - 18px)*var(--p));border-radius:calc(28px - 10px*var(--p))}
-}
