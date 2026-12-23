@@ -175,7 +175,7 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
 .room.sel .gal{box-shadow:0 0 0 3px var(--ember)}
 .empty{display:grid;gap:14px;justify-items:start;padding:30px 0}.empty h3{font:400 clamp(26px,3vw,40px) var(--disp)}
 @media(max-width:860px){.hx{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}.hx-img{grid-column:1;grid-row:1;aspect-ratio:1.15;border-radius:200px 200px 24px 24px}.hx-t{grid-column:1;grid-row:2;padding:22px 0 44px}
- .hs{margin-top:-28px;position:sticky;top:64px;z-index:20}.hsb{padding:10px 14px;border-radius:22px}.hsm{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:48px;text-align:left;font-size:15px;font-weight:500}.hsm b{color:var(--ember);font-weight:500}.hsf{display:none;margin-top:12px}.hsb.open .hsf{display:grid;grid-template-columns:minmax(0,1fr)}.hsf .cf,.hsf{gap:14px}
+ .hs{margin-top:-28px}.hsb{padding:10px 14px;border-radius:22px}.hsm{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:48px;text-align:left;font-size:15px;font-weight:500}.hsm b{color:var(--ember);font-weight:500}.hsf{display:none;margin-top:12px}.hsb.open .hsf{display:grid;grid-template-columns:minmax(0,1fr)}.hsf .cf,.hsf{gap:14px}
  .room,.room:nth-child(even){grid-template-columns:minmax(0,1fr)}.room:nth-child(even) .gal{order:0}.gal{aspect-ratio:1.25;border-radius:24px;margin-inline:calc(var(--gut)*-1);border-radius:0}.ga{width:44px;height:44px}.rs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acts .btn{flex:1 1 100%;justify-content:center;min-height:54px}}
 /* === Бронювання (Промпт 4) === */
 .steps{display:flex;gap:clamp(8px,2vw,28px);margin-top:10px;flex-wrap:wrap}.steps li{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:15px}.steps i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;font:500 14px var(--sans);font-style:normal}
@@ -502,16 +502,16 @@ body.sub main{padding-top:clamp(90px,12svh,130px)}
 .calc .cmain{position:relative}
 .calc .rlist{position:absolute;left:0;right:0;top:calc(100% + 6px);margin-top:0;max-height:min(300px,40svh);z-index:30}
 @media(max-width:860px){.calc .cbox{overflow:visible}.calc .rlist{position:absolute}}
-/* === Липка панель пошуку на сторінці готелю: плавне стискання за прогресом скролу (--p 0→1) === */
+/* === Панель пошуку на сторінці готелю: з потоку «їде» вниз і закріплюється внизу екрана, стискаючись за прогресом скролу (--p 0→1) === */
+.hs{height:var(--hsh,auto)}
+.hsb{--p:0;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;width:calc(var(--w0,1000px) - (var(--w0,1000px) - var(--wc,900px))*var(--p));transform:translate(-50%,var(--dy,0px));max-height:calc(100svh - 110px);overflow:auto;overscroll-behavior:contain;transition:box-shadow .3s,opacity .35s;will-change:transform}
+.hsb.stuck{box-shadow:0 -14px 40px -16px rgba(20,32,27,.45),0 0 0 1px var(--line)}
+.hsb.away{opacity:0;pointer-events:none}
+.hr6{padding-bottom:110px}
 @media(min-width:861px){
- .hs{position:sticky;top:calc(var(--hh,72px) + 10px);z-index:30;pointer-events:none;height:var(--hsh,auto)}
- .hsb{pointer-events:auto;--p:0;margin-inline:auto;width:calc(100% - (100% - 900px)*var(--p));
-  padding:calc(clamp(16px,2vw,28px) - (clamp(16px,2vw,28px) - 8px)*var(--p)) calc(clamp(16px,2vw,28px) - (clamp(16px,2vw,28px) - 20px)*var(--p));
-  border-radius:calc(28px - 14px*var(--p));transition:box-shadow .3s}
- .hsb.stuck{box-shadow:0 16px 40px -18px rgba(20,32,27,.5),0 0 0 1px var(--line)}
+ .hsb{padding:calc(clamp(16px,2vw,28px) - (clamp(16px,2vw,28px) - 8px)*var(--p)) calc(clamp(16px,2vw,28px) - (clamp(16px,2vw,28px) - 20px)*var(--p));border-radius:calc(28px - 14px*var(--p))}
  .hsb .hsf{gap:calc(18px - 10px*var(--p)) calc(28px - 12px*var(--p))}
  .hsb .cf label,.hsb .cf .lab{gap:calc(6px - 3px*var(--p));font-size:calc(12px - 1px*var(--p))}
  .hsb .cf input[type=date]{font-size:calc(24px - 8px*var(--p));padding-block:calc(8px - 4px*var(--p));min-height:calc(44px - 8px*var(--p))}
  .hsb .stp3{gap:calc(14px - 6px*var(--p))}.hsb .stp3 button{width:calc(44px - 10px*var(--p));height:calc(44px - 10px*var(--p));font-size:calc(22px - 4px*var(--p))}.hsb .stp3 b{font-size:calc(30px - 10px*var(--p));min-width:calc(30px - 8px*var(--p))}
 }
-@media(max-width:860px){.hs{top:calc(var(--hh,64px) + 8px)}}
