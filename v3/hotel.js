@@ -47,7 +47,7 @@ if(location.hash.startsWith('#r-')||S.room){const t=$('#r-'+(S.room||''));if(t&&
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),R=300;
  const upd=()=>{tick=false;const vh=innerHeight,safe=0,p=clamp(scrollY/R,0,1);
   const cs=getComputedStyle(hs),w0=hs.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  hsb.style.setProperty('--w0',w0+'px');hsb.style.setProperty('--p',p.toFixed(3));
+  hsb.style.setProperty('--w0',w0+'px');hsb.style.setProperty('--wc',Math.min(900,w0)+'px');hsb.style.setProperty('--p',p.toFixed(3));
   if(p===0){hs.style.removeProperty('--hsh');hsb.style.setProperty('--dy','0px');const hh=hsb.offsetHeight;h0=hh;hs.style.setProperty('--hsh',hh+'px')}else if(h0)hs.style.setProperty('--hsh',h0+'px');
   const hc=hsb.offsetHeight,nb=hs.getBoundingClientRect().top+hc,tb=vh-14,dy=(1-p)*(nb-tb);hsb.style.setProperty('--dy',dy.toFixed(1)+'px');
   hsb.classList.toggle('stuck',p>=.98);
